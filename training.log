@@ -1,0 +1,59 @@
+2025-10-21 10:11:04,607 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1.0, mxBeta=1.0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2025-10-21 10:11:04,612 - INFO - Loading Norman2019_reduced dataset
+2025-10-21 10:11:57,655 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1.0, mxBeta=1.0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2025-10-21 10:11:57,662 - INFO - Loading Norman2019_reduced dataset
+2025-10-21 10:12:00,364 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2025-10-21 10:12:00,369 - INFO - Saving configuration dict...
+2025-10-21 10:12:01,659 - INFO - Started training on device: cuda:0
+2025-10-21 10:23:16,090 - INFO - Configuration: Options(name='reduced_run', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1.0, mxBeta=1.0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2025-10-21 10:23:16,097 - INFO - Loading Norman2019_reduced dataset
+2025-10-21 10:23:18,723 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2025-10-21 10:23:18,728 - INFO - Saving configuration dict...
+2025-10-21 10:23:20,296 - INFO - Started training on device: cpu
+2025-10-21 10:23:20,309 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=16, n_heads=4, n_layers=2, mask_type=dynamic
+2025-10-21 10:23:21,684 - INFO - Training for 100 epochs...
+2025-10-21 11:19:16,183 - INFO - Configuration: Options(name='reduced_run_cpu', model='sena2', dataset_name='Norman2019_reduced', batch_size=4, sena_lambda=0, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1.0, mxBeta=1.0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2025-10-21 11:19:16,192 - INFO - Loading Norman2019_reduced dataset
+2025-10-21 11:19:22,620 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2025-10-21 11:19:22,625 - INFO - Saving configuration dict...
+2025-10-21 11:19:25,011 - INFO - Started training on device: cpu
+2025-10-21 11:19:25,022 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=16, n_heads=4, n_layers=2, mask_type=dynamic
+2025-10-21 11:19:26,953 - INFO - Training for 100 epochs...
+2025-11-21 18:28:56,270 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1.0, mxBeta=1.0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2025-11-21 18:28:56,278 - INFO - Loading Norman2019_reduced dataset
+2025-11-21 18:28:59,778 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2025-11-21 18:28:59,783 - INFO - Saving configuration dict...
+2025-11-21 18:29:01,758 - INFO - Started training on device: cpu
+2025-11-21 18:29:02,853 - INFO - Training for 100 epochs...
+2025-11-25 17:17:17,654 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1.0, mxBeta=1.0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2025-11-25 17:17:17,661 - INFO - Loading Norman2019_reduced dataset
+2025-11-25 17:17:20,704 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2025-11-25 17:17:20,713 - INFO - Saving configuration dict...
+2025-11-25 17:17:22,347 - INFO - Started training on device: cpu
+2025-11-25 17:17:23,696 - INFO - Training for 100 epochs...
+2026-02-09 11:40:45,063 - INFO - Configuration: Options(name='debug_args', model='sena', dataset_name='Norman2019_reduced', batch_size=4, sena_lambda=0, edim=64, heads=8, layers=2, lr=0.001, epochs=3, grad_clip=False, mxAlpha=9.9, alpha_schedule=1, mxBeta=0.07, beta_schedule=1, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2026-02-09 11:40:45,077 - INFO - Loading Norman2019_reduced dataset
+2026-02-09 11:40:50,689 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-02-09 11:40:50,696 - INFO - Saving configuration dict...
+2026-02-09 11:40:52,939 - INFO - Started training on device: cpu
+2026-02-09 11:40:54,822 - INFO - Training for 3 epochs...
+2026-02-09 11:43:53,146 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=20, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2026-02-09 11:43:53,151 - INFO - Loading Norman2019_reduced dataset
+2026-02-09 11:43:57,012 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-02-09 11:43:57,013 - INFO - Saving configuration dict...
+2026-02-09 11:43:58,832 - INFO - Started training on device: cpu
+2026-02-09 11:44:00,144 - INFO - Training for 20 epochs...
+2026-02-09 11:53:32,679 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=8, heads=4, layers=2, lr=0.001, epochs=20, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2026-02-09 11:53:32,686 - INFO - Loading Norman2019_reduced dataset
+2026-02-09 11:53:36,104 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-02-09 11:53:36,105 - INFO - Saving configuration dict...
+2026-02-09 11:53:37,909 - INFO - Started training on device: cpu
+2026-02-09 11:53:37,910 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=8, n_heads=4, n_layers=2, mask_type=static
+2026-02-09 11:53:39,131 - INFO - Training for 20 epochs...
+2026-02-11 18:00:57,791 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=8, heads=4, layers=2, lr=0.001, epochs=20, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, dim=None, cdim=None, log=False)
+2026-02-11 18:00:57,797 - INFO - Loading Norman2019_reduced dataset
+2026-02-11 18:01:02,643 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-02-11 18:01:02,650 - INFO - Saving configuration dict...
+2026-02-11 18:01:04,672 - INFO - Started training on device: cpu
+2026-02-11 18:01:04,680 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=8, n_heads=4, n_layers=2, mask_type=static
+2026-02-11 18:01:06,475 - INFO - Training for 20 epochs...

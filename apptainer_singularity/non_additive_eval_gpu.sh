@@ -1,0 +1,40 @@
+#!/bin/bash
+#SBATCH --job-name=eval_test
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=16G
+#SBATCH --time=0:10:00
+#SBATCH --output=debug_logs/eval_test_%j.out
+
+# NOTE: Replace <USER> paths with your cluster workspace directory.
+
+# Go to project directory
+PROJECT_DIR=/bigwork/nhmlchar/sena2
+CACHE_DIR=/bigwork/nhmlchar
+CONTAINER=/bigwork/nhmlchar/sena2_train_env.sif
+cd $PROJECT_DIR
+
+# Create directories if missing
+mkdir -p debug_logs results "$CACHE_DIR/tmp" "$CACHE_DIR/apptainer_cache"
+
+# Redirect all Singularity temp and cache files to BigWork
+export APPTAINER_TMPDIR="$CACHE_DIR/tmp"
+export  APPTAINER_CACHEDIR="$CACHE_DIR/apptainer_cache"
+
+echo "=== GPU Check ==="
+apptainer exec --nv $CONTAINER nvidia-smi
+apptainer exec --nv $CONTAINER python3 - << 'EOF'
+import torch
+print("CUDA available:", torch.cuda.is_available())
+print("Device:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU")
+EOF
+
+# Run evaluation
+apptainer exec --nv \
+  --pwd /workspace \
+  --bind $PROJECT_DIR:/workspace \
+  --bind $CACHE_DIR/tmp:/tmp \
+  --bind $CACHE_DIR/apptainer_cache:/var/tmp \
+  $CONTAINER\
+  python3 -m src.sena2.non-additive-interaction --MODEL_FOLDER "original_alpha_0.1_s13"
