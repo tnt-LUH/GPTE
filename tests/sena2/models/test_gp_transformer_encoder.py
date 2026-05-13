@@ -7,24 +7,6 @@ from sena2.models.gp_transformer_encoder import (
     PathwayEmbeddingLayer,
 )
 
-# class TestGeneEmbeddingLayer:
-#     def setup_method(self):
-#         self.batch_size = 10
-#         self.n_genes = 100
-#         self.d_embed = 128
-#         self.seq_len = 50
-
-#     def test_forward(self):
-#         gene_indices = torch.randint(self.n_genes, (self.batch_size, self.seq_len))
-#         expression_values = torch.rand((self.batch_size, self.seq_len))
-
-#         gene_embedding_layer = GeneEmbeddingLayer(self.n_genes, self.d_embed)
-#         embedded_genes = gene_embedding_layer(gene_indices, expression_values)
-
-#         assert embedded_genes.shape == torch.Size(
-#             [self.batch_size, self.seq_len, self.d_embed]
-#         )
-
 
 class TestGeneEmbeddingLayer:
     def setup_method(self):
@@ -37,18 +19,16 @@ class TestGeneEmbeddingLayer:
         gene_indices = torch.randint(self.n_genes, (self.batch_size, self.seq_len))
         expression_values = torch.rand((self.batch_size, self.seq_len))
 
-        for g_embed_type in ["delta", "scalar"]:
-            gene_embedding_layer = GeneEmbeddingLayer(
-                self.n_genes,
-                self.d_embed,
-                g_embed_type=g_embed_type,
-            )
+        gene_embedding_layer = GeneEmbeddingLayer(
+            self.n_genes,
+            self.d_embed,
+        )
 
-            embedded_genes = gene_embedding_layer(gene_indices, expression_values)
+        embedded_genes = gene_embedding_layer(gene_indices, expression_values)
 
-            assert embedded_genes.shape == torch.Size(
-                [self.batch_size, self.seq_len, self.d_embed]
-            )
+        assert embedded_genes.shape == torch.Size(
+            [self.batch_size, self.seq_len, self.d_embed]
+        )
 
 
 class TestPathwayEmbeddingLayer:
@@ -169,7 +149,6 @@ class TestGenePathwayTransformerEncoder:
         self.batch_size = 5
         self.genes_len = 50
         self.pathways_len = 10
-        self.g_embed_type = "scalar"  # "scalar" or "delta"
 
     def test_model_parameters(self):
         W_init = torch.randint(2, (self.n_genes, self.n_pathways))  # noqa: N806
@@ -180,7 +159,6 @@ class TestGenePathwayTransformerEncoder:
             self.d_embed,
             self.n_heads,
             n_layers=1,
-            g_embed_type=self.g_embed_type,
             mask_type="dynamic",
             W_init=W_init,
         )
@@ -213,29 +191,6 @@ class TestGenePathwayTransformerEncoder:
             "output_layer.bias": torch.Size([self.n_pathways]),
         }
 
-        if self.g_embed_type == "delta":
-            expected_parameters.update(
-                {
-                    # ---- Delta Erweiterung (MLP) ----
-                    # Layer 0: Input 1 -> Output d_embed
-                    # Layer 0: Linear(1 → d/2)
-                    "gene_embedding_layer.expression_encoder.0.weight": torch.Size(
-                        [self.d_embed // 2, 1]
-                    ),
-                    "gene_embedding_layer.expression_encoder.0.bias": torch.Size(
-                        [self.d_embed // 2]
-                    ),
-                    # Layer 2: Linear(d/2 → d)
-                    "gene_embedding_layer.expression_encoder.2.weight": torch.Size(
-                        [(self.d_embed), self.d_embed // 2]
-                    ),
-                    "gene_embedding_layer.expression_encoder.2.bias": torch.Size(
-                        [self.d_embed]
-                    ),
-                }
-            )
-            # ---------------------------
-
         for name, param in model.named_parameters():
             if param.requires_grad:
                 assert name in expected_parameters
@@ -254,7 +209,6 @@ class TestGenePathwayTransformerEncoder:
             self.d_embed,
             self.n_heads,
             self.n_layers,
-            self.g_embed_type,
         )
 
         output = model(gene_indices, expression_values, pathway_indices)
@@ -275,7 +229,6 @@ class TestGenePathwayTransformerEncoder:
             self.d_embed,
             self.n_heads,
             self.n_layers,
-            self.g_embed_type,
             mask_type="static",
             W_init=W_init,
         )
@@ -298,7 +251,6 @@ class TestGenePathwayTransformerEncoder:
             self.d_embed,
             self.n_heads,
             self.n_layers,
-            self.g_embed_type,
             mask_type="dynamic",
             W_init=W_init,
         )
@@ -322,7 +274,6 @@ class TestGenePathwayTransformerEncoder:
                 self.d_embed,
                 self.n_heads,
                 self.n_layers,
-                self.g_embed_type,
                 mask_type="static",
                 W_init=W_init,
             )
@@ -346,7 +297,6 @@ class TestGenePathwayTransformerEncoder:
                 self.d_embed,
                 self.n_heads,
                 self.n_layers,
-                self.g_embed_type,
                 mask_type="dynamic",
                 W_init=W_init,
             )
