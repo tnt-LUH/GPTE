@@ -1,4 +1,4 @@
-import argparse  ######################################################################
+import argparse
 import logging
 import os
 import pickle
@@ -21,7 +21,6 @@ logging.basicConfig(
 )
 
 
-##################################
 class Config:
     def __init__(self, args):
         # base paths
@@ -69,9 +68,6 @@ def parse_args():
     parser.add_argument("--DEVICE", type=str, default="cpu", help="cpu or cuda")
 
     return parser.parse_args()
-
-
-#################################################################
 
 
 def set_seed(seed: int):
@@ -379,12 +375,10 @@ def analyze_run(
 """Main execution function."""
 
 
-################
 def main(args):
     config = Config(args)
     set_seed(config.BASE_SEED)
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
-    #######################
     logging.info(f"Loading and preparing AnnData from {config.DATA_PATH}")
     adata = sc.read_h5ad(config.DATA_PATH)
     if isinstance(adata.X, csr_matrix):
@@ -433,8 +427,6 @@ def main(args):
     logging.info(f"Saved aggregated Precision@10 summary to {summary_output_file}")
 
 
-##########
 if __name__ == "__main__":
     args = parse_args()
     main(args)
-##############

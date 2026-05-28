@@ -57,3 +57,501 @@
 2026-02-11 18:01:04,672 - INFO - Started training on device: cpu
 2026-02-11 18:01:04,680 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=8, n_heads=4, n_layers=2, mask_type=static
 2026-02-11 18:01:06,475 - INFO - Training for 20 epochs...
+2026-05-26 17:53:55,323 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, dim=None, cdim=None, log=False)
+2026-05-26 17:53:55,331 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 17:53:59,198 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 17:53:59,204 - INFO - Saving configuration dict...
+2026-05-26 18:25:35,001 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, dim=None, cdim=None, log=False)
+2026-05-26 18:25:35,001 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:25:38,712 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:25:38,716 - INFO - Saving configuration dict...
+2026-05-26 18:28:08,124 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:28:08,125 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:28:12,021 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:28:12,026 - INFO - Saving configuration dict...
+2026-05-26 18:42:56,310 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:42:56,311 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:43:00,042 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:43:00,047 - INFO - Saving configuration dict...
+2026-05-26 18:43:46,834 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:43:46,835 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:43:50,534 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:43:50,536 - INFO - Saving configuration dict...
+2026-05-26 18:44:28,049 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:44:28,050 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:44:31,670 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:44:31,671 - INFO - Saving configuration dict...
+2026-05-26 18:44:33,610 - INFO - Started training on device: cpu
+2026-05-26 18:44:34,910 - INFO - Training for 100 epochs...
+2026-05-26 18:45:05,814 - INFO - Epoch 1: Loss=0.078726, MMD=3.811954, MSE=0.071310, KL=0.006865, L1=0.074166
+2026-05-26 18:45:06,134 - INFO - Best model saved at epoch 1
+2026-05-26 18:45:41,455 - INFO - Epoch 2: Loss=0.040166, MMD=3.946500, MSE=0.033659, KL=0.022131, L1=0.065071
+2026-05-26 18:46:52,344 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:46:52,346 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:46:55,881 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:46:55,883 - INFO - Saving configuration dict...
+2026-05-26 18:46:57,867 - INFO - Started training on device: cpu
+2026-05-26 18:46:58,851 - INFO - Training for 10 epochs...
+2026-05-26 18:47:10,638 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=3, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:47:10,639 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:47:14,355 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:47:14,357 - INFO - Saving configuration dict...
+2026-05-26 18:47:16,300 - INFO - Started training on device: cpu
+2026-05-26 18:47:17,213 - INFO - Training for 3 epochs...
+2026-05-26 18:47:36,827 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:47:36,828 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:47:40,348 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:47:40,349 - INFO - Saving configuration dict...
+2026-05-26 18:47:41,980 - INFO - Started training on device: cpu
+2026-05-26 18:47:42,867 - INFO - Training for 10 epochs...
+2026-05-26 18:48:15,625 - INFO - Epoch 1: Loss=0.078552, MMD=3.790990, MSE=0.071138, KL=0.006987, L1=0.074140
+2026-05-26 18:48:15,941 - INFO - Best model saved at epoch 1
+2026-05-26 18:48:50,098 - INFO - Epoch 2: Loss=0.040146, MMD=3.937922, MSE=0.033633, KL=0.022212, L1=0.065131
+2026-05-26 18:49:24,916 - INFO - Epoch 3: Loss=0.038548, MMD=4.475763, MSE=0.032996, KL=0.034837, L1=0.055526
+2026-05-26 18:49:58,571 - INFO - Epoch 4: Loss=0.037283, MMD=4.677474, MSE=0.032643, KL=0.044744, L1=0.046397
+2026-05-26 18:50:34,485 - INFO - Epoch 5: Loss=0.036275, MMD=4.773732, MSE=0.032454, KL=0.052373, L1=0.038204
+2026-05-26 18:51:11,204 - INFO - Epoch 6: Loss=1.308375, MMD=1.217740, MSE=0.086303, KL=0.013180, L1=0.043320
+2026-05-26 18:51:11,524 - INFO - Best model saved at epoch 6
+2026-05-26 18:51:47,453 - INFO - Epoch 7: Loss=0.756903, MMD=0.678116, MSE=0.074314, KL=0.007813, L1=0.044728
+2026-05-26 18:51:47,741 - INFO - Best model saved at epoch 7
+2026-05-26 18:52:23,613 - INFO - Epoch 8: Loss=0.699644, MMD=0.624127, MSE=0.071007, KL=0.006859, L1=0.045100
+2026-05-26 18:52:23,908 - INFO - Best model saved at epoch 8
+2026-05-26 18:53:00,984 - INFO - Epoch 9: Loss=0.671972, MMD=0.598063, MSE=0.069391, KL=0.006451, L1=0.045190
+2026-05-26 18:53:01,299 - INFO - Best model saved at epoch 9
+2026-05-26 18:53:37,148 - INFO - Epoch 10: Loss=0.682983, MMD=0.609996, MSE=0.068481, KL=0.005956, L1=0.045061
+2026-05-26 18:57:11,638 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 18:57:11,639 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 18:57:15,112 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 18:57:15,113 - INFO - Saving configuration dict...
+2026-05-26 18:57:16,937 - INFO - Started training on device: cpu
+2026-05-26 18:57:17,044 - INFO - Training for 10 epochs...
+2026-05-26 18:57:49,127 - INFO - Epoch 1: Loss=0.078566, MMD=3.809746, MSE=0.071149, KL=0.006961, L1=0.074170
+2026-05-26 18:57:49,478 - INFO - Best model saved at epoch 1
+2026-05-26 18:58:26,457 - INFO - Epoch 2: Loss=0.040076, MMD=3.941302, MSE=0.033545, KL=0.022047, L1=0.065313
+2026-05-26 18:59:01,209 - INFO - Epoch 3: Loss=0.038734, MMD=4.447920, MSE=0.033147, KL=0.034601, L1=0.055869
+2026-05-26 18:59:36,781 - INFO - Epoch 4: Loss=0.037187, MMD=4.693653, MSE=0.032496, KL=0.044284, L1=0.046909
+2026-05-26 19:00:10,912 - INFO - Epoch 5: Loss=0.036410, MMD=4.719131, MSE=0.032527, KL=0.051808, L1=0.038830
+2026-05-26 19:00:46,418 - INFO - Epoch 6: Loss=1.205164, MMD=1.108891, MSE=0.092032, KL=0.013842, L1=0.042413
+2026-05-26 19:00:46,722 - INFO - Best model saved at epoch 6
+2026-05-26 19:01:28,894 - INFO - Epoch 7: Loss=0.747523, MMD=0.670165, MSE=0.073039, KL=0.007247, L1=0.043184
+2026-05-26 19:01:29,189 - INFO - Best model saved at epoch 7
+2026-05-26 19:02:05,721 - INFO - Epoch 8: Loss=0.712687, MMD=0.637504, MSE=0.070838, KL=0.006261, L1=0.043454
+2026-05-26 19:02:06,012 - INFO - Best model saved at epoch 8
+2026-05-26 19:02:40,998 - INFO - Epoch 9: Loss=0.689630, MMD=0.614777, MSE=0.070498, KL=0.005831, L1=0.043548
+2026-05-26 19:02:41,362 - INFO - Best model saved at epoch 9
+2026-05-26 19:03:16,399 - INFO - Epoch 10: Loss=0.682765, MMD=0.609502, MSE=0.068893, KL=0.005391, L1=0.043702
+2026-05-26 19:03:16,681 - INFO - Best model saved at epoch 10
+2026-05-26 19:03:16,728 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:03:16,730 - INFO - Saving configuration dict...
+2026-05-26 19:03:17,754 - INFO - Started training on device: cpu
+2026-05-26 19:03:17,808 - INFO - Training for 10 epochs...
+2026-05-26 19:03:53,309 - INFO - Epoch 1: Loss=0.079269, MMD=3.850518, MSE=0.071860, KL=0.006072, L1=0.074086
+2026-05-26 19:03:53,656 - INFO - Best model saved at epoch 1
+2026-05-26 19:04:28,847 - INFO - Epoch 2: Loss=0.040037, MMD=3.816592, MSE=0.033502, KL=0.020468, L1=0.065352
+2026-05-26 19:04:29,119 - INFO - Best model saved at epoch 2
+2026-05-26 19:05:04,739 - INFO - Epoch 3: Loss=0.038426, MMD=4.383282, MSE=0.032821, KL=0.032639, L1=0.056046
+2026-05-26 19:05:40,922 - INFO - Epoch 4: Loss=0.037317, MMD=4.623566, MSE=0.032601, KL=0.041719, L1=0.047159
+2026-05-26 19:06:16,201 - INFO - Epoch 5: Loss=0.036209, MMD=4.738840, MSE=0.032293, KL=0.048708, L1=0.039152
+2026-05-26 19:06:51,665 - INFO - Epoch 6: Loss=1.239272, MMD=1.152310, MSE=0.082640, KL=0.011460, L1=0.043226
+2026-05-26 19:06:52,010 - INFO - Best model saved at epoch 6
+2026-05-26 19:07:27,307 - INFO - Epoch 7: Loss=0.759563, MMD=0.681641, MSE=0.073489, KL=0.006443, L1=0.044339
+2026-05-26 19:07:27,580 - INFO - Best model saved at epoch 7
+2026-05-26 19:08:02,492 - INFO - Epoch 8: Loss=0.707942, MMD=0.632525, MSE=0.070938, KL=0.005627, L1=0.044796
+2026-05-26 19:08:02,823 - INFO - Best model saved at epoch 8
+2026-05-26 19:08:37,881 - INFO - Epoch 9: Loss=0.690175, MMD=0.616682, MSE=0.068983, KL=0.005358, L1=0.045095
+2026-05-26 19:08:38,227 - INFO - Best model saved at epoch 9
+2026-05-26 19:09:13,370 - INFO - Epoch 10: Loss=0.689254, MMD=0.616019, MSE=0.068700, KL=0.005069, L1=0.045347
+2026-05-26 19:09:13,681 - INFO - Best model saved at epoch 10
+2026-05-26 19:18:55,571 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 19:18:55,572 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 19:18:59,835 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:18:59,837 - INFO - Saving configuration dict...
+2026-05-26 19:19:01,864 - INFO - Started training on device: cpu
+2026-05-26 19:19:02,789 - INFO - Training for 10 epochs...
+2026-05-26 19:19:33,150 - INFO - Epoch 1: Loss=0.078355, MMD=3.807501, MSE=0.070934, KL=0.007214, L1=0.074207
+2026-05-26 19:19:33,535 - INFO - Best model saved at epoch 1
+2026-05-26 19:20:08,676 - INFO - Epoch 2: Loss=0.039992, MMD=3.985609, MSE=0.033471, KL=0.023014, L1=0.065210
+2026-05-26 19:20:42,468 - INFO - Epoch 3: Loss=0.038768, MMD=4.474207, MSE=0.033210, KL=0.035553, L1=0.055579
+2026-05-26 19:21:15,443 - INFO - Epoch 4: Loss=0.037302, MMD=4.680634, MSE=0.032648, KL=0.045133, L1=0.046541
+2026-05-26 19:21:47,535 - INFO - Epoch 5: Loss=0.036438, MMD=4.667944, MSE=0.032597, KL=0.053522, L1=0.038411
+2026-05-26 19:22:20,102 - INFO - Epoch 6: Loss=1.220265, MMD=1.127772, MSE=0.088371, KL=0.017754, L1=0.041220
+2026-05-26 19:22:20,351 - INFO - Best model saved at epoch 6
+2026-05-26 19:22:53,957 - INFO - Epoch 7: Loss=0.753630, MMD=0.678285, MSE=0.071128, KL=0.009048, L1=0.042169
+2026-05-26 19:22:54,252 - INFO - Best model saved at epoch 7
+2026-05-26 19:23:27,880 - INFO - Epoch 8: Loss=0.703408, MMD=0.629841, MSE=0.069332, KL=0.007582, L1=0.042351
+2026-05-26 19:23:28,173 - INFO - Best model saved at epoch 8
+2026-05-26 19:24:01,953 - INFO - Epoch 9: Loss=0.692136, MMD=0.620983, MSE=0.066897, KL=0.006889, L1=0.042561
+2026-05-26 19:24:02,233 - INFO - Best model saved at epoch 9
+2026-05-26 19:24:36,214 - INFO - Epoch 10: Loss=0.670061, MMD=0.599560, MSE=0.066225, KL=0.006264, L1=0.042766
+2026-05-26 19:24:36,516 - INFO - Best model saved at epoch 10
+2026-05-26 19:24:36,569 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:24:36,571 - INFO - Saving configuration dict...
+2026-05-26 19:24:38,583 - INFO - Started training on device: cpu
+2026-05-26 19:24:38,633 - INFO - Training for 10 epochs...
+2026-05-26 19:25:13,211 - INFO - Epoch 1: Loss=0.079385, MMD=3.825197, MSE=0.071988, KL=0.006353, L1=0.073972
+2026-05-26 19:25:13,574 - INFO - Best model saved at epoch 1
+2026-05-26 19:25:46,840 - INFO - Epoch 2: Loss=0.040164, MMD=3.908320, MSE=0.033670, KL=0.021516, L1=0.064942
+2026-05-26 19:26:22,704 - INFO - Epoch 3: Loss=0.038812, MMD=4.408173, MSE=0.033276, KL=0.033882, L1=0.055362
+2026-05-26 19:26:59,502 - INFO - Epoch 4: Loss=0.037534, MMD=4.637891, MSE=0.032913, KL=0.043299, L1=0.046208
+2026-05-26 19:30:05,152 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=2, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 19:30:05,153 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 19:30:08,577 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:30:08,579 - INFO - Saving configuration dict...
+2026-05-26 19:30:10,244 - INFO - Started training on device: cpu
+2026-05-26 19:30:11,098 - INFO - Training for 2 epochs...
+2026-05-26 19:30:55,913 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 19:30:55,914 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 19:30:59,732 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:30:59,733 - INFO - Saving configuration dict...
+2026-05-26 19:31:01,679 - INFO - Started training on device: cpu
+2026-05-26 19:31:02,541 - INFO - Training for 10 epochs...
+2026-05-26 19:31:23,758 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-26 19:31:23,758 - INFO - Loading Norman2019_reduced dataset
+2026-05-26 19:31:27,212 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:31:27,214 - INFO - Saving configuration dict...
+2026-05-26 19:31:28,973 - INFO - Started training on device: cpu
+2026-05-26 19:31:29,861 - INFO - Training for 10 epochs...
+2026-05-26 19:31:58,310 - INFO - Epoch 1: Loss=0.079270, MMD=3.812012, MSE=0.071847, KL=0.006939, L1=0.074226
+2026-05-26 19:31:58,591 - INFO - Best model saved at epoch 1
+2026-05-26 19:32:30,831 - INFO - Epoch 2: Loss=0.040562, MMD=3.936348, MSE=0.034042, KL=0.022084, L1=0.065199
+2026-05-26 19:33:02,407 - INFO - Epoch 3: Loss=0.039110, MMD=4.455298, MSE=0.033551, KL=0.034406, L1=0.055587
+2026-05-26 19:33:34,455 - INFO - Epoch 4: Loss=0.037675, MMD=4.675360, MSE=0.033016, KL=0.043639, L1=0.046594
+2026-05-26 19:34:06,728 - INFO - Epoch 5: Loss=0.036606, MMD=4.636048, MSE=0.032747, KL=0.051239, L1=0.038587
+2026-05-26 19:34:40,732 - INFO - Epoch 6: Loss=1.198424, MMD=1.104230, MSE=0.089993, KL=0.014155, L1=0.042012
+2026-05-26 19:34:41,125 - INFO - Best model saved at epoch 6
+2026-05-26 19:35:17,851 - INFO - Epoch 7: Loss=0.746153, MMD=0.669086, MSE=0.072789, KL=0.008005, L1=0.042782
+2026-05-26 19:35:18,129 - INFO - Best model saved at epoch 7
+2026-05-26 19:35:53,621 - INFO - Epoch 8: Loss=0.699518, MMD=0.625438, MSE=0.069781, KL=0.006976, L1=0.042991
+2026-05-26 19:35:53,952 - INFO - Best model saved at epoch 8
+2026-05-26 19:36:28,775 - INFO - Epoch 9: Loss=0.688792, MMD=0.615894, MSE=0.068576, KL=0.006101, L1=0.043218
+2026-05-26 19:36:29,032 - INFO - Best model saved at epoch 9
+2026-05-26 19:37:05,968 - INFO - Epoch 10: Loss=0.678799, MMD=0.606236, MSE=0.068221, KL=0.005696, L1=0.043421
+2026-05-26 19:37:06,237 - INFO - Best model saved at epoch 10
+2026-05-26 19:37:06,279 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-26 19:37:06,281 - INFO - Saving configuration dict...
+2026-05-26 19:37:07,776 - INFO - Started training on device: cpu
+2026-05-26 19:37:07,815 - INFO - Training for 10 epochs...
+2026-05-26 19:37:42,626 - INFO - Epoch 1: Loss=0.080050, MMD=3.883379, MSE=0.072637, KL=0.006296, L1=0.074124
+2026-05-26 19:37:42,918 - INFO - Best model saved at epoch 1
+2026-05-26 19:38:17,975 - INFO - Epoch 2: Loss=0.040505, MMD=3.873317, MSE=0.033971, KL=0.021093, L1=0.065345
+2026-05-26 19:38:18,326 - INFO - Best model saved at epoch 2
+2026-05-26 19:38:53,428 - INFO - Epoch 3: Loss=0.038904, MMD=4.384636, MSE=0.033312, KL=0.033367, L1=0.055923
+2026-05-26 19:39:28,168 - INFO - Epoch 4: Loss=0.038075, MMD=4.609592, MSE=0.033395, KL=0.043026, L1=0.046799
+2026-05-26 19:40:06,273 - INFO - Epoch 5: Loss=0.036540, MMD=4.708572, MSE=0.032685, KL=0.050968, L1=0.038554
+2026-05-26 19:40:43,911 - INFO - Epoch 6: Loss=1.240459, MMD=1.151374, MSE=0.084800, KL=0.011812, L1=0.042854
+2026-05-26 19:40:44,355 - INFO - Best model saved at epoch 6
+2026-05-26 19:41:20,460 - INFO - Epoch 7: Loss=0.747082, MMD=0.669480, MSE=0.073193, KL=0.006450, L1=0.044093
+2026-05-26 19:41:20,767 - INFO - Best model saved at epoch 7
+2026-05-26 19:41:55,207 - INFO - Epoch 8: Loss=0.725555, MMD=0.648822, MSE=0.072255, KL=0.005462, L1=0.044780
+2026-05-26 19:41:55,481 - INFO - Best model saved at epoch 8
+2026-05-26 19:42:29,858 - INFO - Epoch 9: Loss=0.689749, MMD=0.615986, MSE=0.069254, KL=0.004933, L1=0.045094
+2026-05-26 19:42:30,153 - INFO - Best model saved at epoch 9
+2026-05-26 19:43:07,464 - INFO - Epoch 10: Loss=0.684222, MMD=0.609995, MSE=0.069698, KL=0.004586, L1=0.045284
+2026-05-26 19:43:07,870 - INFO - Best model saved at epoch 10
+2026-05-27 14:46:15,143 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-27 14:46:15,145 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 14:46:19,252 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 14:46:19,259 - INFO - Saving configuration dict...
+2026-05-27 14:46:21,072 - INFO - Started training on device: cpu
+2026-05-27 14:46:22,487 - INFO - Training for 10 epochs...
+2026-05-27 14:48:19,048 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=None, cdim=None, log=False)
+2026-05-27 14:48:19,049 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 14:48:22,438 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 14:48:22,485 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 14:48:22,486 - INFO - Saving configuration dict...
+2026-05-27 14:48:23,843 - INFO - Started training on device: cpu
+2026-05-27 14:48:24,266 - INFO - Training for 10 epochs...
+2026-05-27 14:48:50,874 - INFO - Epoch 1: Loss=0.078743, MMD=3.804410, MSE=0.071313, KL=0.006725, L1=0.074297
+2026-05-27 14:48:51,170 - INFO - Best model saved at epoch 1
+2026-05-27 14:49:29,627 - INFO - Epoch 2: Loss=0.039814, MMD=3.921151, MSE=0.033272, KL=0.021678, L1=0.065421
+2026-05-27 14:50:02,039 - INFO - Epoch 3: Loss=0.038520, MMD=4.466594, MSE=0.032936, KL=0.034176, L1=0.055838
+2026-05-27 14:50:33,800 - INFO - Epoch 4: Loss=0.037091, MMD=4.685016, MSE=0.032422, KL=0.043870, L1=0.046686
+2026-05-27 14:51:05,973 - INFO - Epoch 5: Loss=0.036294, MMD=4.756288, MSE=0.032447, KL=0.051298, L1=0.038471
+2026-05-27 14:51:37,015 - INFO - Epoch 6: Loss=1.251859, MMD=1.162408, MSE=0.085202, KL=0.013031, L1=0.042495
+2026-05-27 14:51:37,260 - INFO - Best model saved at epoch 6
+2026-05-27 14:52:07,856 - INFO - Epoch 7: Loss=0.745536, MMD=0.668161, MSE=0.073012, KL=0.007426, L1=0.043624
+2026-05-27 14:52:08,105 - INFO - Best model saved at epoch 7
+2026-05-27 14:52:39,775 - INFO - Epoch 8: Loss=0.716387, MMD=0.640575, MSE=0.071425, KL=0.006404, L1=0.043876
+2026-05-27 14:52:40,021 - INFO - Best model saved at epoch 8
+2026-05-27 14:53:12,309 - INFO - Epoch 9: Loss=0.689359, MMD=0.615694, MSE=0.069276, KL=0.006002, L1=0.043884
+2026-05-27 14:53:12,604 - INFO - Best model saved at epoch 9
+2026-05-27 14:53:44,595 - INFO - Epoch 10: Loss=0.688846, MMD=0.615478, MSE=0.068972, KL=0.005308, L1=0.043967
+2026-05-27 14:53:44,850 - INFO - Best model saved at epoch 10
+2026-05-27 14:53:44,851 - INFO - 
+=== Starting Run 2/2 ===
+2026-05-27 14:53:44,889 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 14:53:44,890 - INFO - Saving configuration dict...
+2026-05-27 14:53:46,395 - INFO - Started training on device: cpu
+2026-05-27 14:53:46,441 - INFO - Training for 10 epochs...
+2026-05-27 14:54:16,065 - INFO - Epoch 1: Loss=0.079194, MMD=3.845743, MSE=0.071792, KL=0.006295, L1=0.074012
+2026-05-27 14:54:16,315 - INFO - Best model saved at epoch 1
+2026-05-27 14:54:49,399 - INFO - Epoch 2: Loss=0.040131, MMD=3.842530, MSE=0.033623, KL=0.020672, L1=0.065073
+2026-05-27 14:54:49,763 - INFO - Best model saved at epoch 2
+2026-05-27 14:55:21,620 - INFO - Epoch 3: Loss=0.038515, MMD=4.403221, MSE=0.032952, KL=0.032565, L1=0.055629
+2026-05-27 14:55:59,390 - INFO - Epoch 4: Loss=0.037149, MMD=4.617965, MSE=0.032490, KL=0.042227, L1=0.046591
+2026-05-27 14:56:33,666 - INFO - Epoch 5: Loss=0.036496, MMD=4.742417, MSE=0.032653, KL=0.049446, L1=0.038429
+2026-05-27 14:57:04,947 - INFO - Epoch 6: Loss=1.231392, MMD=1.141372, MSE=0.085784, KL=0.012753, L1=0.042358
+2026-05-27 14:57:05,228 - INFO - Best model saved at epoch 6
+2026-05-27 14:57:36,396 - INFO - Epoch 7: Loss=0.743221, MMD=0.666032, MSE=0.072793, KL=0.006792, L1=0.043955
+2026-05-27 14:57:36,742 - INFO - Best model saved at epoch 7
+2026-05-27 14:58:12,834 - INFO - Epoch 8: Loss=0.713377, MMD=0.637069, MSE=0.071865, KL=0.005922, L1=0.044420
+2026-05-27 14:58:13,201 - INFO - Best model saved at epoch 8
+2026-05-27 14:58:45,773 - INFO - Epoch 9: Loss=0.698125, MMD=0.623349, MSE=0.070307, KL=0.005397, L1=0.044691
+2026-05-27 14:58:46,029 - INFO - Best model saved at epoch 9
+2026-05-27 14:59:15,080 - INFO - Epoch 10: Loss=0.681447, MMD=0.607459, MSE=0.069487, KL=0.005038, L1=0.045005
+2026-05-27 14:59:15,341 - INFO - Best model saved at epoch 10
+2026-05-27 15:03:20,891 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:03:24,050 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:03:24,050 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:03:24,064 - INFO - Saving configuration dict...
+2026-05-27 15:03:59,035 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:04:02,229 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:04:02,230 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:04:02,246 - INFO - Saving configuration dict...
+2026-05-27 15:04:47,328 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:04:50,215 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:04:50,215 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:04:50,240 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 15:04:50,241 - INFO - Saving configuration dict...
+2026-05-27 15:04:52,014 - INFO - Started training on device: cpu
+2026-05-27 15:04:52,959 - INFO - Training for 10 epochs...
+2026-05-27 15:05:19,129 - INFO - Epoch 1: Loss=0.079476, MMD=3.801902, MSE=0.072055, KL=0.006746, L1=0.074215
+2026-05-27 15:05:19,356 - INFO - Best model saved at epoch 1
+2026-05-27 15:05:47,381 - INFO - Epoch 2: Loss=0.040306, MMD=3.931539, MSE=0.033785, KL=0.021637, L1=0.065212
+2026-05-27 15:08:09,305 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:08:12,509 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:08:12,510 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:08:12,541 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 15:08:12,543 - INFO - Saving configuration dict...
+2026-05-27 15:08:14,887 - INFO - Started training on device: cpu
+2026-05-27 15:08:15,760 - INFO - Training for 10 epochs...
+2026-05-27 15:08:44,430 - INFO - Epoch 1: Loss=0.080091, MMD=3.864493, MSE=0.072766, KL=0.006671, L1=0.073244
+2026-05-27 15:08:44,661 - INFO - Best model saved at epoch 1
+2026-05-27 15:09:11,903 - INFO - Epoch 2: Loss=0.040155, MMD=3.917272, MSE=0.033776, KL=0.021491, L1=0.063786
+2026-05-27 15:09:12,134 - INFO - Best model saved at epoch 2
+2026-05-27 15:09:39,812 - INFO - Epoch 3: Loss=0.038660, MMD=4.416756, MSE=0.033297, KL=0.033208, L1=0.053625
+2026-05-27 15:10:07,007 - INFO - Epoch 4: Loss=0.037426, MMD=4.627057, MSE=0.033042, KL=0.042930, L1=0.043836
+2026-05-27 15:10:34,580 - INFO - Epoch 5: Loss=0.036092, MMD=4.697011, MSE=0.032558, KL=0.051178, L1=0.035335
+2026-05-27 15:11:03,617 - INFO - Epoch 6: Loss=1.221480, MMD=1.133228, MSE=0.084268, KL=0.016276, L1=0.039832
+2026-05-27 15:11:03,870 - INFO - Best model saved at epoch 6
+2026-05-27 15:11:32,398 - INFO - Epoch 7: Loss=0.747266, MMD=0.672853, MSE=0.070318, KL=0.009653, L1=0.040950
+2026-05-27 15:11:32,665 - INFO - Best model saved at epoch 7
+2026-05-27 15:12:01,293 - INFO - Epoch 8: Loss=0.722878, MMD=0.648630, MSE=0.070109, KL=0.007628, L1=0.041391
+2026-05-27 15:12:01,541 - INFO - Best model saved at epoch 8
+2026-05-27 15:12:30,692 - INFO - Epoch 9: Loss=0.692567, MMD=0.620470, MSE=0.067932, KL=0.006854, L1=0.041647
+2026-05-27 15:12:30,960 - INFO - Best model saved at epoch 9
+2026-05-27 15:13:02,544 - INFO - Epoch 10: Loss=0.680879, MMD=0.609318, MSE=0.067388, KL=0.006335, L1=0.041731
+2026-05-27 15:13:02,845 - INFO - Best model saved at epoch 10
+2026-05-27 15:13:02,852 - INFO - 
+=== Starting Run 2/2 ===
+2026-05-27 15:13:02,853 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:13:02,887 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 15:13:02,889 - INFO - Saving configuration dict...
+2026-05-27 15:13:04,556 - INFO - Started training on device: cpu
+2026-05-27 15:13:04,629 - INFO - Training for 10 epochs...
+2026-05-27 15:13:35,488 - INFO - Epoch 1: Loss=0.079129, MMD=3.839072, MSE=0.071704, KL=0.006679, L1=0.074244
+2026-05-27 15:13:35,786 - INFO - Best model saved at epoch 1
+2026-05-27 15:14:07,445 - INFO - Epoch 2: Loss=0.040354, MMD=3.936138, MSE=0.033818, KL=0.021796, L1=0.065362
+2026-05-27 15:14:37,970 - INFO - Epoch 3: Loss=0.038942, MMD=4.468693, MSE=0.033356, KL=0.034146, L1=0.055858
+2026-05-27 15:15:09,829 - INFO - Epoch 4: Loss=0.037766, MMD=4.672089, MSE=0.033080, KL=0.043742, L1=0.046865
+2026-05-27 15:15:40,148 - INFO - Epoch 5: Loss=0.036261, MMD=4.602563, MSE=0.032376, KL=0.051710, L1=0.038845
+2026-05-27 15:16:13,618 - INFO - Epoch 6: Loss=1.203980, MMD=1.112431, MSE=0.087435, KL=0.014131, L1=0.041139
+2026-05-27 15:16:13,899 - INFO - Best model saved at epoch 6
+2026-05-27 15:16:46,604 - INFO - Epoch 7: Loss=0.740305, MMD=0.664334, MSE=0.071766, KL=0.006717, L1=0.042052
+2026-05-27 15:16:46,909 - INFO - Best model saved at epoch 7
+2026-05-27 15:17:20,014 - INFO - Epoch 8: Loss=0.705655, MMD=0.631884, MSE=0.069524, KL=0.005913, L1=0.042466
+2026-05-27 15:17:20,368 - INFO - Best model saved at epoch 8
+2026-05-27 15:17:53,279 - INFO - Epoch 9: Loss=0.680250, MMD=0.608332, MSE=0.067664, KL=0.005568, L1=0.042547
+2026-05-27 15:17:53,534 - INFO - Best model saved at epoch 9
+2026-05-27 15:18:26,323 - INFO - Epoch 10: Loss=0.675474, MMD=0.603542, MSE=0.067664, KL=0.005221, L1=0.042682
+2026-05-27 15:18:26,587 - INFO - Best model saved at epoch 10
+2026-05-27 15:28:04,509 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:28:07,719 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:28:07,719 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:28:07,727 - INFO - Saving configuration dict...
+2026-05-27 15:28:09,035 - INFO - Started training on device: cpu
+2026-05-27 15:28:09,060 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 15:28:09,898 - INFO - Training for 10 epochs...
+2026-05-27 15:28:35,158 - INFO - Epoch 1: Loss=0.079157, MMD=3.851742, MSE=0.071840, KL=0.006990, L1=0.073164
+2026-05-27 15:28:35,356 - INFO - Best model saved at epoch 1
+2026-05-27 15:29:02,297 - INFO - Epoch 2: Loss=0.039807, MMD=3.953183, MSE=0.033448, KL=0.022154, L1=0.063592
+2026-05-27 15:29:30,561 - INFO - Epoch 3: Loss=0.037763, MMD=4.432261, MSE=0.032426, KL=0.034265, L1=0.053370
+2026-05-27 15:30:01,294 - INFO - Epoch 4: Loss=0.036792, MMD=4.644707, MSE=0.032437, KL=0.043625, L1=0.043558
+2026-05-27 15:30:32,479 - INFO - Epoch 5: Loss=0.035759, MMD=4.718231, MSE=0.032245, KL=0.051339, L1=0.035131
+2026-05-27 15:31:03,407 - INFO - Epoch 6: Loss=1.230430, MMD=1.142254, MSE=0.084186, KL=0.015797, L1=0.039893
+2026-05-27 15:31:03,662 - INFO - Best model saved at epoch 6
+2026-05-27 15:31:32,610 - INFO - Epoch 7: Loss=0.741065, MMD=0.666672, MSE=0.070307, KL=0.009282, L1=0.040851
+2026-05-27 15:31:32,864 - INFO - Best model saved at epoch 7
+2026-05-27 15:32:04,023 - INFO - Epoch 8: Loss=0.722343, MMD=0.649018, MSE=0.069207, KL=0.007469, L1=0.041187
+2026-05-27 15:32:04,278 - INFO - Best model saved at epoch 8
+2026-05-27 15:32:34,096 - INFO - Epoch 9: Loss=0.702857, MMD=0.630049, MSE=0.068681, KL=0.006461, L1=0.041272
+2026-05-27 15:32:34,336 - INFO - Best model saved at epoch 9
+2026-05-27 15:33:05,763 - INFO - Epoch 10: Loss=0.687614, MMD=0.614732, MSE=0.068736, KL=0.005586, L1=0.041462
+2026-05-27 15:33:06,032 - INFO - Best model saved at epoch 10
+2026-05-27 15:33:06,037 - INFO - 
+=== Starting Run 2/2 ===
+2026-05-27 15:33:06,038 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:33:06,060 - INFO - Saving configuration dict...
+2026-05-27 15:33:07,632 - INFO - Started training on device: cpu
+2026-05-27 15:33:07,656 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 15:33:07,700 - INFO - Training for 10 epochs...
+2026-05-27 15:33:38,853 - INFO - Epoch 1: Loss=0.078417, MMD=3.784110, MSE=0.071003, KL=0.007034, L1=0.074142
+2026-05-27 15:33:39,107 - INFO - Best model saved at epoch 1
+2026-05-27 15:34:12,244 - INFO - Epoch 2: Loss=0.039917, MMD=3.962952, MSE=0.033415, KL=0.022216, L1=0.065021
+2026-05-27 15:34:45,406 - INFO - Epoch 3: Loss=0.038475, MMD=4.480158, MSE=0.032947, KL=0.034884, L1=0.055275
+2026-05-27 15:35:18,082 - INFO - Epoch 4: Loss=0.037174, MMD=4.697023, MSE=0.032565, KL=0.044807, L1=0.046092
+2026-05-27 15:35:51,489 - INFO - Epoch 5: Loss=0.035901, MMD=4.735706, MSE=0.032104, KL=0.052261, L1=0.037968
+2026-05-27 15:36:25,376 - INFO - Epoch 6: Loss=1.208137, MMD=1.116448, MSE=0.087561, KL=0.017469, L1=0.041287
+2026-05-27 15:36:25,687 - INFO - Best model saved at epoch 6
+2026-05-27 15:37:01,820 - INFO - Epoch 7: Loss=0.733366, MMD=0.657047, MSE=0.072087, KL=0.008884, L1=0.042316
+2026-05-27 15:37:02,113 - INFO - Best model saved at epoch 7
+2026-05-27 15:37:35,122 - INFO - Epoch 8: Loss=0.700079, MMD=0.624990, MSE=0.070822, KL=0.007325, L1=0.042675
+2026-05-27 15:37:35,378 - INFO - Best model saved at epoch 8
+2026-05-27 15:38:07,792 - INFO - Epoch 9: Loss=0.688544, MMD=0.614817, MSE=0.069434, KL=0.006610, L1=0.042935
+2026-05-27 15:38:08,055 - INFO - Best model saved at epoch 9
+2026-05-27 15:38:40,625 - INFO - Epoch 10: Loss=0.685340, MMD=0.613052, MSE=0.067983, KL=0.006076, L1=0.043051
+2026-05-27 15:38:40,888 - INFO - Best model saved at epoch 10
+2026-05-27 15:53:00,571 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:53:04,563 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:53:04,563 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:53:04,578 - INFO - Saving configuration dict...
+2026-05-27 15:53:06,121 - INFO - Started training on device: cpu
+2026-05-27 15:53:06,136 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 15:54:00,023 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:54:03,556 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:54:03,557 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:54:03,572 - INFO - Saving configuration dict...
+2026-05-27 15:54:04,994 - INFO - Started training on device: cpu
+2026-05-27 15:54:40,200 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:54:43,809 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-27 15:54:43,810 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=2, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:54:43,823 - INFO - Saving configuration dict...
+2026-05-27 15:54:45,377 - INFO - Started training on device: cpu
+2026-05-27 15:54:46,354 - INFO - Training for 10 epochs...
+2026-05-27 15:55:06,145 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:55:09,823 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 15:55:09,824 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:55:09,843 - INFO - Saving configuration dict...
+2026-05-27 15:55:11,368 - INFO - Started training on device: cpu
+2026-05-27 15:56:57,552 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 15:57:00,839 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 15:57:00,840 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 15:57:00,858 - INFO - Saving configuration dict...
+2026-05-27 15:57:02,456 - INFO - Started training on device: cpu
+2026-05-27 16:01:12,635 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 16:01:15,851 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 16:01:15,852 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 16:01:15,865 - INFO - Saving configuration dict...
+2026-05-27 16:01:17,423 - INFO - Started training on device: cpu
+2026-05-27 16:01:17,434 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 16:01:46,474 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 16:01:49,759 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 16:01:49,760 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 16:01:49,776 - INFO - Saving configuration dict...
+2026-05-27 16:01:51,248 - INFO - Started training on device: cpu
+2026-05-27 16:01:51,272 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 16:02:31,451 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 16:02:34,631 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 16:02:34,632 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 16:02:34,653 - INFO - Saving configuration dict...
+2026-05-27 16:02:36,127 - INFO - Started training on device: cpu
+2026-05-27 16:02:36,154 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 16:02:36,156 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-05-27 16:02:36,938 - INFO - Training for 10 epochs...
+2026-05-27 16:04:59,652 - INFO - Epoch 1: Loss=0.058372, MMD=4.954544, MSE=0.051211, KL=0.032594, L1=0.071614
+2026-05-27 16:04:59,859 - INFO - Best model saved at epoch 1
+2026-05-27 16:07:31,954 - INFO - Epoch 2: Loss=0.038969, MMD=5.339367, MSE=0.033229, KL=0.059632, L1=0.057394
+2026-05-27 16:08:44,659 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 16:08:48,088 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 16:08:48,089 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 16:08:48,104 - INFO - Saving configuration dict...
+2026-05-27 16:08:49,924 - INFO - Started training on device: cpu
+2026-05-27 16:08:49,940 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 16:08:49,941 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-05-27 16:08:50,816 - INFO - Training for 10 epochs...
+2026-05-27 16:09:10,659 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 16:09:13,945 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 16:09:13,946 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 16:09:13,957 - INFO - Saving configuration dict...
+2026-05-27 16:09:15,581 - INFO - Started training on device: cpu
+2026-05-27 16:09:15,599 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 16:09:15,600 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-05-27 16:09:16,357 - INFO - Training for 10 epochs...
+2026-05-27 16:13:13,333 - INFO - Epoch 1: Loss=0.042069, MMD=6.011182, MSE=0.037097, KL=0.236247, L1=0.049719
+2026-05-27 16:13:13,539 - INFO - Best model saved at epoch 1
+2026-05-27 16:17:04,982 - INFO - Epoch 2: Loss=0.034859, MMD=6.223223, MSE=0.033328, KL=0.321140, L1=0.015310
+2026-05-27 16:20:55,601 - INFO - Epoch 3: Loss=0.033547, MMD=6.224787, MSE=0.033089, KL=0.346971, L1=0.004587
+2026-05-27 16:47:23,335 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 16:47:26,422 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 16:47:26,422 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 16:47:26,442 - INFO - Saving configuration dict...
+2026-05-27 16:47:27,960 - INFO - Started training on device: cpu
+2026-05-27 16:47:27,992 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-27 16:47:28,001 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-05-27 19:43:42,681 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 19:43:46,068 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 19:43:46,069 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 19:43:46,094 - INFO - Saving configuration dict...
+2026-05-27 19:43:47,614 - INFO - Started training on device: cpu
+2026-05-27 19:46:24,358 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 19:46:27,502 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 19:46:27,502 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 19:46:27,514 - INFO - Saving configuration dict...
+2026-05-27 19:46:28,929 - INFO - Started training on device: cpu
+2026-05-27 19:46:43,443 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 19:46:46,936 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 19:46:46,939 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 19:46:46,958 - INFO - Saving configuration dict...
+2026-05-27 19:46:48,335 - INFO - Started training on device: cpu
+2026-05-27 19:49:19,611 - INFO - Loading Norman2019_reduced dataset
+2026-05-27 19:49:22,905 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-27 19:49:22,906 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-27 19:49:22,926 - INFO - Saving configuration dict...
+2026-05-27 19:49:24,371 - INFO - Started training on device: cpu
+2026-05-27 19:49:25,557 - INFO - Training for 10 epochs...
+2026-05-28 06:47:20,058 - INFO - Loading Norman2019_reduced dataset
+2026-05-28 06:47:23,949 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-28 06:47:23,954 - INFO - Configuration: Options(name='example', model='sena', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-28 06:47:23,964 - INFO - Saving configuration dict...
+2026-05-28 06:47:25,766 - INFO - Started training on device: cpu
+2026-05-28 06:47:26,539 - INFO - Training for 10 epochs...
+2026-05-28 06:48:03,528 - INFO - Epoch 1: Loss=0.047749, MMD=5.008790, MSE=0.041623, KL=0.094765, L1=0.061264
+2026-05-28 06:48:03,835 - INFO - Best model saved at epoch 1
+2026-05-28 06:49:07,191 - INFO - Loading Norman2019_reduced dataset
+2026-05-28 06:49:10,443 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-28 06:49:10,447 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-28 06:49:10,454 - INFO - Saving configuration dict...
+2026-05-28 06:49:11,976 - INFO - Started training on device: cpu
+2026-05-28 06:55:08,585 - INFO - Loading Norman2019_reduced dataset
+2026-05-28 06:55:11,740 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-28 06:55:11,743 - INFO - Configuration: Options(name='example', model='sena2', dataset_name='Norman2019_reduced', batch_size=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed=42, num_runs=1, current_run=None, dim=5000, cdim=105, log=False)
+2026-05-28 06:55:11,748 - INFO - Saving configuration dict...
+2026-05-28 06:55:13,170 - INFO - Started training on device: cpu
+2026-05-28 06:55:13,198 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-05-28 06:55:13,201 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-05-28 06:55:13,202 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-05-28 06:55:13,885 - INFO - Training for 10 epochs...

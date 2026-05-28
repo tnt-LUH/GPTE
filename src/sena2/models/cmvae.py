@@ -12,24 +12,20 @@ from .netactivity import NetworkActivity_layer
 # VAE model with causal layer and mmd loss
 class CMVAE(nn.Module):
     def __init__(
-        # mode depend
         self,
-        dim,  # the sample dimension
-        z_dim,  # dimesion of latent space
-        c_dim,  # dimension of the intervention encoding
-        device=None,  # cuda sonst cpu
-        mode="sena2",  # "original"(og D-VAE), "sena"(NetworkActivity_layer) "sena2"(GenePathwayTransformerEncoder)
-        gos=None,  # gene ontology set
-        rel_dict=None,  # relational dictionary between go - gene sets
-        gpmask: torch.Tensor = None,  # welche mask transformer
-        gene_indices: torch.Tensor = None,  # für encoder "sena2"
-        pathway_indices: torch.Tensor = None,  # für encoder "sena2"
-        sena_lambda=None,  # sena leakage factor
-        ###############################################################################
+        dim,
+        z_dim,
+        c_dim,
+        device=None,
+        mode="sena2",
+        gos=None,
+        rel_dict=None,
+        gene_dict=None,
+        sena_lambda=None,
         edim=None,
         heads=None,
         layers=None,
-        ###############################################################################
+        batch_size=None,
     ):
         super(CMVAE, self).__init__()
 
@@ -46,30 +42,48 @@ class CMVAE(nn.Module):
         self.dim = dim
 
         """Mode dependant layer choice"""
-        # depedning on mode: "orignial", "sena", "sena2" encoder
         if mode == "original":
-            self.fc1 = nn.Linear(
-                self.dim, len(gos)
-            )  # linear mapping from genes → gene sets
+            self.fc1 = nn.Linear(self.dim, len(gos))
             weights_init(self.fc1)
 
         elif mode == "sena":
             # connect initial gene space to gene sets
             self.fc1 = NetworkActivity_layer(
-                self.dim,  # number of input genes
-                len(gos),  # number of gos, dimension after prejection
+                self.dim,
+                len(gos),
                 rel_dict,
                 device=device,
                 lambda_parameter=sena_lambda,
             )
         elif mode == "sena2":
+            # Build the gene-pathway mask.
+            n_genes = len(gene_dict)
+            n_pathways = len(gos)
+            gpmask = torch.zeros((n_genes, n_pathways), dtype=torch.float32)
+            for gene_index, pathway_indices in rel_dict.items():
+                for pathway_index in pathway_indices:
+                    gpmask[gene_index, pathway_index] = 1.0
+            log.info(f"Built gene-pathway mask with shape: {gpmask.shape}")
+
+            # Build the gene indices and pathway indices.
+            gene_indices = torch.arange(n_genes)
+            pathway_indices = torch.arange(n_pathways)
+
+            # Expand gene and pathway indices to batch size.
+            batch_size = batch_size
+            gene_indices = gene_indices.unsqueeze(0).expand(batch_size, -1)
+            pathway_indices = pathway_indices.unsqueeze(0).expand(batch_size, -1)
+
+            # Move tensors to device.
+            device = self.device
+            gpmask.to(device)
+            gene_indices = gene_indices.to(device)
+            pathway_indices = pathway_indices.to(device)
             n_genes = gpmask.shape[0]
             n_pathways = gpmask.shape[1]
-            ###########################################################################
             d_embed = edim
             n_heads = heads
             n_layers = layers
-            ###########################################################################
             mask_type = "static"
             W_init = gpmask  # noqa: N806
 
@@ -78,6 +92,14 @@ class CMVAE(nn.Module):
                 f"n_genes={n_genes}, n_pathways={n_pathways}, d_embed={d_embed}, "
                 f"n_heads={n_heads}, n_layers={n_layers}, mask_type={mask_type}"
             )
+
+            n_genes = gpmask.shape[0]
+            n_pathways = gpmask.shape[1]
+            d_embed = edim
+            n_heads = heads
+            n_layers = layers
+            mask_type = "static"
+            W_init = gpmask  # noqa: N806
 
             self.fc1 = GenePathwayTransformerEncoder(
                 n_genes,

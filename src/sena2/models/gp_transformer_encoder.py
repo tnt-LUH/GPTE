@@ -18,58 +18,6 @@ class GeneEmbeddingLayer(nn.Module):
         return modulated_gene_embeddings
 
 
-# class GeneEmbeddingLayer(nn.Module):
-#     def __init__(self, n_genes: int, d_embed: int, g_embed_type: str):
-#         super().__init__()
-#         self.g_embed_type = g_embed_type
-#         self.embedding = nn.Embedding(num_embeddings=n_genes, embedding_dim=d_embed)
-
-#         if self.g_embed_type == "delta":
-#             # Small MLP
-#             # Non-linear relation betweenn expression and modulation
-#             self.expression_encoder = nn.Sequential(
-#                 nn.Linear(1, d_embed // 2),
-#                 nn.GELU(),  # oder ReLU
-#                 nn.Linear(d_embed // 2, d_embed),  # Output for addition
-#             )
-
-# def forward(
-#     self, gene_indices: torch.Tensor, expression_values: torch.Tensor
-# ) -> torch.Tensor:
-#     if self.g_embed_type == "delta":
-#         """Args:
-#             gene_indices: (B, G) - Indizes der Gene
-#             expression_values: (B, G) - Kontinuierliche Expressionswerte
-#         Returns:
-#             modulated_embeddings: (B, G, d_embed).
-#         """  # noqa: D205
-#         # Get base embeddings
-#         gene_embed = self.embedding(gene_indices)  # Shape: (B, G, d_embed)
-
-#         # Add dimesnions for MLP
-#         expr = expression_values.unsqueeze(-1)  # Shape: (B, G, 1)
-
-#         # Stabilize expression values
-#         expr_log = torch.log(1 + expr)
-
-#         # Calculate delta
-#         delta = self.expression_encoder(expr_log)  # Shape: (B, G, d_embed)
-
-#         # Calculate modulated gene embeddings
-#         delta_gene_embeddings = gene_embed + delta
-
-#         return delta_gene_embeddings
-
-#     elif self.g_embed_type == "scalar":
-#         gene_embeddings = self.embedding(gene_indices)
-#         scalar_gene_embeddings = gene_embeddings * expression_values.unsqueeze(-1)
-
-#         return scalar_gene_embeddings
-
-#     else:
-#         raise ValueError(f"Unknown g_embed_type: {self.g_embed_type}")
-
-
 class PathwayEmbeddingLayer(nn.Module):
     def __init__(self, n_pathways: int, d_embed: int) -> None:
         super().__init__()
@@ -206,7 +154,6 @@ class GenePathwayTransformerEncoder(nn.Module):
         d_embed: int,
         n_heads: int,
         n_layers: int,
-        # g_embed_type: str,
         mask_type: str | None = None,
         W_init: torch.Tensor = None,  # noqa: N803
         sigma: float = 0.01,
@@ -219,7 +166,6 @@ class GenePathwayTransformerEncoder(nn.Module):
             d_embed: Embedding dimension.
             n_heads: Number of attention heads.
             n_layers: Number of attention layers.
-            g_embed_type: Type of gene embeddings. Must be one of 'scalar', or 'delta'.
             mask_type: Type of attention mask. Must be one of None, 'static', or
                 'dynamic'.
             W_init: Initial attention mask tensor with shape (genes_len, n_pathways).
@@ -233,17 +179,12 @@ class GenePathwayTransformerEncoder(nn.Module):
         if mask_type is not None and W_init is None:
             raise ValueError("W_init must be provided when mask_type is not None.")
 
-        # if g_embed_type not in ["scalar", "delta"]:
-        #     raise ValueError("g_embed_type must be one of 'scalar', or 'delta'.")
-
         self.mask_type = mask_type
-        # self.g_embed_type = g_embed_type
         self.W = None
 
         if self.mask_type is not None:
             self.init_mask(W_init, sigma)
 
-        # self.gene_embedding_layer = GeneEmbeddingLayer(n_genes, d_embed, g_embed_type)
         self.gene_embedding_layer = GeneEmbeddingLayer(n_genes, d_embed)
         self.pathway_embedding_layer = PathwayEmbeddingLayer(n_pathways, d_embed)
         self.attention_layers = nn.ModuleList(

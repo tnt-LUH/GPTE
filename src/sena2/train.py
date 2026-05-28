@@ -18,21 +18,8 @@ def train(
     savedir: str,
     logger,
     data_handler,
-    gpmask: torch.Tensor,
-    gene_indices: torch.Tensor,
-    pathway_indices: torch.Tensor,
 ) -> None:
     logger.info(f"Started training on device: {device}")
-
-    # Expand gene and pathway indices to batch size.
-    batch_size = opts.batch_size
-    gene_indices = gene_indices.unsqueeze(0).expand(batch_size, -1)
-    pathway_indices = pathway_indices.unsqueeze(0).expand(batch_size, -1)
-
-    # Move tensors to device.
-    gpmask.to(device)
-    gene_indices = gene_indices.to(device)
-    pathway_indices = pathway_indices.to(device)
 
     # Initialize model
     cmvae = (
@@ -44,15 +31,12 @@ def train(
             mode=opts.model,
             gos=data_handler.gos,
             rel_dict=data_handler.rel_dict,
-            gpmask=gpmask,
-            gene_indices=gene_indices,
-            pathway_indices=pathway_indices,
+            gene_dict=data_handler.gene_dict,
             sena_lambda=opts.sena_lambda,
-            ###############
             edim=opts.edim,
             heads=opts.heads,
             layers=opts.layers,
-            ####################
+            batch_size=opts.batch_size,
         )
         .double()
         .to(device)
@@ -64,7 +48,6 @@ def train(
     logger.info(f"Training for {opts.epochs} epochs...")
 
     # Loss parameter schedules
-    #######################################################################################
     if opts.beta_schedule == 0:
         beta_schedule = torch.cat(
             [torch.zeros(10), torch.linspace(0, opts.mxBeta, opts.epochs - 10)]
@@ -93,7 +76,7 @@ def train(
         )
     else:
         raise ValueError("beta_schedule must be 0 or 1")
-    #######################################################################################
+
     temp_schedule = torch.cat(
         [torch.ones(5), torch.linspace(1, opts.mxTemp, opts.epochs - 5)]
     )
