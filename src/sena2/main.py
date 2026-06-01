@@ -4,12 +4,15 @@ import logging
 import os
 import pickle
 import random
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any, Optional
 
 import numpy as np
+import scanpy as sc
 import torch
+from scipy.sparse import csr_matrix
 
+from .evaluation import evaluation, normalize_perturbation
 from .train import train
 from .utils import Norman2019DataLoader
 
@@ -26,10 +29,13 @@ logging.basicConfig(
 
 @dataclass
 class Options:
-    name: str = "example"
+    # Training settings
+    savedir_base_train: str = "./results/trained_models"
+    savedir_train: str = ""
+    name_train: str = "example_train"
     model: str = "sena2"
-    dataset_name: str = "Norman2019_reduced"
-    batch_size: int = 32
+    dataset_name_train: str = "Norman2019_reduced"
+    batch_size_train: int = 32
     sena_lambda: float = 0
     edim: int = 1
     heads: int = 1
@@ -47,66 +53,139 @@ class Options:
     kernel_num: int = 10
     matched_IO: bool = False  # noqa: N815
     latdim: int = 105
-    seed: int = 42
-    num_runs: int = 1  #############
-    current_run: Optional[int] = None
+    seed_train: int = 42
+    num_runs_train: int = 1
     dim: Optional[int] = None
     cdim: Optional[int] = None
     log: bool = False
+
+    # Evaluation Settings
+    savedir_base_eval: str = "./results/evaluation"
+    savedir_eval: str = ""
+    name_eval: str = "example"
+    dataset_name_eval: str = "Norman2019_reduced"
+    batch_size_eval: int = 32
+    seed_eval: int = 13
+    runs_eval: list[int] = field(default_factory=list)
 
 
 def parse_args() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description="Parse command line arguments.")
+    # Training command line arguments
     parser.add_argument(
-        "-s",
-        "--savedir",
+        "-s_base_train",
+        "--savedir_base_train",
         type=str,
         default="./results/trained_models",
-        help="Directory to save the results.",
+        help="Directory to save the training results.",
+    )
+    parser.add_argument(  # Not in ops
+        "--device_train", type=str, default="cpu", help="Device to run the training."
     )
     parser.add_argument(
-        "--device", type=str, default="cpu", help="Device to run the training."
+        "--name_train", type=str, default="example", help="Name of the run."
     )
     parser.add_argument(
         "--model", type=str, default="sena", help="Model to use for training."
     )
-    parser.add_argument("--name", type=str, default="example", help="Name of the run.")
-    parser.add_argument(
-        "--dataset", type=str, default="Norman2019_reduced", help="Name of the run."
-    )
 
-    parser.add_argument("--latdim", type=int, default=105, help="Latent dimension.")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed.")
+    parser.add_argument(
+        "--dataset_name_train",
+        type=str,
+        default="Norman2019_reduced",
+        help="Name of the train dataset.",
+    )
+    parser.add_argument(
+        "--batch_size_train", type=int, default=32, help="Batch size for training."
+    )
+    parser.add_argument("--sena_lambda", type=float, default=0, help="Sena λ value")
+    parser.add_argument(
+        "--edim", type=int, default=1, help="Transformer embedding dimension"
+    )
+    parser.add_argument("--heads", type=int, default=1, help="Transformer heads")
+    parser.add_argument("--layers", type=int, default=1, help="Transformer layers")
     parser.add_argument(
         "--epochs", type=int, default=100, help="Number of training epochs."
     )
-
     parser.add_argument("--mxAlpha", type=float, default=1, help="Alpha maximum")
     parser.add_argument("--alpha_schedule", type=int, default=0, help="Alpha scheudle")
     parser.add_argument("--mxBeta", type=float, default=1, help="Beta maxmimum")
     parser.add_argument("--beta_schedule", type=int, default=0, help="Alpha scheulde")
     parser.add_argument(
-        "--edim", type=int, default=1, help="Transformer embedding dimension"
+        "--seed_train", type=int, default=42, help="Random seed fpr training."
     )
 
-    parser.add_argument("--heads", type=int, default=1, help="Transformer heads")
-    parser.add_argument("--layers", type=int, default=1, help="Transformer layers")
     parser.add_argument(
-        "--num_runs", type=int, default=1, help="Number of training runs"
+        "--num_runs_train", type=int, default=1, help="Number of training runs"
+    )
+    parser.add_argument("--log", action="store_true", help="flow server log system")
+
+    # Evaluation command line arguments
+    parser.add_argument(
+        "-s_base_eval",
+        "--savedir_base_eval",
+        type=str,
+        default="./results/evaluation",
+        help="Directory to save the results.",
     )
 
-    parser.add_argument("--batch_size", type=int, default=32, help="Batch size.")
-    parser.add_argument("--sena_lambda", type=float, default=0, help="Sena λ value")
-    parser.add_argument("--log", action="store_true", help="flow server log system")
+    parser.add_argument(  # Not in opts
+        "--device_eval", type=str, default="cpu", help="Device to run the evaluation."
+    )
+
+    parser.add_argument(
+        "--name_eval",
+        type=str,
+        default=None,
+        help="Name of Model to Evaluate.",
+    )
+    parser.add_argument(
+        "--dataset_name_eval",
+        type=str,
+        default="Norman2019_reduced",
+        help="Name of the evaluation dataset.",
+    )
+    parser.add_argument(
+        "--batch_size_eval", type=int, default=32, help="Batch size for evaluation."
+    )
+    parser.add_argument(
+        "--seed_eval", type=int, default=13, help="Random seed fpr training."
+    )
+    parser.add_argument(
+        "--runs_eval",
+        type=int,
+        nargs="+",
+        default=[],
+        help="IDs of evaluation runs",
+    )
+
+    # Meta arguments
+    parser.add_argument(  # Not in opts
+        "--train_only",
+        type=bool,
+        default=False,
+        help="If true only train model(s).",
+    )
+    parser.add_argument(  # Not in opts
+        "--eval_only",
+        type=bool,
+        default=False,
+        help="If true only evaluate model(s).",
+    )
+
     return parser.parse_args()
 
 
-def set_seeds(seed: int) -> None:
-    """Set random seeds for reproducibility."""
+def set_seeds(seed: int):
+    """Sets the random seed for reproducibility."""
     torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     np.random.seed(seed)
     random.seed(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
 
 def save_config(opts: Options, save_dir: str) -> None:
@@ -122,106 +201,194 @@ def save_pickle(data: Any, filepath: str) -> None:
         pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
 
 
-def main(args: argparse.Namespace) -> None:
-    # Create Options instance with arguments overriding defaults
-    opts = Options(
-        batch_size=args.batch_size,
-        epochs=args.epochs,
-        latdim=args.latdim,
-        seed=args.seed,
-        model=args.model,
-        sena_lambda=args.sena_lambda,
-        name=args.name,
-        dataset_name=args.dataset,
-        mxAlpha=args.mxAlpha,
-        mxBeta=args.mxBeta,
-        alpha_schedule=args.alpha_schedule,
-        beta_schedule=args.beta_schedule,
-        edim=args.edim,
-        heads=args.heads,
-        layers=args.layers,
-        num_runs=args.num_runs,
-        log=args.log,
-    )
+def set_up_train_data(opts: Options) -> tuple:
+    logging.info(f"Loading {opts.dataset_name_train} dataset for training")
+    if "Norman2019" in opts.dataset_name_train:
+        data_handler = Norman2019DataLoader(batch_size=opts.batch_size_train)
 
-    logging.info(f"Loading {opts.dataset_name} dataset")
-    if "Norman2019" in opts.dataset_name:
-        data_handler = Norman2019DataLoader(batch_size=opts.batch_size)
+        # Get data from single-gene perturbation
+        (
+            dataloader,
+            dataloader2,
+            dim,
+            cdim,
+            ptb_targets,
+        ) = data_handler.get_data(mode="train")
 
-    # Get data from single-gene perturbation
-    (
-        dataloader,
-        dataloader2,
-        dim,
-        cdim,
-        ptb_targets,
-    ) = data_handler.get_data(mode="train")
+        # Get data from double perturbation
+        dataloader_double, _, _, _ = data_handler.get_data(mode="test")
 
-    # Get data from double perturbation
-    dataloader_double, _, _, _ = data_handler.get_data(mode="test")
-
-    opts.dim = dim
-    opts.cdim = cdim
+        opts.dim = dim
+        opts.cdim = cdim
 
     # Update latent dimension if not specified
     if opts.latdim is None:
         opts.latdim = opts.cdim
 
-    # Loop training for each run
-    for run_idx in range(opts.num_runs):
-        run = run_idx + 1
+    return data_handler, dataloader, dataloader2, ptb_targets, dataloader_double
 
-        logging.info(f"\n=== Starting Run {run}/{args.num_runs} ===")
 
-        # Set seed for current run
-        args.current_run = run
-        run_seed = 42 + run_idx
-        opts.seed = run_seed
-        set_seeds(run_seed)
+def set_up_eval_data(opts: Options) -> sc.AnnData:
+    """Load data for evaluation"""
+    data_path = os.path.join("data", opts.dataset_name_eval + ".h5ad")
+    logging.info(f"Loading and preparing evaluation AnnData from {data_path}")
+    adata = sc.read_h5ad(data_path)
+    if isinstance(adata.X, csr_matrix):
+        adata.X = adata.X.toarray()
+    adata.obs["condition"] = adata.obs["guide_ids"].str.replace(",", "+").fillna("ctrl")
+    adata.obs.loc[adata.obs["condition"] == "", "condition"] = "ctrl"
+    adata.obs["condition_normalized"] = adata.obs["condition"].apply(
+        normalize_perturbation
+    )
 
-        logging.info(f"Configuration: {opts}")
+    return adata
 
-        # Build the run specific save directory path
-        run_savedir = os.path.join(args.savedir, "Run" + str(args.current_run))
-        os.makedirs(run_savedir, exist_ok=True)
 
-        logging.info("Saving configuration dict...")
+def set_up_save_dirs(args: argparse.Namespace, opts: Options) -> None:
+    """Build save dirs for eval and train"""
+    # Build the base save directory path for training
+    opts.savedir_train = os.path.join(args.savedir_base_train, args.name_train)
+    os.makedirs(opts.savedir_train, exist_ok=True)
 
-        # Save configurations and data
-        save_config(opts, run_savedir)
-        save_pickle(
-            ptb_targets,
-            os.path.join(run_savedir, "ptb_targets.pkl"),
+    # Build the base save directory path for evaluation
+    if args.name_eval is not None:
+        opts.savedir_eval = os.path.join(args.savedir_base_eval, args.name_eval)
+        os.makedirs(opts.savedir_eval, exist_ok=True)
+    else:
+        opts.savedir_eval = os.path.join(args.savedir_base_eval, args.name_train)
+        os.makedirs(opts.savedir_eval, exist_ok=True)
+
+        if args.eval_only:
+            logging.warning("Evaluation model has been set to training model")
+
+
+def resolve_runs_eval(args: argparse.Namespace, opts: Options) -> None:
+    """Set runs for evaluaion depending on training/eval/both mode"""
+    # If training is active and models to evaluate are not spescified:
+    # 1. Evaluate all model runs
+    # 2. Automatically set appropriate model name for later use
+    if args.runs_eval == [] and not args.eval_only:
+        for i in range(1, opts.num_runs_train + 1):
+            opts.runs_eval.append(i)
+        opts.name_eval = opts.name_train
+        logging.warning(
+            f"Evaluation was automatically set for all runs of model {opts.name_eval}"
         )
-        save_pickle(
-            dataloader2,
-            os.path.join(run_savedir, "test_data_single_node.pkl"),
-        )
-        save_pickle(
-            dataloader,
-            os.path.join(run_savedir, "train_data.pkl"),
-        )
-        save_pickle(
-            dataloader_double,
-            os.path.join(run_savedir, "double_data.pkl"),
+    # If training is inactive and no models have been specified for evaluation
+    # 1. Report an error
+    elif args.eval_only and not opts.runs_eval:
+        logging.error(
+            "No runs were chosen for evaluation, please specify the argument runs_eval"
         )
 
-        # Train the model
-        train(
-            dataloader=dataloader,
+
+def main(args: argparse.Namespace) -> None:
+
+    # Make sure either training or evluation is active
+    if args.train_only and args.eval_only:
+        logging.error(
+            "Train only and eval only are both acitivated, please only set one of the agruments to True."
+        )
+    # Create Options instance with arguments overriding defaults
+    opts = Options(
+        savedir_base_train=args.savedir_base_train,
+        name_train=args.name_train,
+        model=args.model,
+        dataset_name_train=args.dataset_name_train,
+        batch_size_train=args.batch_size_train,
+        sena_lambda=args.sena_lambda,
+        edim=args.edim,
+        heads=args.heads,
+        layers=args.layers,
+        epochs=args.epochs,
+        mxAlpha=args.mxAlpha,
+        mxBeta=args.mxBeta,
+        alpha_schedule=args.alpha_schedule,
+        beta_schedule=args.beta_schedule,
+        seed_train=args.seed_train,
+        num_runs_train=args.num_runs_train,
+        log=args.log,
+        savedir_base_eval=args.savedir_base_eval,
+        name_eval=args.name_eval,
+        dataset_name_eval=args.dataset_name_eval,
+        batch_size_eval=args.batch_size_eval,
+        seed_eval=args.seed_eval,
+        runs_eval=args.runs_eval,
+    )
+
+    # Build the base save directory path for training
+    set_up_save_dirs(args, opts)
+
+    # Set up for training (data, vars)
+    if not args.eval_only:
+        data_handler, dataloader, dataloader2, ptb_targets, dataloader_double = (
+            set_up_train_data(opts)
+        )
+
+    # Set up for evaluation (data)
+    if not args.train_only:
+        adata = set_up_eval_data(opts)
+        resolve_runs_eval(args, opts)
+
+    # Only train model if eval_only is not activated
+    if not args.eval_only:
+        # Loop over number of runs and train amount models respectively
+        for run_idx in range(1, opts.num_runs_train + 1):
+            logging.info(f"\n=== Starting Run {run_idx}/{args.num_runs_train} ===")
+
+            # Set seed for current run
+            run_seed = opts.seed_train + run_idx - 1
+            opts.seed_train = run_seed
+            set_seeds(run_seed)
+
+            logging.info(f"Configuration: {opts}")
+
+            # Build the run specific save directory path
+            run_savedir = os.path.join(opts.savedir_train, "Run" + str(run_idx))
+            os.makedirs(run_savedir, exist_ok=True)
+
+            logging.info("Saving configuration dict...")
+
+            # Save configurations and data
+            save_config(opts, run_savedir)
+            save_pickle(
+                ptb_targets,
+                os.path.join(run_savedir, "ptb_targets.pkl"),
+            )
+            save_pickle(
+                dataloader2,
+                os.path.join(run_savedir, "test_data_single_node.pkl"),
+            )
+            save_pickle(
+                dataloader,
+                os.path.join(run_savedir, "train_data.pkl"),
+            )
+            save_pickle(
+                dataloader_double,
+                os.path.join(run_savedir, "double_data.pkl"),
+            )
+
+            # Train the model
+            train(
+                dataloader=dataloader,
+                opts=opts,
+                device=args.device_train,
+                savedir=run_savedir,
+                logger=logging,
+                data_handler=data_handler,
+            )
+
+    # Only evaluate model if train_only is not activated
+    if not args.train_only:
+        # Evaluate the model
+        evaluation(
+            adata=adata,
             opts=opts,
-            device=args.device,
-            savedir=run_savedir,
+            device_eval=args.device_eval,
             logger=logging,
-            data_handler=data_handler,
         )
 
 
 if __name__ == "__main__":
     args = parse_args()
-
-    # Build the base save directory path
-    args.savedir = os.path.join(args.savedir, args.name)
-    os.makedirs(args.savedir, exist_ok=True)
-
     main(args)

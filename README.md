@@ -29,12 +29,12 @@ discrepancy-VAE:
 python3 -m src.sena2.main --model original
 ```
 
-### Interaction Analysis 
+### Evaluation 
 The trained model must be saved in .results/trained_models (is the default output 
 directory when training with main.py)
 
 ```shell
-python3 -m src.sena2.non_additive_interaction --MODEL_FOLDER GPTE_dynamic_all1
+python3 -m src.sena2.evaluation --
 ```
 
 ## Containers

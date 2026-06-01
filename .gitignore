@@ -4,5 +4,7 @@ __pycache__/
 /artifacts/
 *.log
 data/
+results/trained_models/
+results/evaluation/
 *.egg-info/
 .vscode/

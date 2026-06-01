@@ -36,7 +36,7 @@ def train(
             edim=opts.edim,
             heads=opts.heads,
             layers=opts.layers,
-            batch_size=opts.batch_size,
+            batch_size=opts.batch_size_train,
         )
         .double()
         .to(device)

@@ -555,3 +555,773 @@
 2026-05-28 06:55:13,201 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
 2026-05-28 06:55:13,202 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
 2026-05-28 06:55:13,885 - INFO - Training for 10 epochs...
+2026-05-29 21:19:12,503 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-29 21:19:16,067 - INFO - 
+=== Starting Run 1/1 ===
+2026-05-29 21:19:16,076 - INFO - Configuration: Options(savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_eval='./results/evaluation', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-29 21:19:16,080 - INFO - Saving configuration dict...
+2026-05-29 21:19:17,612 - INFO - Started training on device: cpu
+2026-05-29 21:19:18,778 - INFO - Training for 10 epochs...
+2026-05-29 21:19:40,296 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-29 21:19:43,681 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-29 21:19:43,688 - INFO - Configuration: Options(savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_eval='./results/evaluation', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-29 21:19:43,697 - INFO - Saving configuration dict...
+2026-05-29 21:19:45,157 - INFO - Started training on device: cpu
+2026-05-29 21:19:45,974 - INFO - Training for 10 epochs...
+2026-05-29 21:20:14,655 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-29 21:20:17,580 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-29 21:20:17,585 - INFO - Configuration: Options(savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_eval='./results/evaluation', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-29 21:20:17,591 - INFO - Saving configuration dict...
+2026-05-29 21:20:19,230 - INFO - Started training on device: cpu
+2026-05-29 21:20:20,020 - INFO - Training for 10 epochs...
+2026-05-29 21:20:52,241 - INFO - Epoch 1: Loss=0.047193, MMD=4.956258, MSE=0.041054, KL=0.092853, L1=0.061384
+2026-05-29 21:20:52,501 - INFO - Best model saved at epoch 1
+2026-05-29 21:21:26,932 - INFO - Epoch 2: Loss=0.035120, MMD=5.343793, MSE=0.032117, KL=0.195279, L1=0.030038
+2026-05-29 21:22:01,166 - INFO - Epoch 3: Loss=0.023682, MMD=3.331812, MSE=0.022498, KL=0.294075, L1=0.011847
+2026-05-29 21:22:01,403 - INFO - Best model saved at epoch 3
+2026-05-29 21:22:35,275 - INFO - Epoch 4: Loss=0.009767, MMD=2.135708, MSE=0.009353, KL=0.435071, L1=0.004145
+2026-05-29 21:22:35,512 - INFO - Best model saved at epoch 4
+2026-05-29 21:23:10,847 - INFO - Epoch 5: Loss=0.002110, MMD=1.968084, MSE=0.001984, KL=0.524996, L1=0.001257
+2026-05-29 21:23:11,062 - INFO - Best model saved at epoch 5
+2026-05-29 21:23:46,054 - INFO - Epoch 6: Loss=2.022391, MMD=1.975817, MSE=0.043497, KL=0.237478, L1=0.030772
+2026-05-29 21:24:21,677 - INFO - Epoch 7: Loss=1.933001, MMD=1.891175, MSE=0.038284, KL=0.151306, L1=0.035420
+2026-05-29 21:24:56,931 - INFO - Epoch 8: Loss=1.916542, MMD=1.877212, MSE=0.035715, KL=0.132462, L1=0.036155
+2026-05-29 21:25:33,683 - INFO - Epoch 9: Loss=1.900718, MMD=1.863165, MSE=0.033907, KL=0.115611, L1=0.036456
+2026-05-29 21:26:11,538 - INFO - Epoch 10: Loss=1.896239, MMD=1.859020, MSE=0.033506, KL=0.104018, L1=0.037133
+2026-05-29 21:26:11,547 - INFO - 
+=== Starting Run 2/3 ===
+2026-05-29 21:26:11,563 - INFO - Configuration: Options(savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_eval='./results/evaluation', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-29 21:26:11,570 - INFO - Saving configuration dict...
+2026-05-29 21:26:13,232 - INFO - Started training on device: cpu
+2026-05-29 21:26:13,273 - INFO - Training for 10 epochs...
+2026-05-29 21:26:45,986 - INFO - Epoch 1: Loss=0.046677, MMD=4.990003, MSE=0.040605, KL=0.102826, L1=0.060718
+2026-05-29 21:26:46,238 - INFO - Best model saved at epoch 1
+2026-05-29 21:27:19,227 - INFO - Epoch 2: Loss=0.033602, MMD=4.958751, MSE=0.030728, KL=0.216449, L1=0.028749
+2026-05-29 21:27:53,052 - INFO - Epoch 3: Loss=0.020437, MMD=2.947890, MSE=0.019223, KL=0.328664, L1=0.012145
+2026-05-29 21:27:53,344 - INFO - Best model saved at epoch 3
+2026-05-29 21:28:26,794 - INFO - Epoch 4: Loss=0.007821, MMD=2.076899, MSE=0.007365, KL=0.451330, L1=0.004564
+2026-05-29 21:28:27,108 - INFO - Best model saved at epoch 4
+2026-05-29 21:29:00,505 - INFO - Epoch 5: Loss=0.001497, MMD=1.970004, MSE=0.001372, KL=0.533438, L1=0.001257
+2026-05-29 21:29:00,772 - INFO - Best model saved at epoch 5
+2026-05-29 21:29:33,160 - INFO - Epoch 6: Loss=2.040212, MMD=1.992833, MSE=0.044151, KL=0.263893, L1=0.032280
+2026-05-29 21:30:05,740 - INFO - Epoch 7: Loss=1.934090, MMD=1.894682, MSE=0.035831, KL=0.179995, L1=0.035775
+2026-05-29 21:30:38,347 - INFO - Epoch 8: Loss=1.908789, MMD=1.871145, MSE=0.033957, KL=0.148656, L1=0.036868
+2026-05-29 21:31:10,524 - INFO - Epoch 9: Loss=1.892301, MMD=1.856081, MSE=0.032460, KL=0.125408, L1=0.037600
+2026-05-29 21:31:42,998 - INFO - Epoch 10: Loss=1.893821, MMD=1.857560, MSE=0.032442, KL=0.114573, L1=0.038196
+2026-05-29 21:31:43,006 - INFO - 
+=== Starting Run 3/3 ===
+2026-05-29 21:31:43,013 - INFO - Configuration: Options(savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=45, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_eval='./results/evaluation', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-29 21:31:43,020 - INFO - Saving configuration dict...
+2026-05-29 21:31:44,640 - INFO - Started training on device: cpu
+2026-05-29 21:31:44,682 - INFO - Training for 10 epochs...
+2026-05-29 21:32:17,309 - INFO - Epoch 1: Loss=0.046899, MMD=4.977648, MSE=0.040907, KL=0.101705, L1=0.059921
+2026-05-29 21:32:17,571 - INFO - Best model saved at epoch 1
+2026-05-29 21:32:50,881 - INFO - Epoch 2: Loss=0.035082, MMD=5.453203, MSE=0.032293, KL=0.197809, L1=0.027890
+2026-05-29 21:33:24,939 - INFO - Epoch 3: Loss=0.023595, MMD=3.382471, MSE=0.022517, KL=0.284909, L1=0.010778
+2026-05-29 21:33:25,253 - INFO - Best model saved at epoch 3
+2026-05-29 21:33:57,714 - INFO - Epoch 4: Loss=0.008541, MMD=2.114116, MSE=0.008165, KL=0.426208, L1=0.003758
+2026-05-29 21:33:57,988 - INFO - Best model saved at epoch 4
+2026-05-29 21:34:30,447 - INFO - Epoch 5: Loss=0.001660, MMD=1.965692, MSE=0.001546, KL=0.514760, L1=0.001141
+2026-05-29 21:34:30,684 - INFO - Best model saved at epoch 5
+2026-05-29 21:35:02,798 - INFO - Epoch 6: Loss=2.029547, MMD=1.983479, MSE=0.042930, KL=0.258563, L1=0.031389
+2026-05-29 21:35:35,136 - INFO - Epoch 7: Loss=1.928015, MMD=1.889401, MSE=0.035159, KL=0.182255, L1=0.034554
+2026-05-29 21:36:07,872 - INFO - Epoch 8: Loss=1.911677, MMD=1.874569, MSE=0.033565, KL=0.150934, L1=0.035435
+2026-05-29 21:36:41,072 - INFO - Epoch 9: Loss=1.904431, MMD=1.867344, MSE=0.033462, KL=0.121285, L1=0.036243
+2026-05-29 21:37:14,522 - INFO - Epoch 10: Loss=1.897659, MMD=1.861148, MSE=0.032808, KL=0.107686, L1=0.037033
+2026-05-29 21:43:14,135 - INFO - Loading and preparing evaluation AnnData from .data/Norman2019_reduced
+2026-05-29 21:44:17,070 - INFO - Loading and preparing evaluation AnnData from .data/{opts.dataset_name_eval}.h5ad
+2026-05-29 21:44:49,607 - INFO - Loading and preparing evaluation AnnData from .data/Norman2019_reduced.h5ad
+2026-05-29 21:45:53,317 - INFO - Loading and preparing evaluation AnnData from .data/Norman2019_reduced.h5ad
+2026-05-29 21:47:00,740 - INFO - Loading and preparing evaluation AnnData from .data
+2026-05-29 21:47:33,032 - INFO - Loading and preparing evaluation AnnData from .data
+2026-05-30 17:12:25,612 - INFO - Loading and preparing evaluation AnnData from .data
+2026-05-30 17:18:20,677 - INFO - Loading and preparing evaluation AnnData from .data/Norman2019_reduced.h5ad
+2026-05-30 17:20:01,277 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-30 17:21:26,458 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-30 17:22:15,904 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-30 17:22:17,192 - INFO - 
+========== Starting Analysis for Run 1/[['1'], ['2'], ['3']] ==========
+2026-05-30 17:22:17,193 - INFO - Loading model from ./results/trained_models/example/example/Run{run_id}
+2026-05-30 17:42:15,693 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-30 17:42:18,581 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-30 17:42:18,586 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-30 18:19:10,654 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-30 18:19:13,663 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-30 18:19:13,668 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-30 18:19:52,403 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-30 18:19:55,332 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-30 18:19:55,338 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-30 18:19:55,342 - INFO - Saving configuration dict...
+2026-05-30 18:19:56,717 - INFO - Started training on device: cpu
+2026-05-30 18:19:57,747 - INFO - Training for 10 epochs...
+2026-05-30 18:22:12,435 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-30 18:22:15,443 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-30 18:22:15,447 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-30 18:22:15,454 - INFO - Saving configuration dict...
+2026-05-30 18:22:16,861 - INFO - Started training on device: cpu
+2026-05-30 18:22:17,581 - INFO - Training for 10 epochs...
+2026-05-30 18:22:35,339 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-30 18:22:36,572 - INFO - 
+========== Starting Analysis for Run 1/[['1'], ['2'], ['3']] ==========
+2026-05-30 18:22:36,572 - INFO - Loading model from ./results/trained_models/example/Run{run_id}
+2026-05-31 06:02:55,659 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:02:57,085 - INFO - 
+========== Starting Analysis for Run 1/[['1'], ['2'], ['3']] ==========
+2026-05-31 06:02:57,086 - INFO - Loading model from ./results/trained_models/example/Run{run_id}
+2026-05-31 06:07:28,861 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:07:30,104 - INFO - 
+========== Starting Analysis for Run 1/[['1'], ['2'], ['3']] ==========
+2026-05-31 06:07:30,104 - INFO - Loading model from ./results/trained_models/example/Run{run_id}
+2026-05-31 06:12:27,307 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:12:28,516 - INFO - 
+========== Starting Analysis for Run 1/[['1'], ['2'], ['3']] ==========
+2026-05-31 06:12:28,516 - INFO - Loading model from ./results/trained_models/example/Run['1']
+2026-05-31 06:12:28,519 - ERROR - Model file not found for run ['1'] at ./results/trained_models/example/Run['1']. Skipping.
+2026-05-31 06:12:28,520 - INFO - 
+========== Starting Analysis for Run 2/[['1'], ['2'], ['3']] ==========
+2026-05-31 06:12:28,521 - INFO - Loading model from ./results/trained_models/example/Run['2']
+2026-05-31 06:12:28,526 - ERROR - Model file not found for run ['2'] at ./results/trained_models/example/Run['2']. Skipping.
+2026-05-31 06:12:28,527 - INFO - 
+========== Starting Analysis for Run 3/[['1'], ['2'], ['3']] ==========
+2026-05-31 06:12:28,527 - INFO - Loading model from ./results/trained_models/example/Run['3']
+2026-05-31 06:12:28,530 - ERROR - Model file not found for run ['3'] at ./results/trained_models/example/Run['3']. Skipping.
+2026-05-31 06:12:28,531 - ERROR - Analysis could not be completed for any run.
+2026-05-31 06:15:50,995 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:15:52,270 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:15:52,271 - INFO - Loading model from ./results/trained_models/example/Run['1']
+2026-05-31 06:15:52,273 - ERROR - Model file not found for run ['1'] at ./results/trained_models/example/Run['1']. Skipping.
+2026-05-31 06:15:52,275 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 06:15:52,275 - INFO - Loading model from ./results/trained_models/example/Run['2']
+2026-05-31 06:15:52,278 - ERROR - Model file not found for run ['2'] at ./results/trained_models/example/Run['2']. Skipping.
+2026-05-31 06:15:52,280 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 06:15:52,281 - INFO - Loading model from ./results/trained_models/example/Run['3']
+2026-05-31 06:15:52,285 - ERROR - Model file not found for run ['3'] at ./results/trained_models/example/Run['3']. Skipping.
+2026-05-31 06:15:52,286 - ERROR - Analysis could not be completed for any run.
+2026-05-31 06:24:03,464 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:24:04,788 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:26:21,673 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:26:35,902 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:27:02,811 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:28:31,453 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:30:15,058 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:30:16,383 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:30:16,383 - INFO - Loading model from ./results/trained_models/example/Run['1']
+2026-05-31 06:30:16,386 - ERROR - Model file not found for run ['1'] at ./results/trained_models/example/Run['1']. Skipping.
+2026-05-31 06:30:16,388 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 06:30:16,388 - INFO - Loading model from ./results/trained_models/example/Run['2']
+2026-05-31 06:30:16,391 - ERROR - Model file not found for run ['2'] at ./results/trained_models/example/Run['2']. Skipping.
+2026-05-31 06:30:16,392 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 06:30:16,392 - INFO - Loading model from ./results/trained_models/example/Run['3']
+2026-05-31 06:30:16,395 - ERROR - Model file not found for run ['3'] at ./results/trained_models/example/Run['3']. Skipping.
+2026-05-31 06:30:16,396 - ERROR - Analysis could not be completed for any run.
+2026-05-31 06:31:15,592 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:31:16,960 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:31:16,961 - INFO - Loading model from ./results/trained_models/example/Run['1']
+2026-05-31 06:31:16,963 - ERROR - Model file not found for run ['1'] at ./results/trained_models/example/Run['1']. Skipping.
+2026-05-31 06:31:16,964 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 06:31:16,965 - INFO - Loading model from ./results/trained_models/example/Run['2']
+2026-05-31 06:31:16,968 - ERROR - Model file not found for run ['2'] at ./results/trained_models/example/Run['2']. Skipping.
+2026-05-31 06:31:16,969 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 06:31:16,969 - INFO - Loading model from ./results/trained_models/example/Run['3']
+2026-05-31 06:31:16,972 - ERROR - Model file not found for run ['3'] at ./results/trained_models/example/Run['3']. Skipping.
+2026-05-31 06:31:16,973 - ERROR - Analysis could not be completed for any run.
+2026-05-31 06:47:23,043 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:47:24,216 - INFO - 
+========== Starting Analysis for Run 1/1 ==========
+2026-05-31 06:47:24,216 - INFO - Loading model from ./results/trained_models/example/Run['1', ',', '2', ',', '3']
+2026-05-31 06:47:24,218 - ERROR - Model file not found for run ['1', ',', '2', ',', '3'] at ./results/trained_models/example/Run['1', ',', '2', ',', '3']. Skipping.
+2026-05-31 06:47:24,219 - ERROR - Analysis could not be completed for any run.
+2026-05-31 06:47:52,584 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-31 06:47:55,708 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-31 06:47:55,713 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-31 06:47:55,720 - INFO - Saving configuration dict...
+2026-05-31 06:47:57,120 - INFO - Started training on device: cpu
+2026-05-31 06:47:58,265 - INFO - Training for 10 epochs...
+2026-05-31 06:48:04,200 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:49:53,297 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:51:43,976 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:51:45,169 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:51:45,169 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-05-31 06:55:40,438 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:55:41,710 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:59:24,849 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 06:59:26,216 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 06:59:26,216 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-05-31 06:59:27,002 - INFO - Run 1: Generating predictions for single perturbations...
+2026-05-31 06:59:33,220 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-05-31 06:59:41,846 - INFO - Run 1: Calculating Precision@10...
+2026-05-31 06:59:41,851 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 06:59:41,852 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 06:59:41,852 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 06:59:41,852 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 06:59:41,853 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 06:59:41,853 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 06:59:41,860 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 06:59:41,860 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-05-31 06:59:42,525 - INFO - Run 2: Generating predictions for single perturbations...
+2026-05-31 06:59:49,715 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-05-31 06:59:59,176 - INFO - Run 2: Calculating Precision@10...
+2026-05-31 06:59:59,180 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 06:59:59,180 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 06:59:59,181 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 06:59:59,181 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 06:59:59,182 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 06:59:59,182 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 06:59:59,188 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 06:59:59,190 - INFO - Loading model from ./results/trained_models/example/Run3
+2026-05-31 06:59:59,821 - INFO - Run 3: Generating predictions for single perturbations...
+2026-05-31 07:00:06,755 - INFO - Run 3: Analyzing 131 double perturbations...
+2026-05-31 07:00:15,921 - INFO - Run 3: Calculating Precision@10...
+2026-05-31 07:00:15,925 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:00:15,926 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:00:15,926 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:00:15,927 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:00:15,927 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:00:15,928 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:01:01,169 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 07:01:02,302 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 07:01:02,304 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-05-31 07:01:02,819 - INFO - Run 1: Generating predictions for single perturbations...
+2026-05-31 07:01:09,480 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-05-31 07:01:17,638 - INFO - Run 1: Calculating Precision@10...
+2026-05-31 07:01:17,641 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:01:17,642 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:01:17,642 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:01:17,642 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:01:17,642 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:01:17,643 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:01:17,646 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 07:01:17,646 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-05-31 07:01:18,134 - INFO - Run 2: Generating predictions for single perturbations...
+2026-05-31 07:01:24,984 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-05-31 07:01:34,557 - INFO - Run 2: Calculating Precision@10...
+2026-05-31 07:01:34,559 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:01:34,560 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:01:34,560 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:01:34,561 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:01:34,561 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:01:34,562 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:01:34,570 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 07:01:34,570 - INFO - Loading model from ./results/trained_models/example/Run3
+2026-05-31 07:01:35,066 - INFO - Run 3: Generating predictions for single perturbations...
+2026-05-31 07:01:43,171 - INFO - Run 3: Analyzing 131 double perturbations...
+2026-05-31 07:01:53,438 - INFO - Run 3: Calculating Precision@10...
+2026-05-31 07:01:53,440 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:01:53,441 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:01:53,441 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:01:53,441 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:01:53,442 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:01:53,442 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:01:53,475 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-05-31 07:01:53,478 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-05-31 07:01:53,478 - INFO -        synergy  suppression  neomorphism  redundancy  epistasis
+mean  0.266667          0.2     0.333333    0.266667   0.333333
+std   0.152753          0.1     0.152753    0.057735   0.057735
+2026-05-31 07:02:28,257 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 07:02:29,519 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 07:02:29,520 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-05-31 07:02:30,039 - INFO - Run 1: Generating predictions for single perturbations...
+2026-05-31 07:02:36,182 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-05-31 07:02:44,151 - INFO - Run 1: Calculating Precision@10...
+2026-05-31 07:02:44,154 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:02:44,154 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:02:44,155 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:02:44,155 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:02:44,155 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:02:44,156 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:02:44,159 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 07:02:44,160 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-05-31 07:02:44,617 - INFO - Run 2: Generating predictions for single perturbations...
+2026-05-31 07:02:51,868 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-05-31 07:03:01,556 - INFO - Run 2: Calculating Precision@10...
+2026-05-31 07:03:01,559 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:03:01,560 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:03:01,560 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:03:01,561 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:03:01,561 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:03:01,562 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:03:01,569 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 07:03:01,570 - INFO - Loading model from ./results/trained_models/example/Run3
+2026-05-31 07:03:02,094 - INFO - Run 3: Generating predictions for single perturbations...
+2026-05-31 07:03:09,521 - INFO - Run 3: Analyzing 131 double perturbations...
+2026-05-31 07:03:18,916 - INFO - Run 3: Calculating Precision@10...
+2026-05-31 07:03:18,919 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:03:18,919 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:03:18,920 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:03:18,920 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:03:18,921 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:03:18,921 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:03:18,949 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-05-31 07:03:18,953 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-05-31 07:03:18,954 - INFO -        synergy  suppression  neomorphism  redundancy  epistasis
+mean  0.233333          0.4     0.166667    0.266667   0.466667
+std   0.115470          0.1     0.057735    0.208167   0.208167
+2026-05-31 07:03:18,974 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example/precision_at_10_summary.csv
+2026-05-31 07:09:35,119 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 07:09:36,368 - INFO - 
+========== Starting Analysis for Run 1/3 ==========
+2026-05-31 07:09:36,369 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-05-31 07:09:36,886 - INFO - Run 1: Generating predictions for single perturbations...
+2026-05-31 07:09:43,019 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-05-31 07:09:51,078 - INFO - Run 1: Calculating Precision@10...
+2026-05-31 07:09:51,081 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:09:51,082 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:09:51,082 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:09:51,083 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:09:51,083 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:09:51,083 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:09:51,086 - INFO - 
+========== Starting Analysis for Run 2/3 ==========
+2026-05-31 07:09:51,087 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-05-31 07:09:51,533 - INFO - Run 2: Generating predictions for single perturbations...
+2026-05-31 07:09:58,813 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-05-31 07:10:07,119 - INFO - Run 2: Calculating Precision@10...
+2026-05-31 07:10:07,122 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:10:07,123 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:10:07,123 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:10:07,124 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:10:07,124 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:10:07,124 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:10:07,129 - INFO - 
+========== Starting Analysis for Run 3/3 ==========
+2026-05-31 07:10:07,130 - INFO - Loading model from ./results/trained_models/example/Run3
+2026-05-31 07:10:07,639 - INFO - Run 3: Generating predictions for single perturbations...
+2026-05-31 07:10:14,292 - INFO - Run 3: Analyzing 131 double perturbations...
+2026-05-31 07:10:23,344 - INFO - Run 3: Calculating Precision@10...
+2026-05-31 07:10:23,346 - INFO - Interaction Thresholds (by quantile):
+2026-05-31 07:10:23,347 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-05-31 07:10:23,347 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-05-31 07:10:23,348 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-05-31 07:10:23,348 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-05-31 07:10:23,349 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-05-31 07:10:23,374 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-05-31 07:10:23,378 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-05-31 07:10:23,379 - INFO -        synergy  suppression  neomorphism  redundancy  epistasis
+mean  0.233333          0.3          0.2    0.333333   0.433333
+std   0.230940          0.2          0.1    0.115470   0.305505
+2026-05-31 07:10:23,399 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example/precision_at_10_summary.csv
+2026-05-31 07:33:11,392 - ERROR - Training and Evaluation deactivated, please set argument train only or eval_only to True.
+2026-05-31 07:33:11,393 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-31 07:33:14,459 - INFO - 
+=== Starting Run 1/3 ===
+2026-05-31 07:33:14,467 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-31 07:33:14,472 - INFO - Saving configuration dict...
+2026-05-31 07:33:16,074 - INFO - Started training on device: cpu
+2026-05-31 07:33:17,234 - INFO - Training for 10 epochs...
+2026-05-31 07:33:49,128 - INFO - Epoch 1: Loss=0.047268, MMD=4.991892, MSE=0.041163, KL=0.093589, L1=0.061055
+2026-05-31 07:33:49,503 - INFO - Best model saved at epoch 1
+2026-05-31 07:34:22,739 - INFO - Epoch 2: Loss=0.034672, MMD=5.268817, MSE=0.031701, KL=0.199205, L1=0.029713
+2026-05-31 07:34:57,664 - INFO - Epoch 3: Loss=0.023514, MMD=3.318105, MSE=0.022349, KL=0.306743, L1=0.011655
+2026-05-31 07:34:57,901 - INFO - Best model saved at epoch 3
+2026-05-31 07:35:33,501 - INFO - Epoch 4: Loss=0.010310, MMD=2.169875, MSE=0.009898, KL=0.425025, L1=0.004116
+2026-05-31 07:35:33,753 - INFO - Best model saved at epoch 4
+2026-05-31 07:36:07,229 - INFO - Epoch 5: Loss=0.002423, MMD=1.971880, MSE=0.002294, KL=0.519239, L1=0.001288
+2026-05-31 07:36:07,443 - INFO - Best model saved at epoch 5
+2026-05-31 07:36:40,606 - INFO - Epoch 6: Loss=2.033602, MMD=1.986346, MSE=0.044043, KL=0.231955, L1=0.032128
+2026-05-31 07:37:15,134 - INFO - Epoch 7: Loss=1.925877, MMD=1.887264, MSE=0.035121, KL=0.159109, L1=0.034921
+2026-05-31 07:37:50,414 - INFO - Epoch 8: Loss=1.914007, MMD=1.877695, MSE=0.032742, KL=0.138363, L1=0.035697
+2026-05-31 07:38:33,809 - INFO - Epoch 9: Loss=1.902587, MMD=1.867210, MSE=0.031754, KL=0.122928, L1=0.036223
+2026-05-31 07:39:12,245 - INFO - Epoch 10: Loss=1.898348, MMD=1.863325, MSE=0.031310, KL=0.108115, L1=0.037129
+2026-05-31 07:39:12,252 - INFO - 
+=== Starting Run 2/3 ===
+2026-05-31 07:39:12,275 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-31 07:39:12,282 - INFO - Saving configuration dict...
+2026-05-31 07:39:13,969 - INFO - Started training on device: cpu
+2026-05-31 07:39:14,003 - INFO - Training for 10 epochs...
+2026-05-31 07:39:45,009 - INFO - Epoch 1: Loss=0.046982, MMD=4.970311, MSE=0.040818, KL=0.102802, L1=0.061632
+2026-05-31 07:39:45,265 - INFO - Best model saved at epoch 1
+2026-05-31 07:40:18,910 - INFO - Epoch 2: Loss=0.032988, MMD=4.754290, MSE=0.029916, KL=0.229886, L1=0.030723
+2026-05-31 07:40:19,170 - INFO - Best model saved at epoch 2
+2026-05-31 07:40:52,890 - INFO - Epoch 3: Loss=0.022096, MMD=3.072059, MSE=0.020764, KL=0.316789, L1=0.013318
+2026-05-31 07:40:53,134 - INFO - Best model saved at epoch 3
+2026-05-31 07:41:25,426 - INFO - Epoch 4: Loss=0.009608, MMD=2.121485, MSE=0.009104, KL=0.429969, L1=0.005043
+2026-05-31 07:41:25,701 - INFO - Best model saved at epoch 4
+2026-05-31 07:41:58,141 - INFO - Epoch 5: Loss=0.002120, MMD=1.970687, MSE=0.001956, KL=0.515778, L1=0.001639
+2026-05-31 07:41:58,483 - INFO - Best model saved at epoch 5
+2026-05-31 07:42:30,270 - INFO - Epoch 6: Loss=2.021636, MMD=1.975867, MSE=0.042730, KL=0.236783, L1=0.030388
+2026-05-31 07:43:03,736 - INFO - Epoch 7: Loss=1.928325, MMD=1.889506, MSE=0.035393, KL=0.162198, L1=0.034269
+2026-05-31 07:43:36,321 - INFO - Epoch 8: Loss=1.907987, MMD=1.872560, MSE=0.031967, KL=0.138580, L1=0.034601
+2026-05-31 07:44:08,334 - INFO - Epoch 9: Loss=1.896288, MMD=1.861738, MSE=0.031036, KL=0.120573, L1=0.035140
+2026-05-31 07:44:42,846 - INFO - Epoch 10: Loss=1.895495, MMD=1.861547, MSE=0.030330, KL=0.113868, L1=0.036174
+2026-05-31 07:44:42,857 - INFO - 
+=== Starting Run 3/3 ===
+2026-05-31 07:44:42,862 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=45, num_runs_train=3, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-31 07:44:42,868 - INFO - Saving configuration dict...
+2026-05-31 07:44:44,677 - INFO - Started training on device: cpu
+2026-05-31 07:44:44,725 - INFO - Training for 10 epochs...
+2026-05-31 07:45:21,678 - INFO - Epoch 1: Loss=0.047056, MMD=4.998431, MSE=0.041049, KL=0.100890, L1=0.060065
+2026-05-31 07:45:21,986 - INFO - Best model saved at epoch 1
+2026-05-31 07:46:00,784 - INFO - Epoch 2: Loss=0.033344, MMD=5.020280, MSE=0.030529, KL=0.202114, L1=0.028150
+2026-05-31 07:46:41,589 - INFO - Epoch 3: Loss=0.020781, MMD=2.964101, MSE=0.019694, KL=0.316276, L1=0.010870
+2026-05-31 07:46:41,846 - INFO - Best model saved at epoch 3
+2026-05-31 07:47:15,927 - INFO - Epoch 4: Loss=0.007553, MMD=2.051117, MSE=0.007172, KL=0.440126, L1=0.003811
+2026-05-31 07:47:16,187 - INFO - Best model saved at epoch 4
+2026-05-31 07:47:50,362 - INFO - Epoch 5: Loss=0.001379, MMD=1.963025, MSE=0.001266, KL=0.522866, L1=0.001133
+2026-05-31 07:47:50,607 - INFO - Best model saved at epoch 5
+2026-05-31 07:48:24,551 - INFO - Epoch 6: Loss=2.026809, MMD=1.981282, MSE=0.042306, KL=0.267422, L1=0.032212
+2026-05-31 07:48:58,734 - INFO - Epoch 7: Loss=1.930736, MMD=1.891982, MSE=0.035193, KL=0.178868, L1=0.035608
+2026-05-31 07:49:31,867 - INFO - Epoch 8: Loss=1.904326, MMD=1.869058, MSE=0.031691, KL=0.149067, L1=0.035762
+2026-05-31 07:50:05,609 - INFO - Epoch 9: Loss=1.894768, MMD=1.860124, MSE=0.031041, KL=0.131837, L1=0.036035
+2026-05-31 07:50:39,983 - INFO - Epoch 10: Loss=1.894234, MMD=1.859745, MSE=0.030811, KL=0.118029, L1=0.036782
+2026-05-31 07:59:09,454 - WARNING - Evaluation Model has been set to 
+2026-05-31 07:59:09,454 - ERROR - Train_only and Eval_only are both acitivated, please only set one of the agruments to True.
+2026-05-31 07:59:09,455 - INFO - Loading Norman2019_reduced dataset for training
+2026-05-31 07:59:12,547 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-05-31 07:59:13,815 - INFO - 
+=== Starting Run 1/2 ===
+2026-05-31 07:59:13,822 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-31 07:59:13,829 - INFO - Saving configuration dict...
+2026-05-31 07:59:15,765 - INFO - Started training on device: cpu
+2026-05-31 07:59:16,581 - INFO - Training for 10 epochs...
+2026-05-31 07:59:51,906 - INFO - Epoch 1: Loss=0.048065, MMD=4.968883, MSE=0.041890, KL=0.092051, L1=0.061744
+2026-05-31 07:59:52,174 - INFO - Best model saved at epoch 1
+2026-05-31 08:00:29,961 - INFO - Epoch 2: Loss=0.035228, MMD=5.179547, MSE=0.032149, KL=0.198479, L1=0.030785
+2026-05-31 08:01:07,264 - INFO - Epoch 3: Loss=0.022892, MMD=3.258209, MSE=0.021629, KL=0.303338, L1=0.012632
+2026-05-31 08:01:07,511 - INFO - Best model saved at epoch 3
+2026-05-31 08:01:49,673 - INFO - Epoch 4: Loss=0.009806, MMD=2.150368, MSE=0.009351, KL=0.425783, L1=0.004556
+2026-05-31 08:01:50,035 - INFO - Best model saved at epoch 4
+2026-05-31 08:02:33,530 - INFO - Epoch 5: Loss=0.002266, MMD=1.972544, MSE=0.002134, KL=0.517498, L1=0.001322
+2026-05-31 08:02:33,877 - INFO - Best model saved at epoch 5
+2026-05-31 08:03:15,895 - INFO - Epoch 6: Loss=2.025440, MMD=1.979130, MSE=0.043335, KL=0.248382, L1=0.029746
+2026-05-31 08:03:59,626 - INFO - Epoch 7: Loss=1.934319, MMD=1.895615, MSE=0.035431, KL=0.171742, L1=0.032736
+2026-05-31 08:04:42,652 - INFO - Epoch 8: Loss=1.911723, MMD=1.875177, MSE=0.033145, KL=0.134015, L1=0.034016
+2026-05-31 08:05:25,063 - INFO - Epoch 9: Loss=1.901137, MMD=1.865150, MSE=0.032517, KL=0.118253, L1=0.034697
+2026-05-31 08:06:08,391 - INFO - Epoch 10: Loss=1.896881, MMD=1.861433, MSE=0.031940, KL=0.108939, L1=0.035073
+2026-05-31 08:06:08,398 - INFO - 
+=== Starting Run 2/2 ===
+2026-05-31 08:06:08,415 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-05-31 08:06:08,423 - INFO - Saving configuration dict...
+2026-05-31 08:06:10,905 - INFO - Started training on device: cpu
+2026-05-31 08:06:10,951 - INFO - Training for 10 epochs...
+2026-05-31 08:06:54,482 - INFO - Epoch 1: Loss=0.047740, MMD=4.972596, MSE=0.041610, KL=0.099424, L1=0.061300
+2026-05-31 08:06:54,777 - INFO - Best model saved at epoch 1
+2026-05-31 08:07:35,288 - INFO - Epoch 2: Loss=0.033369, MMD=4.698154, MSE=0.030365, KL=0.224840, L1=0.030041
+2026-05-31 08:07:35,575 - INFO - Best model saved at epoch 2
+2026-05-31 08:08:13,780 - INFO - Epoch 3: Loss=0.020194, MMD=2.893923, MSE=0.018886, KL=0.344297, L1=0.013078
+2026-05-31 08:08:14,059 - INFO - Best model saved at epoch 3
+2026-05-31 08:08:51,880 - INFO - Epoch 4: Loss=0.008506, MMD=2.106617, MSE=0.008005, KL=0.442278, L1=0.005006
+2026-05-31 08:08:52,152 - INFO - Best model saved at epoch 4
+2026-05-31 08:09:29,654 - INFO - Epoch 5: Loss=0.001866, MMD=1.969503, MSE=0.001713, KL=0.523953, L1=0.001533
+2026-05-31 08:09:29,924 - INFO - Best model saved at epoch 5
+2026-05-31 08:10:07,532 - INFO - Epoch 6: Loss=2.030215, MMD=1.983601, MSE=0.043592, KL=0.237910, L1=0.030229
+2026-05-31 08:10:46,564 - INFO - Epoch 7: Loss=1.935636, MMD=1.896143, MSE=0.036017, KL=0.151784, L1=0.034767
+2026-05-31 08:11:23,299 - INFO - Epoch 8: Loss=1.913361, MMD=1.875643, MSE=0.034130, KL=0.126893, L1=0.035876
+2026-05-31 08:12:00,170 - INFO - Epoch 9: Loss=1.905380, MMD=1.868991, MSE=0.032723, KL=0.117044, L1=0.036653
+2026-05-31 08:12:39,204 - INFO - Epoch 10: Loss=1.894129, MMD=1.859516, MSE=0.030956, KL=0.113946, L1=0.036568
+2026-06-01 08:23:53,261 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-01 08:23:57,263 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 08:23:59,052 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-01 08:23:59,061 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-01 08:23:59,074 - INFO - Saving configuration dict...
+2026-06-01 08:24:01,386 - INFO - Started training on device: cpu
+2026-06-01 08:24:03,318 - INFO - Training for 10 epochs...
+2026-06-01 08:24:47,289 - INFO - Epoch 1: Loss=0.047274, MMD=4.997734, MSE=0.041132, KL=0.094074, L1=0.061419
+2026-06-01 08:24:47,572 - INFO - Best model saved at epoch 1
+2026-06-01 08:25:34,778 - INFO - Epoch 2: Loss=0.035223, MMD=5.380991, MSE=0.032214, KL=0.200581, L1=0.030091
+2026-06-01 08:26:20,694 - INFO - Epoch 3: Loss=0.024503, MMD=3.494377, MSE=0.023317, KL=0.292100, L1=0.011863
+2026-06-01 08:26:20,989 - INFO - Best model saved at epoch 3
+2026-06-01 08:27:06,835 - INFO - Epoch 4: Loss=0.009736, MMD=2.151875, MSE=0.009318, KL=0.426519, L1=0.004176
+2026-06-01 08:27:07,104 - INFO - Best model saved at epoch 4
+2026-06-01 08:27:52,652 - INFO - Epoch 5: Loss=0.001936, MMD=1.971749, MSE=0.001806, KL=0.518410, L1=0.001307
+2026-06-01 08:27:52,925 - INFO - Best model saved at epoch 5
+2026-06-01 08:28:39,522 - INFO - Epoch 6: Loss=2.021188, MMD=1.975997, MSE=0.042158, KL=0.258687, L1=0.030329
+2026-06-01 08:29:23,435 - INFO - Epoch 7: Loss=1.930625, MMD=1.892163, MSE=0.035061, KL=0.160413, L1=0.034015
+2026-06-01 08:30:08,692 - INFO - Epoch 8: Loss=1.907597, MMD=1.871528, MSE=0.032559, KL=0.139661, L1=0.035098
+2026-06-01 08:30:57,019 - INFO - Epoch 9: Loss=1.896663, MMD=1.860755, MSE=0.032301, KL=0.118859, L1=0.036065
+2026-06-01 08:31:40,526 - INFO - Epoch 10: Loss=1.893756, MMD=1.858657, MSE=0.031462, KL=0.111783, L1=0.036376
+2026-06-01 08:31:40,534 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-01 08:43:29,157 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 08:43:30,811 - ERROR - Analysis could not be completed for any run.
+2026-06-01 08:44:47,460 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 08:44:49,306 - INFO - 
+========== Starting Analysis for Run 1/1 ==========
+2026-06-01 08:44:49,307 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-06-01 08:44:50,221 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-01 08:44:58,458 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-06-01 08:45:09,838 - INFO - Run 1: Calculating Precision@10...
+2026-06-01 08:45:09,848 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 08:45:09,849 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 08:45:09,849 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 08:45:09,850 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 08:45:09,850 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 08:45:09,851 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 08:45:09,870 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-06-01 08:45:09,877 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-01 08:45:09,878 - INFO -       synergy  suppression  neomorphism  redundancy  epistasis
+mean      0.1          0.2          0.3         0.3        0.3
+std       NaN          NaN          NaN         NaN        NaN
+2026-06-01 08:45:09,905 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example/precision_at_10_summary.csv
+2026-06-01 08:50:48,671 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 08:50:50,437 - ERROR - No runs were chosen for evaluation, please specify the argumen runs_eval
+2026-06-01 08:50:50,437 - ERROR - Analysis could not be completed for any run.
+2026-06-01 08:51:51,328 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-01 08:51:53,566 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 08:51:55,434 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-01 08:51:55,454 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-01 08:51:55,490 - INFO - Saving configuration dict...
+2026-06-01 08:51:57,197 - INFO - Started training on device: cpu
+2026-06-01 08:51:58,947 - INFO - Training for 10 epochs...
+2026-06-01 08:52:40,400 - INFO - Epoch 1: Loss=0.047306, MMD=4.998244, MSE=0.041232, KL=0.095145, L1=0.060735
+2026-06-01 08:52:40,670 - INFO - Best model saved at epoch 1
+2026-06-01 08:53:22,874 - INFO - Epoch 2: Loss=0.035003, MMD=5.241223, MSE=0.032061, KL=0.204506, L1=0.029423
+2026-06-01 08:54:09,106 - INFO - Epoch 3: Loss=0.023320, MMD=3.383103, MSE=0.022149, KL=0.303168, L1=0.011715
+2026-06-01 08:54:09,436 - INFO - Best model saved at epoch 3
+2026-06-01 08:54:54,855 - INFO - Epoch 4: Loss=0.009603, MMD=2.147359, MSE=0.009197, KL=0.428619, L1=0.004059
+2026-06-01 08:54:52,930 - INFO - Best model saved at epoch 4
+2026-06-01 08:55:37,816 - INFO - Epoch 5: Loss=0.002123, MMD=1.965859, MSE=0.002003, KL=0.521310, L1=0.001198
+2026-06-01 08:55:38,119 - INFO - Best model saved at epoch 5
+2026-06-01 08:56:24,835 - INFO - Epoch 6: Loss=2.018699, MMD=1.973560, MSE=0.042089, KL=0.240349, L1=0.030506
+2026-06-01 08:57:12,488 - INFO - Epoch 7: Loss=1.929393, MMD=1.889743, MSE=0.036183, KL=0.150036, L1=0.034673
+2026-06-01 08:58:01,289 - INFO - Epoch 8: Loss=1.913561, MMD=1.876141, MSE=0.033848, KL=0.120756, L1=0.035729
+2026-06-01 08:58:50,706 - INFO - Epoch 9: Loss=1.904456, MMD=1.867595, MSE=0.033192, KL=0.106188, L1=0.036682
+2026-06-01 08:59:32,442 - INFO - Epoch 10: Loss=1.899036, MMD=1.861398, MSE=0.033884, KL=0.092581, L1=0.037530
+2026-06-01 08:59:32,458 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-01 08:59:32,496 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-01 08:59:32,506 - INFO - Saving configuration dict...
+2026-06-01 08:59:34,950 - INFO - Started training on device: cpu
+2026-06-01 08:59:35,114 - INFO - Training for 10 epochs...
+2026-06-01 09:00:22,511 - INFO - Epoch 1: Loss=0.047047, MMD=4.987092, MSE=0.040941, KL=0.102628, L1=0.061062
+2026-06-01 09:00:22,835 - INFO - Best model saved at epoch 1
+2026-06-01 09:01:01,246 - INFO - Epoch 2: Loss=0.034594, MMD=5.161629, MSE=0.031654, KL=0.213899, L1=0.029400
+2026-06-01 09:01:36,778 - INFO - Epoch 3: Loss=0.023573, MMD=3.373384, MSE=0.022340, KL=0.299938, L1=0.012327
+2026-06-01 09:01:37,158 - INFO - Best model saved at epoch 3
+2026-06-01 09:02:18,750 - INFO - Epoch 4: Loss=0.009098, MMD=2.117888, MSE=0.008653, KL=0.433247, L1=0.004448
+2026-06-01 09:02:19,009 - INFO - Best model saved at epoch 4
+2026-06-01 09:02:56,370 - INFO - Epoch 5: Loss=0.001879, MMD=1.967638, MSE=0.001747, KL=0.524332, L1=0.001312
+2026-06-01 09:02:56,651 - INFO - Best model saved at epoch 5
+2026-06-01 09:03:36,839 - INFO - Epoch 6: Loss=2.028973, MMD=1.983202, MSE=0.042752, KL=0.259901, L1=0.030197
+2026-06-01 09:04:19,450 - INFO - Epoch 7: Loss=1.932746, MMD=1.893715, MSE=0.035634, KL=0.168940, L1=0.033969
+2026-06-01 09:05:06,867 - INFO - Epoch 8: Loss=1.918464, MMD=1.880743, MSE=0.034216, KL=0.133267, L1=0.035055
+2026-06-01 09:05:54,018 - INFO - Epoch 9: Loss=1.905459, MMD=1.868713, MSE=0.033169, KL=0.114430, L1=0.035769
+2026-06-01 09:06:37,384 - INFO - Epoch 10: Loss=1.900779, MMD=1.863958, MSE=0.033165, KL=0.105011, L1=0.036552
+2026-06-01 09:15:04,457 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 09:15:05,813 - ERROR - No runs were chosen for evaluation, please specify the argument runs_eval
+2026-06-01 09:15:05,813 - ERROR - Analysis could not be completed for any run.
+2026-06-01 09:15:24,532 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 09:15:26,242 - INFO - 
+========== Starting Analysis for Run 1/1 ==========
+2026-06-01 09:15:26,243 - INFO - Loading model from ./results/trained_models/example/Run12
+2026-06-01 09:15:26,245 - ERROR - Model file not found for run 12 at ./results/trained_models/example/Run12. Skipping.
+2026-06-01 09:15:26,247 - ERROR - Analysis could not be completed for any run.
+2026-06-01 09:15:38,024 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 09:15:39,960 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-01 09:15:39,960 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-06-01 09:15:40,646 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-01 09:15:47,612 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-06-01 09:15:55,648 - INFO - Run 1: Calculating Precision@10...
+2026-06-01 09:15:55,651 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 09:15:55,651 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 09:15:55,652 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 09:15:55,652 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 09:15:55,653 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 09:15:55,653 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 09:15:55,656 - INFO - 
+========== Starting Analysis for Run 2/2 ==========
+2026-06-01 09:15:55,657 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-06-01 09:15:56,415 - INFO - Run 2: Generating predictions for single perturbations...
+2026-06-01 09:16:03,525 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-06-01 09:16:13,685 - INFO - Run 2: Calculating Precision@10...
+2026-06-01 09:16:13,691 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 09:16:13,691 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 09:16:13,692 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 09:16:13,693 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 09:16:13,693 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 09:16:13,694 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 09:16:13,729 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-06-01 09:16:13,733 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-01 09:16:13,734 - INFO -        synergy  suppression  neomorphism  redundancy  epistasis
+mean  0.350000     0.150000     0.450000    0.200000   0.150000
+std   0.070711     0.212132     0.070711    0.141421   0.070711
+2026-06-01 09:16:13,758 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example/precision_at_10_summary.csv
+2026-06-01 09:24:38,415 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-01 09:24:41,625 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 09:24:43,094 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-01 09:24:43,095 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-01 09:24:43,102 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-01 09:24:43,109 - INFO - Saving configuration dict...
+2026-06-01 09:24:44,964 - INFO - Started training on device: cpu
+2026-06-01 09:24:45,861 - INFO - Training for 10 epochs...
+2026-06-01 09:25:20,453 - INFO - Epoch 1: Loss=0.047081, MMD=4.985411, MSE=0.040920, KL=0.095397, L1=0.061607
+2026-06-01 09:25:20,713 - INFO - Best model saved at epoch 1
+2026-06-01 09:25:57,127 - INFO - Epoch 2: Loss=0.035177, MMD=5.371182, MSE=0.032157, KL=0.198744, L1=0.030193
+2026-06-01 09:26:34,039 - INFO - Epoch 3: Loss=0.024614, MMD=3.538946, MSE=0.023423, KL=0.290013, L1=0.011912
+2026-06-01 09:26:34,293 - INFO - Best model saved at epoch 3
+2026-06-01 09:27:13,313 - INFO - Epoch 4: Loss=0.010100, MMD=2.149903, MSE=0.009672, KL=0.426579, L1=0.004282
+2026-06-01 09:27:13,551 - INFO - Best model saved at epoch 4
+2026-06-01 09:27:54,422 - INFO - Epoch 5: Loss=0.002042, MMD=1.967009, MSE=0.001915, KL=0.522685, L1=0.001266
+2026-06-01 09:27:54,662 - INFO - Best model saved at epoch 5
+2026-06-01 09:28:31,578 - INFO - Epoch 6: Loss=2.030451, MMD=1.984329, MSE=0.042996, KL=0.261400, L1=0.031258
+2026-06-01 09:29:09,059 - INFO - Epoch 7: Loss=1.929854, MMD=1.889566, MSE=0.036794, KL=0.166577, L1=0.034928
+2026-06-01 09:29:47,096 - INFO - Epoch 8: Loss=1.912440, MMD=1.874325, MSE=0.034569, KL=0.139866, L1=0.035464
+2026-06-01 09:30:26,769 - INFO - Epoch 9: Loss=1.896743, MMD=1.859744, MSE=0.033405, KL=0.122627, L1=0.035943
+2026-06-01 09:31:07,212 - INFO - Epoch 10: Loss=1.890540, MMD=1.854389, MSE=0.032568, KL=0.114382, L1=0.035830
+2026-06-01 09:31:07,220 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-01 09:31:07,238 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-01 09:31:07,251 - INFO - Saving configuration dict...
+2026-06-01 09:31:09,579 - INFO - Started training on device: cpu
+2026-06-01 09:31:09,637 - INFO - Training for 10 epochs...
+2026-06-01 09:31:46,112 - INFO - Epoch 1: Loss=0.046887, MMD=4.973183, MSE=0.040744, KL=0.099884, L1=0.061425
+2026-06-01 09:31:46,374 - INFO - Best model saved at epoch 1
+2026-06-01 09:32:21,887 - INFO - Epoch 2: Loss=0.033981, MMD=5.047203, MSE=0.030993, KL=0.216232, L1=0.029876
+2026-06-01 09:32:57,955 - INFO - Epoch 3: Loss=0.023617, MMD=3.326044, MSE=0.022368, KL=0.308585, L1=0.012491
+2026-06-01 09:32:58,225 - INFO - Best model saved at epoch 3
+2026-06-01 09:33:32,362 - INFO - Epoch 4: Loss=0.009324, MMD=2.138668, MSE=0.008865, KL=0.432248, L1=0.004587
+2026-06-01 09:33:32,658 - INFO - Best model saved at epoch 4
+2026-06-01 09:34:10,542 - INFO - Epoch 5: Loss=0.002018, MMD=1.974763, MSE=0.001870, KL=0.519216, L1=0.001473
+2026-06-01 09:34:10,808 - INFO - Best model saved at epoch 5
+2026-06-01 09:34:48,755 - INFO - Epoch 6: Loss=2.033054, MMD=1.986474, MSE=0.043344, KL=0.239433, L1=0.032362
+2026-06-01 09:35:25,345 - INFO - Epoch 7: Loss=1.928025, MMD=1.887878, MSE=0.036501, KL=0.143154, L1=0.036459
+2026-06-01 09:36:04,602 - INFO - Epoch 8: Loss=1.910904, MMD=1.871935, MSE=0.035214, KL=0.120005, L1=0.037548
+2026-06-01 09:36:43,626 - INFO - Epoch 9: Loss=1.907344, MMD=1.869004, MSE=0.034500, KL=0.105169, L1=0.038409
+2026-06-01 09:37:25,537 - INFO - Epoch 10: Loss=1.895874, MMD=1.858505, MSE=0.033534, KL=0.098607, L1=0.038347
+2026-06-01 09:37:25,539 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-01 09:37:25,539 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-06-01 09:37:26,552 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-01 09:37:30,393 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-06-01 09:37:32,684 - INFO - Run 1: Calculating Precision@10...
+2026-06-01 09:37:32,688 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 09:37:32,688 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 09:37:32,689 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 09:37:32,690 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 09:37:32,690 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 09:37:32,690 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 09:37:32,705 - INFO - 
+========== Starting Analysis for Run 2/2 ==========
+2026-06-01 09:37:32,706 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-06-01 09:37:33,298 - INFO - Run 2: Generating predictions for single perturbations...
+2026-06-01 09:37:36,396 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-06-01 09:37:41,237 - INFO - Run 2: Calculating Precision@10...
+2026-06-01 09:37:41,240 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 09:37:41,240 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 09:37:41,241 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 09:37:41,241 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 09:37:41,242 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 09:37:41,242 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 09:37:41,265 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-06-01 09:37:41,270 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-01 09:37:41,271 - INFO -        synergy  suppression  neomorphism  redundancy  epistasis
+mean  0.500000     0.250000          0.4    0.400000        0.2
+std   0.141421     0.070711          0.0    0.141421        0.0
+2026-06-01 09:37:41,294 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example/precision_at_10_summary.csv
+2026-06-01 10:09:47,882 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-01 10:09:51,400 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-01 10:09:51,409 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-01 10:09:51,422 - INFO - Saving configuration dict...
+2026-06-01 10:09:53,279 - INFO - Started training on device: cpu
+2026-06-01 10:09:54,632 - INFO - Training for 10 epochs...
+2026-06-01 10:10:15,640 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-01 10:10:19,016 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-01 10:10:20,580 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-01 10:10:20,581 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-01 10:10:20,590 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-01 10:10:20,599 - INFO - Saving configuration dict...
+2026-06-01 10:10:22,249 - INFO - Started training on device: cpu
+2026-06-01 10:10:23,144 - INFO - Training for 10 epochs...
+2026-06-01 10:10:57,787 - INFO - Epoch 1: Loss=0.047310, MMD=4.973330, MSE=0.041184, KL=0.094068, L1=0.061264
+2026-06-01 10:10:58,107 - INFO - Best model saved at epoch 1
+2026-06-01 10:11:33,834 - INFO - Epoch 2: Loss=0.034680, MMD=5.169551, MSE=0.031666, KL=0.202129, L1=0.030135
+2026-06-01 10:12:08,577 - INFO - Epoch 3: Loss=0.023221, MMD=3.343761, MSE=0.022024, KL=0.303257, L1=0.011972
+2026-06-01 10:12:08,878 - INFO - Best model saved at epoch 3
+2026-06-01 10:12:43,645 - INFO - Epoch 4: Loss=0.009809, MMD=2.138616, MSE=0.009390, KL=0.432349, L1=0.004185
+2026-06-01 10:12:43,961 - INFO - Best model saved at epoch 4
+2026-06-01 10:13:19,171 - INFO - Epoch 5: Loss=0.002236, MMD=1.965940, MSE=0.002123, KL=0.523688, L1=0.001130
+2026-06-01 10:13:19,472 - INFO - Best model saved at epoch 5
+2026-06-01 10:13:54,415 - INFO - Epoch 6: Loss=2.024933, MMD=1.980742, MSE=0.041228, KL=0.267304, L1=0.029631
+2026-06-01 10:14:30,282 - INFO - Epoch 7: Loss=1.926920, MMD=1.888798, MSE=0.034818, KL=0.182472, L1=0.033037
+2026-06-01 10:15:08,452 - INFO - Epoch 8: Loss=1.910880, MMD=1.874134, MSE=0.033325, KL=0.151283, L1=0.034208
+2026-06-01 10:15:42,800 - INFO - Epoch 9: Loss=1.900076, MMD=1.863201, MSE=0.033362, KL=0.122278, L1=0.035132
+2026-06-01 10:16:19,518 - INFO - Epoch 10: Loss=1.893289, MMD=1.856741, MSE=0.032937, KL=0.109511, L1=0.036115
+2026-06-01 10:16:19,526 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-01 10:16:19,544 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='Norman2019_reduced', batch_size_train=8, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-01 10:16:19,554 - INFO - Saving configuration dict...
+2026-06-01 10:16:21,357 - INFO - Started training on device: cpu
+2026-06-01 10:16:21,399 - INFO - Training for 10 epochs...
+2026-06-01 10:16:52,568 - INFO - Epoch 1: Loss=0.047051, MMD=4.973559, MSE=0.040892, KL=0.101337, L1=0.061588
+2026-06-01 10:16:52,856 - INFO - Best model saved at epoch 1
+2026-06-01 10:17:25,234 - INFO - Epoch 2: Loss=0.034665, MMD=5.147035, MSE=0.031637, KL=0.207837, L1=0.030287
+2026-06-01 10:17:59,927 - INFO - Epoch 3: Loss=0.021833, MMD=3.049171, MSE=0.020542, KL=0.311933, L1=0.012910
+2026-06-01 10:18:00,195 - INFO - Best model saved at epoch 3
+2026-06-01 10:18:29,889 - INFO - Epoch 4: Loss=0.008385, MMD=2.105386, MSE=0.007904, KL=0.434885, L1=0.004804
+2026-06-01 10:18:30,147 - INFO - Best model saved at epoch 4
+2026-06-01 10:19:05,068 - INFO - Epoch 5: Loss=0.001599, MMD=1.966839, MSE=0.001449, KL=0.520949, L1=0.001502
+2026-06-01 10:19:05,294 - INFO - Best model saved at epoch 5
+2026-06-01 10:19:38,205 - INFO - Epoch 6: Loss=2.035904, MMD=1.987560, MSE=0.044938, KL=0.221064, L1=0.034059
+2026-06-01 10:20:10,512 - INFO - Epoch 7: Loss=1.925025, MMD=1.885498, MSE=0.035827, KL=0.145885, L1=0.036997
+2026-06-01 10:20:42,747 - INFO - Epoch 8: Loss=1.917170, MMD=1.880107, MSE=0.033284, KL=0.127604, L1=0.037782
+2026-06-01 10:21:13,599 - INFO - Epoch 9: Loss=1.896943, MMD=1.860522, MSE=0.032554, KL=0.115860, L1=0.038674
+2026-06-01 10:21:44,336 - INFO - Epoch 10: Loss=1.895218, MMD=1.859557, MSE=0.031789, KL=0.108785, L1=0.038723
+2026-06-01 10:21:44,343 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-01 10:21:44,344 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-06-01 10:21:44,944 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-01 10:21:47,495 - INFO - Run 1: Analyzing 131 double perturbations...
+2026-06-01 10:21:51,300 - INFO - Run 1: Calculating Precision@10...
+2026-06-01 10:21:51,307 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 10:21:51,308 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 10:21:51,308 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 10:21:51,309 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 10:21:51,310 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 10:21:51,310 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 10:21:51,320 - INFO - 
+========== Starting Analysis for Run 2/2 ==========
+2026-06-01 10:21:51,321 - INFO - Loading model from ./results/trained_models/example/Run2
+2026-06-01 10:21:51,918 - INFO - Run 2: Generating predictions for single perturbations...
+2026-06-01 10:21:54,414 - INFO - Run 2: Analyzing 131 double perturbations...
+2026-06-01 10:21:58,448 - INFO - Run 2: Calculating Precision@10...
+2026-06-01 10:21:58,453 - INFO - Interaction Thresholds (by quantile):
+2026-06-01 10:21:58,454 - INFO -   - Synergy (Top 25%): > 0.9228
+2026-06-01 10:21:58,454 - INFO -   - Suppression (Bottom 25%): < 0.6789
+2026-06-01 10:21:58,455 - INFO -   - Neomorphism (Top 25%): > 0.2920
+2026-06-01 10:21:58,455 - INFO -   - Redundancy (Top 25%): > 0.6688
+2026-06-01 10:21:58,456 - INFO -   - Epistasis (Top 25%): > 0.3217
+2026-06-01 10:21:58,567 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example/interaction_scores_all_runs.csv
+2026-06-01 10:21:58,573 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-01 10:21:58,574 - INFO -       synergy  suppression  neomorphism  redundancy  epistasis
+mean      0.3          0.2     0.150000         0.1   0.200000
+std       0.0          0.0     0.212132         0.0   0.141421
+2026-06-01 10:21:58,621 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example/precision_at_10_summary.csv

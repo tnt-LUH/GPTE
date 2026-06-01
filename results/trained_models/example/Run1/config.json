@@ -1,8 +1,10 @@
 {
-    "name": "example",
-    "model": "sena2",
-    "dataset_name": "Norman2019_reduced",
-    "batch_size": 8,
+    "savedir_base_train": "./results/trained_models",
+    "savedir_train": "./results/trained_models/example",
+    "name_train": "example",
+    "model": "sena",
+    "dataset_name_train": "Norman2019_reduced",
+    "batch_size_train": 8,
     "sena_lambda": 0,
     "edim": 1,
     "heads": 1,
@@ -20,10 +22,19 @@
     "kernel_num": 10,
     "matched_IO": false,
     "latdim": 105,
-    "seed": 42,
-    "num_runs": 1,
-    "current_run": null,
+    "seed_train": 42,
+    "num_runs_train": 2,
     "dim": 5000,
     "cdim": 105,
-    "log": false
+    "log": false,
+    "savedir_base_eval": "./results/evaluation",
+    "savedir_eval": "./results/evaluation/example",
+    "name_eval": "example",
+    "dataset_name_eval": "Norman2019_reduced",
+    "batch_size_eval": 32,
+    "seed_eval": 13,
+    "runs_eval": [
+        1,
+        2
+    ]
 }
