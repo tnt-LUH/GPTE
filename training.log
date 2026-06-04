@@ -1408,3 +1408,49 @@ std   0.212132     0.070711     0.424264         0.0   0.070711
 2026-06-04 03:48:13,821 - INFO - Saving configuration dict...
 2026-06-04 03:48:15,567 - INFO - Started training on device: cpu
 2026-06-04 03:48:16,800 - INFO - Training for 10 epochs...
+2026-06-04 10:05:15,112 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-04 10:05:18,717 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-04 10:05:20,297 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-04 10:05:20,297 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-04 10:05:20,306 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena2', dataset_name_train='Norman2019_reduced', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1])
+2026-06-04 10:05:20,307 - INFO - Saving configuration dict...
+2026-06-04 10:05:22,097 - INFO - Started training on device: cpu
+2026-06-04 10:06:32,139 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-04 10:06:35,756 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-04 10:06:37,284 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-04 10:06:37,285 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-04 10:06:37,289 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena2', dataset_name_train='Norman2019_reduced', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1])
+2026-06-04 10:06:37,315 - INFO - Saving configuration dict...
+2026-06-04 10:06:39,043 - INFO - Started training on device: cpu
+2026-06-04 10:06:40,861 - INFO - Training for 100 epochs...
+2026-06-04 10:45:26,216 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-04 10:45:30,030 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-04 10:45:31,668 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-04 10:45:31,669 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-04 10:45:31,675 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena2', dataset_name_train='Norman2019_reduced', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1])
+2026-06-04 10:45:31,686 - INFO - Saving configuration dict...
+2026-06-04 10:45:33,328 - INFO - Started training on device: cpu
+2026-06-04 10:45:34,535 - INFO - Training for 100 epochs...
+2026-06-04 10:46:45,421 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-04 10:46:48,804 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-04 10:46:50,336 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-04 10:46:50,337 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-04 10:46:50,342 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena2', dataset_name_train='Norman2019_reduced', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1])
+2026-06-04 10:46:50,349 - INFO - Saving configuration dict...
+2026-06-04 10:46:51,977 - INFO - Started training on device: cpu
+2026-06-04 10:46:52,983 - INFO - Training for 100 epochs...
+2026-06-04 10:49:23,736 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-04 10:49:27,488 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-04 10:49:29,102 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-04 10:49:29,104 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-04 10:49:29,109 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena2', dataset_name_train='Norman2019_reduced', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=5000, cdim=105, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1])
+2026-06-04 10:49:29,114 - INFO - Saving configuration dict...
+2026-06-04 10:49:30,895 - INFO - Started training on device: cpu
+2026-06-04 10:49:30,959 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
+2026-06-04 10:49:30,961 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-06-04 10:49:32,110 - INFO - Training for 100 epochs...
