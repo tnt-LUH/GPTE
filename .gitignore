@@ -1,0 +1,14 @@
+__pycache__/
+/.pertdata_cache/
+/.pytest_cache/
+/artifacts/
+*.log
+data/*
+results/trained_models/*
+results/evaluation/*
+results/visualizations/*
+*.egg-info/
+.vscode/
+!results/trained_models/.gitkeep
+!results/visualizations/.gitkeep
+!results/evaluation/.gitkeep
