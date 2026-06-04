@@ -1,3 +1,4 @@
+import csv
 import os
 from collections import defaultdict
 
@@ -137,6 +138,31 @@ def train(
             f"KL={epoch_losses['kl_loss']:.6f}, "
             f"L1={epoch_losses['l1_loss']:.6f}"
         )
+
+        # Save runs average epoch loss in cvs for later inspection/plotting
+        with open(os.path.join(savedir, "losses.csv"), "a") as f:
+            writer = csv.writer(f)
+            if epoch == 0:
+                writer.writerow(
+                    [
+                        "epoch",
+                        "loss",
+                        "mmd",
+                        "mse",
+                        "kl",
+                        "l1",
+                    ]
+                )
+            writer.writerow(
+                [
+                    epoch + 1,
+                    epoch_losses["loss"],
+                    epoch_losses["mmd_loss"],
+                    epoch_losses["recon_loss"],
+                    epoch_losses["kl_loss"],
+                    epoch_losses["l1_loss"],
+                ]
+            )
 
         # Save the best model
         current_loss = sum(epoch_losses.values()) / len(epoch_losses)

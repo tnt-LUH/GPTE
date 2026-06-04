@@ -31,7 +31,7 @@ logging.basicConfig(
 class Options:
     # Training settings
     savedir_base_train: str = "./results/trained_models"
-    savedir_train: str = ""
+    savedir_train: str = ""  # Internal
     name_train: str = "example_train"
     model: str = "sena2"
     dataset_name_train: str = "Norman2019_reduced"

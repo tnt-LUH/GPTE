@@ -1,7 +1,7 @@
 ### This Codebase 
 This codebase contains implementations of GPTE (formerly sena2) and related
 variational autoencoder models for analyzing perturbation effects in single-cell data used
-in the thesis on **Interpretable Single-Cell RNA Sequencing Data Modeling**.
+in the paper **......**.
 
 
 ## Model Naming (GPTE / sena2)
@@ -17,25 +17,64 @@ SENA 2/GPTE:
 ```shell
 python3 -m src.sena2.main --model sena2
 ```
+Additional Arguments:
 
-SENA-discrepancy-VAE:
+--edim 
+--heads
+--layers
+
+SENA:
 
 ```shell
 python3 -m src.sena2.main --model sena
 ```
-discrepancy-VAE:
+Additional Arguments:
+
+--sena_lambda
+
+dVAE:
 
 ```shell
 python3 -m src.sena2.main --model original
 ```
+Additional general arguments: 
+
+--train_only True (By default training is followed by an aggrevated evaluation of all model runs done in that training. This can be deactivated using this arguments. Additionally the automatic evaluation can be altered by all arguments metioned under "Evaluation")
+
+--savedir_base_train "./results/trained_models"
+--name_train example    
+--dataset_name_train Norman2019_reduced
+
+The different loss scheudle settings tested to improve training stability of the GPTE on the Norman2019_reduced dataset can be altered as follows: 
+--mxAlpha 1.0  
+--alpha_schedule 0 or 1 (warm up 5 epochs| no warm up)
+--mxBeta 1.0
+--beta_schedule 0 or 1 (warm up 10 epochs | no warm up)
+
+--seed_train 42
+--num_runs_train 1 (Training of model runs > 1 are done on varying seeds by default. The first models seed is the 
+one set by --seed_train, every following models seed will be set to seed_train + model runs ID)
+
 
 ### Evaluation 
-The trained model must be saved in .results/trained_models (is the default output 
-directory when training with main.py)
 
-```shell
-python3 -m src.sena2.evaluation --
-```
+The evaluation is run over the main.py file via two options: 
+1. By default training is followed by an aggrevated evaluation of all model runs done in that training.
+2. Alternative the evaluation can be run individually using the argument ```--eval_only True ``` . In this case 2 more arguments need to be spescified by the User:
+
+    --name_eval example (Name of folder contining trained model runs)
+    --runs_eval 1 2 5 (Number of runs to be evaluated, can but do not have to be all model runs contained in folder)
+
+By default models for evaulation only are serached for in "./results/trained_models". 
+In the case of training and evalutaion done in a single execution it is searched for in the folder spesified under --savedir_base_train for that execution.
+
+Additional Arguments: 
+    --savedir_base_eval (Output directory for evaluation results)
+    --dataset_name_eval Norman2019_reduced
+    --batch_size_eval 32 
+    --seed_eval 13 
+    --device_eval
+
 
 ## Containers
 
