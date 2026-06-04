@@ -6,5 +6,6 @@ __pycache__/
 data/*
 results/trained_models/*
 results/evaluation/*
+results/visualizations/*
 *.egg-info/
 .vscode/
