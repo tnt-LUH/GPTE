@@ -10,9 +10,9 @@
 # NOTE: Replace <USER> paths with your cluster workspace directory.
 
 # Go to project directory
-PROJECT_DIR=/bigwork/nhmlchar/sena2
+PROJECT_DIR=/bigwork/nhmlchar/GPTE
 CACHE_DIR=/bigwork/nhmlchar
-CONTAINER=/bigwork/nhmlchar/sena2_train_env.sif
+CONTAINER=/bigwork/nhmlchar/GPTE/apptainer_singularity/sena2_train_env.sif
 cd $PROJECT_DIR
 
 # Create directories if missing
