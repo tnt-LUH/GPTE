@@ -127,7 +127,7 @@ class Norman2019DataLoader:
     def compute_affecting_perturbations(self, adata, GO_to_ensembl_id_assignment):
         # Filter interventions not in any GO
         ensembl_genename_mapping = pd.read_csv(
-            os.path.join("data", "ensembl_genename_mapping.tsv"), sep="\t"
+            os.path.join("data", "id_gene_ensembl_genename_mapping.tsv"), sep="\t"
         )
         ensembl_genename_mapping_dict = dict(
             zip(
@@ -254,6 +254,257 @@ class Norman2019DataLoader:
         return train_idx, test_idx
 
 
+class Wessel2023THP1DataLoader:
+    def __init__(
+        self,
+        num_gene_th=5,
+        batch_size=32,
+        dataname="THP1_carpool_processed",
+    ):
+        self.num_gene_th = num_gene_th
+        self.batch_size = batch_size
+        self.datafile = os.path.join("data", "wessel_dataset", f"{dataname}.h5ad")
+
+        # Initialize variables
+        self.adata = None
+        self.double_adata = None
+        self.ptb_targets = None
+        self.ptb_targets_affected = None
+        self.gos = None
+        self.rel_dict = None
+        self.gene_go_dict = None
+        self.ensembl_genename_mapping_rev = None
+        self.gene_var = "GenePair"
+
+        # initialize dataset
+        self.load_wessel2023_dataset()
+
+    def load_wessel2023_dataset(self):
+
+        # Define file path
+        fpath = self.datafile
+
+        # Keep only single interventions
+        adata = sc.read_h5ad(fpath)
+        adata = adata[
+            adata.obs["Guide.Class"].isin(["Single", "NT"])
+        ]  # Singles UND Controls behalten!
+
+        # Build gene sets
+        gos, GO_to_ensembl_id_assignment, gene_go_dict = self.load_gene_go_assignments(
+            adata
+        )
+
+        # Compute perturbations with at least 1 gene set
+        ptb_targets_affected, _, ensembl_genename_mapping_rev = (
+            self.compute_affecting_perturbations(adata, GO_to_ensembl_id_assignment)
+        )
+
+        # Build gene-GO relationships
+        rel_dict, gene_dict, go_dict = self.build_gene_go_relationships(
+            adata, gos, GO_to_ensembl_id_assignment
+        )
+
+        # Load double perturbation data
+        single_mask = adata.obs["Guide.Class"] == "Single"
+        ptb_targets = sorted(
+            set(
+                [p for p in x.split("_") if p != "NT"][0]
+                for x in adata.obs.loc[single_mask, "GenePair"]
+            )
+        )
+        double_adata = sc.read_h5ad(fpath).copy()
+        double_adata = double_adata[
+            (double_adata.obs["Guide.Class"] == "Dual")
+            & (
+                double_adata.obs["GenePair"].map(
+                    lambda x: all([y in ptb_targets for y in x.split("_")])
+                )
+            )
+        ]
+
+        # Assign instance variables
+        self.adata = adata
+        self.double_adata = double_adata
+        self.ptb_targets = ptb_targets
+        self.ptb_targets_affected = ptb_targets_affected
+        self.gos = gos
+        self.rel_dict = rel_dict
+        self.gene_dict = gene_dict
+        self.go_dict = go_dict
+        self.gene_go_dict = gene_go_dict
+        self.ensembl_genename_mapping_rev = ensembl_genename_mapping_rev
+
+    def load_gene_go_assignments(self, adata):
+
+        # Filter genes not in any GO
+        GO_to_ensembl_id_assignment = pd.read_csv(
+            os.path.join("data", "go_kegg_gene_map.tsv"), sep="\t"
+        )
+        GO_to_ensembl_id_assignment.columns = ["GO_id", "ensembl_id"]
+
+        # Reduce GOs to the genes we have in adata
+        GO_to_ensembl_id_assignment = GO_to_ensembl_id_assignment[
+            GO_to_ensembl_id_assignment["ensembl_id"].isin(adata.var_names)
+        ]
+
+        # Define GOs and filter
+        gos = sorted(
+            set(
+                pd.read_csv(os.path.join("data", "topGO_uhler.tsv"), sep="\t")[
+                    "PathwayID"
+                ].values.tolist()
+            )
+        )
+        GO_to_ensembl_id_assignment = GO_to_ensembl_id_assignment[
+            GO_to_ensembl_id_assignment["GO_id"].isin(gos)
+        ]
+
+        # Keep only gene sets containing more than num_gene_th genes
+        counter_genesets_df = pd.DataFrame(
+            Counter(GO_to_ensembl_id_assignment["GO_id"]), index=[0]
+        ).T
+        genesets_in = counter_genesets_df[
+            counter_genesets_df.values >= self.num_gene_th
+        ].index
+        GO_to_ensembl_id_assignment = GO_to_ensembl_id_assignment[
+            GO_to_ensembl_id_assignment["GO_id"].isin(genesets_in)
+        ]
+
+        # Redefine GOs
+        gos = sorted(GO_to_ensembl_id_assignment["GO_id"].unique())
+
+        # Generate gene-GO dictionary
+        gene_go_dict = defaultdict(list)
+        for go, ens in GO_to_ensembl_id_assignment.values:
+            gene_go_dict[ens].append(go)
+
+        return gos, GO_to_ensembl_id_assignment, gene_go_dict
+
+    def compute_affecting_perturbations(self, adata, GO_to_ensembl_id_assignment):
+        # Filter interventions not in any GO
+        ensembl_genename_mapping = pd.read_csv(
+            os.path.join("data", "wessel_dataset", "gene_id_ensemble_mapping.tsv"),
+            sep="\t",
+        )
+        ensembl_genename_mapping_dict = dict(
+            zip(
+                ensembl_genename_mapping.iloc[:, 0], ensembl_genename_mapping.iloc[:, 1]
+            )
+        )
+        ensembl_genename_mapping_rev = dict(
+            zip(
+                ensembl_genename_mapping.iloc[:, 1], ensembl_genename_mapping.iloc[:, 0]
+            )
+        )
+
+        # Get intervention targets
+        intervention_genenames = map(
+            lambda x: ensembl_genename_mapping_dict.get(x, None),
+            GO_to_ensembl_id_assignment["ensembl_id"],
+        )
+        single_mask = adata.obs["Guide.Class"] == "Single"
+        single_genes = set(
+            [p for p in x.split("_") if p != "NT"][0]
+            for x in adata.obs.loc[single_mask, "GenePair"]
+        )
+        ptb_targets = list(set(intervention_genenames).intersection(single_genes))
+
+        ptb_targets_ens = list(
+            map(lambda x: ensembl_genename_mapping_rev[x], ptb_targets)
+        )
+
+        return ptb_targets, ptb_targets_ens, ensembl_genename_mapping_rev
+
+    def build_gene_go_relationships(self, adata, gos, GO_to_ensembl_id_assignment):
+        # Get genes
+        genes = adata.var.index.values
+        go_dict = dict(zip(gos, range(len(gos))))
+        gen_dict = dict(zip(genes, range(len(genes))))
+        rel_dict = defaultdict(list)
+        gene_set, go_set = set(genes), set(gos)
+
+        for go, gen in zip(
+            GO_to_ensembl_id_assignment["GO_id"],
+            GO_to_ensembl_id_assignment["ensembl_id"],
+        ):
+            if (gen in gene_set) and (go in go_set):
+                rel_dict[gen_dict[gen]].append(go_dict[go])
+
+        return rel_dict, gen_dict, go_dict
+
+    def get_data(self, mode="train"):
+
+        assert mode in ["train", "test"], "mode not supported!"
+
+        if mode == "train":
+            dataset = SCDataset(
+                adata=self.adata,
+                double_adata=self.double_adata,
+                ptb_targets=self.ptb_targets,
+                perturb_type="single",
+                gene_var="GenePair",
+                is_wessel=True,  # das hier
+            )
+            train_idx, test_idx = self.split_scdata(
+                dataset, split_ptbs=["KDM1A", "GFI1", "EP300", "DOT1L", "HDAC3", "MYB"]
+            )  # Leave out some cells from the top 12 single target-gene interventions
+
+            ptb_genes = dataset.ptb_targets
+            dataset1 = Subset(dataset, train_idx)
+            ptb_name = dataset.ptb_names[train_idx]
+            dataloader = DataLoader(
+                dataset1,
+                batch_sampler=SCDATA_sampler(dataset1, self.batch_size, ptb_name),
+                num_workers=0,
+            )
+
+            dim = dataset[0][0].shape[0]
+            cdim = dataset[0][2].shape[0]
+
+            dataset2 = Subset(dataset, test_idx)
+            ptb_name = dataset.ptb_names[test_idx]
+            dataloader2 = DataLoader(
+                dataset2,
+                batch_sampler=SCDATA_sampler(dataset2, 8, ptb_name),
+                num_workers=0,
+            )
+
+            return dataloader, dataloader2, dim, cdim, ptb_genes
+
+        elif mode == "test":
+            dataset = SCDataset(
+                adata=self.adata,
+                double_adata=self.double_adata,
+                ptb_targets=self.ptb_targets,
+                perturb_type="double",
+                gene_var="GenePair",
+                is_wessel=True,  # fehlt noch
+            )
+            ptb_genes = dataset.ptb_targets
+
+            dataloader = DataLoader(
+                dataset,
+                batch_sampler=SCDATA_sampler(dataset, self.batch_size),
+                num_workers=0,
+            )
+
+            dim = dataset[0][0].shape[0]
+            cdim = dataset[0][2].shape[0]
+
+            return dataloader, dim, cdim, ptb_genes
+
+    def split_scdata(self, scdataset, split_ptbs, pct=0.2):
+        # Split data into training and testing
+        test_idx = []
+        for ptb in split_ptbs:
+            idx = np.where(scdataset.ptb_names == ptb)[0]
+            test_idx.append(np.random.choice(idx, int(len(idx) * pct), replace=False))
+        test_idx = np.hstack(test_idx)
+        train_idx = np.array([l for l in range(len(scdataset)) if l not in test_idx])
+        return train_idx, test_idx
+
+
 class SCDataset(Dataset):
     def __init__(
         self,
@@ -262,48 +513,59 @@ class SCDataset(Dataset):
         ptb_targets,
         perturb_type="single",
         gene_var="guide_ids",
+        separator=",",
+        ctrl_label="",
+        is_wessel=False,  # NEU
     ):
         super().__init__()
-        assert perturb_type in ["single", "double"], "perturb_type not supported!"
-
         self.genes = adata.var.index.tolist()
         self.ptb_targets = ptb_targets
+        self.separator = separator
 
         if perturb_type == "single":
-            ptb_adata = adata[
-                (~adata.obs[gene_var].str.contains(",")) & (adata.obs[gene_var] != "")
-            ].copy()
-
-            # Keep only cells containing perturbed genes
-            ptb_adata = ptb_adata[ptb_adata.obs[gene_var].isin(ptb_targets), :]
-
-            self.ptb_samples = ptb_adata.X
-            self.ptb_names = ptb_adata.obs[gene_var].values
-            self.ptb_ids = self.map_ptb_features(
-                self.ptb_targets, ptb_adata.obs[gene_var].values
-            )
+            if is_wessel:
+                ptb_adata = adata[adata.obs["Guide.Class"] == "Single"].copy()
+                ptb_names = np.array(
+                    [
+                        [p for p in x.split("_") if p != "NT"][0]
+                        for x in ptb_adata.obs[gene_var].values
+                    ]
+                )
+            else:
+                ptb_adata = adata[
+                    (~adata.obs[gene_var].str.contains(","))
+                    & (adata.obs[gene_var] != "")
+                ].copy()
+                ptb_adata = ptb_adata[ptb_adata.obs[gene_var].isin(ptb_targets), :]
+                ptb_names = ptb_adata.obs[gene_var].values
 
         elif perturb_type == "double":
-            ptb_adata = double_adata[
-                (double_adata.obs[gene_var].str.contains(","))
-                & (double_adata.obs[gene_var] != "")
-            ].copy()
+            if is_wessel:
+                ptb_adata = double_adata[
+                    double_adata.obs["Guide.Class"] == "Dual"
+                ].copy()
+            else:
+                ptb_adata = double_adata[
+                    (double_adata.obs[gene_var].str.contains(","))
+                    & (double_adata.obs[gene_var] != "")
+                ].copy()
+                ptb_adata = ptb_adata[
+                    ptb_adata.obs[gene_var].apply(
+                        lambda x: all([y in ptb_targets for y in x.split(",")])
+                    ),
+                    :,
+                ]
+            ptb_names = ptb_adata.obs[gene_var].values
 
-            # Keep only cells containing perturbed genes
-            ptb_adata = ptb_adata[
-                ptb_adata.obs[gene_var].apply(
-                    lambda x: all([y in ptb_targets for y in x.split(",")])
-                ),
-                :,
-            ]
+        self.ptb_samples = ptb_adata.X
+        self.ptb_names = ptb_names
+        self.ptb_ids = self.map_ptb_features(ptb_targets, ptb_names)
 
-            self.ptb_samples = ptb_adata.X
-            self.ptb_names = ptb_adata.obs[gene_var].values
-            self.ptb_ids = self.map_ptb_features(
-                self.ptb_targets, ptb_adata.obs[gene_var].values
-            )
+        if is_wessel:
+            self.ctrl_samples = adata[adata.obs["Guide.Class"] == "NT"].X.copy()
+        else:
+            self.ctrl_samples = adata[adata.obs[gene_var] == ""].X.copy()
 
-        self.ctrl_samples = adata[adata.obs[gene_var] == ""].X.copy()
         self.rand_ctrl_samples = self.ctrl_samples[
             np.random.choice(
                 self.ctrl_samples.shape[0], self.ptb_samples.shape[0], replace=True
@@ -323,7 +585,13 @@ class SCDataset(Dataset):
         ptb_features = []
         for id in ptb_ids:
             feature = np.zeros(len(all_ptb_targets))
-            feature[[all_ptb_targets.index(i) for i in id.split(",")]] = 1
+            feature[
+                [
+                    all_ptb_targets.index(i)
+                    for i in id.split(self.separator)
+                    if i in all_ptb_targets
+                ]
+            ] = 1
             ptb_features.append(feature)
         return np.vstack(ptb_features)
 

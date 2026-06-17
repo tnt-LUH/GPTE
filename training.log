@@ -1454,3 +1454,362 @@ std   0.212132     0.070711     0.424264         0.0   0.070711
 2026-06-04 10:49:30,959 - INFO - Built gene-pathway mask with shape: torch.Size([5000, 454])
 2026-06-04 10:49:30,961 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=5000, n_pathways=454, d_embed=1, n_heads=1, n_layers=1, mask_type=static
 2026-06-04 10:49:32,110 - INFO - Training for 100 epochs...
+2026-06-11 13:25:53,369 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-11 13:25:55,641 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-11 13:26:56,660 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-11 13:26:58,652 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-11 13:26:58,661 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-11 13:26:58,704 - INFO - Saving configuration dict...
+2026-06-11 13:27:00,387 - INFO - Started training on device: cpu
+2026-06-12 05:06:09,132 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-12 05:06:11,743 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-12 05:06:11,754 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-12 05:06:11,766 - INFO - Saving configuration dict...
+2026-06-12 05:06:13,772 - INFO - Started training on device: cpu
+2026-06-12 05:18:22,865 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-12 06:01:06,999 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-12 06:01:09,122 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-12 06:01:09,132 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-12 06:01:09,150 - INFO - Saving configuration dict...
+2026-06-12 06:01:10,590 - INFO - Started training on device: cpu
+2026-06-12 06:01:12,046 - INFO - Training for 100 epochs...
+2026-06-12 06:08:05,594 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-12 06:26:40,305 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-12 06:26:40,863 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-12 06:26:40,865 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-06-12 07:51:42,392 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-12 07:51:42,989 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-12 07:51:42,989 - INFO - Loading model from ./results/trained_models/example/Run1
+2026-06-12 07:51:43,336 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-12 07:55:03,006 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-12 07:55:04,905 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-12 07:55:05,604 - WARNING - Evaluation was automatically set for all runs of model example
+2026-06-12 07:55:05,604 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-12 07:55:05,618 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval='example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-12 07:55:20,686 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-12 07:55:22,473 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-12 07:55:23,131 - WARNING - Evaluation was automatically set for all runs of model example_wessel
+2026-06-12 07:55:23,131 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-12 07:55:23,141 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example_wessel', name_train='example_wessel', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example_wessel', name_eval='example_wessel', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-12 07:55:23,151 - INFO - Saving configuration dict...
+2026-06-12 07:55:24,631 - INFO - Started training on device: cpu
+2026-06-12 07:55:25,995 - INFO - Training for 10 epochs...
+2026-06-12 07:55:35,814 - INFO - Epoch 1: Loss=0.100855, MMD=3.658880, MSE=0.093679, KL=0.005312, L1=0.071754
+2026-06-12 07:55:35,981 - INFO - Best model saved at epoch 1
+2026-06-12 07:55:48,900 - INFO - Epoch 2: Loss=0.069979, MMD=3.998857, MSE=0.063898, KL=0.017886, L1=0.060811
+2026-06-12 07:55:59,659 - INFO - Epoch 3: Loss=0.067957, MMD=4.500029, MSE=0.062965, KL=0.028963, L1=0.049917
+2026-06-12 07:56:13,894 - INFO - Epoch 4: Loss=0.066794, MMD=4.690308, MSE=0.062799, KL=0.038223, L1=0.039948
+2026-06-12 07:56:28,136 - INFO - Epoch 5: Loss=0.065651, MMD=4.782914, MSE=0.062509, KL=0.045319, L1=0.031423
+2026-06-12 07:56:39,855 - INFO - Epoch 6: Loss=1.300156, MMD=1.163895, MSE=0.132559, KL=0.012846, L1=0.037016
+2026-06-12 07:56:40,007 - INFO - Best model saved at epoch 6
+2026-06-12 07:56:54,227 - INFO - Epoch 7: Loss=0.705314, MMD=0.576439, MSE=0.124976, KL=0.006017, L1=0.038990
+2026-06-12 07:56:54,370 - INFO - Best model saved at epoch 7
+2026-06-12 07:57:06,012 - INFO - Epoch 8: Loss=0.673026, MMD=0.546901, MSE=0.122188, KL=0.004836, L1=0.039370
+2026-06-12 07:57:06,170 - INFO - Best model saved at epoch 8
+2026-06-12 07:57:20,554 - INFO - Epoch 9: Loss=0.660026, MMD=0.537369, MSE=0.118691, KL=0.003980, L1=0.039657
+2026-06-12 07:57:20,716 - INFO - Best model saved at epoch 9
+2026-06-12 07:57:31,454 - INFO - Epoch 10: Loss=0.637438, MMD=0.515960, MSE=0.117489, KL=0.003498, L1=0.039883
+2026-06-12 07:57:31,595 - INFO - Best model saved at epoch 10
+2026-06-12 07:57:31,596 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-12 07:57:31,615 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example_wessel', name_train='example_wessel', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example_wessel', name_eval='example_wessel', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-12 07:57:31,627 - INFO - Saving configuration dict...
+2026-06-12 07:57:32,836 - INFO - Started training on device: cpu
+2026-06-12 07:57:32,863 - INFO - Training for 10 epochs...
+2026-06-12 07:57:46,961 - INFO - Epoch 1: Loss=0.101088, MMD=3.641460, MSE=0.093506, KL=0.005145, L1=0.075822
+2026-06-12 07:57:47,128 - INFO - Best model saved at epoch 1
+2026-06-12 07:57:58,891 - INFO - Epoch 2: Loss=0.070456, MMD=3.978754, MSE=0.063880, KL=0.017242, L1=0.065756
+2026-06-12 07:58:13,246 - INFO - Epoch 3: Loss=0.068603, MMD=4.505849, MSE=0.063081, KL=0.028764, L1=0.055223
+2026-06-12 07:58:27,547 - INFO - Epoch 4: Loss=0.067286, MMD=4.679700, MSE=0.062773, KL=0.037838, L1=0.045136
+2026-06-12 07:58:39,620 - INFO - Epoch 5: Loss=0.066082, MMD=4.753514, MSE=0.062489, KL=0.045579, L1=0.035936
+2026-06-12 07:58:53,833 - INFO - Epoch 6: Loss=1.274886, MMD=1.125642, MSE=0.145185, KL=0.014479, L1=0.040593
+2026-06-12 07:58:53,972 - INFO - Best model saved at epoch 6
+2026-06-12 07:59:05,514 - INFO - Epoch 7: Loss=0.705491, MMD=0.577277, MSE=0.123944, KL=0.006368, L1=0.042699
+2026-06-12 07:59:05,652 - INFO - Best model saved at epoch 7
+2026-06-12 07:59:20,263 - INFO - Epoch 8: Loss=0.672886, MMD=0.547487, MSE=0.121095, KL=0.005358, L1=0.043037
+2026-06-12 07:59:20,437 - INFO - Best model saved at epoch 8
+2026-06-12 07:59:32,134 - INFO - Epoch 9: Loss=0.656016, MMD=0.532056, MSE=0.119644, KL=0.004666, L1=0.043152
+2026-06-12 07:59:32,271 - INFO - Best model saved at epoch 9
+2026-06-12 07:59:46,450 - INFO - Epoch 10: Loss=0.645510, MMD=0.522631, MSE=0.118550, KL=0.004121, L1=0.043289
+2026-06-12 07:59:46,620 - INFO - Best model saved at epoch 10
+2026-06-12 07:59:46,625 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-12 07:59:46,625 - INFO - Loading model from ./results/trained_models/example_wessel/Run1
+2026-06-12 07:59:46,901 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-12 07:59:47,183 - INFO - Run 1: Analyzing 4 double perturbations...
+2026-06-12 08:01:28,842 - INFO - Loading Norman2019_reduced dataset for training
+2026-06-12 08:01:32,334 - INFO - Loading and preparing evaluation AnnData from data/wessel_hefk293.h5ad
+2026-06-12 08:01:46,722 - INFO - Loading and preparing evaluation AnnData from data/wessel_hefk293.h5ad
+2026-06-15 07:22:41,952 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 07:23:12,481 - INFO - 
+=== Starting Run 1/1 ===
+2026-06-15 07:23:12,623 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example', name_train='example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=1, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-15 07:23:12,643 - INFO - Saving configuration dict...
+2026-06-15 07:23:28,534 - INFO - Started training on device: cpu
+2026-06-15 07:23:41,320 - INFO - Training for 100 epochs...
+2026-06-15 07:25:08,222 - INFO - Loading and preparing evaluation AnnData from data/wessel_hefk293.h5ad
+2026-06-15 07:28:51,027 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-15 07:29:26,046 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-15 07:29:26,661 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-15 07:29:26,661 - INFO - Loading model from ./results/trained_models/example_wessel/Run1
+2026-06-15 07:29:26,972 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-15 07:29:27,395 - INFO - Run 1: Analyzing 4 double perturbations...
+2026-06-15 07:35:30,749 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-15 07:35:31,398 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-15 07:35:31,399 - INFO - Loading model from ./results/trained_models/example_wessel/Run1
+2026-06-15 07:35:31,714 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-15 07:35:32,106 - INFO - Run 1: Analyzing 4 double perturbations...
+2026-06-15 07:35:32,426 - INFO - Run 1: Calculating Precision@10...
+2026-06-15 07:35:32,431 - INFO - Interaction Thresholds (by quantile):
+2026-06-15 07:35:32,432 - INFO -   - Synergy (Top 25%): > 0.7300
+2026-06-15 07:35:32,432 - INFO -   - Suppression (Bottom 25%): < 0.6960
+2026-06-15 07:35:32,433 - INFO -   - Neomorphism (Top 25%): > 0.2717
+2026-06-15 07:35:32,433 - INFO -   - Redundancy (Top 25%): > 0.6333
+2026-06-15 07:35:32,434 - INFO -   - Epistasis (Top 25%): > 0.1227
+2026-06-15 07:35:32,440 - INFO - 
+========== Starting Analysis for Run 2/2 ==========
+2026-06-15 07:35:32,441 - INFO - Loading model from ./results/trained_models/example_wessel/Run2
+2026-06-15 07:35:32,636 - INFO - Run 2: Generating predictions for single perturbations...
+2026-06-15 07:35:33,037 - INFO - Run 2: Analyzing 4 double perturbations...
+2026-06-15 07:35:33,361 - INFO - Run 2: Calculating Precision@10...
+2026-06-15 07:35:33,364 - INFO - Interaction Thresholds (by quantile):
+2026-06-15 07:35:33,364 - INFO -   - Synergy (Top 25%): > 0.7300
+2026-06-15 07:35:33,365 - INFO -   - Suppression (Bottom 25%): < 0.6960
+2026-06-15 07:35:33,365 - INFO -   - Neomorphism (Top 25%): > 0.2717
+2026-06-15 07:35:33,366 - INFO -   - Redundancy (Top 25%): > 0.6333
+2026-06-15 07:35:33,366 - INFO -   - Epistasis (Top 25%): > 0.1227
+2026-06-15 07:35:33,390 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example_wessel/interaction_scores_all_runs.csv
+2026-06-15 07:35:33,395 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-15 07:35:33,396 - INFO -       synergy  suppression  neomorphism  redundancy  epistasis
+mean      0.1          0.1          0.1         0.1        0.1
+std       0.0          0.0          0.0         0.0        0.0
+2026-06-15 07:35:33,425 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example_wessel/precision_at_10_summary.csv
+2026-06-15 07:39:08,516 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 07:39:10,567 - INFO - Loading and preparing evaluation AnnData from data/Norman2019_reduced.h5ad
+2026-06-15 07:39:12,408 - WARNING - Evaluation was automatically set for all runs of model wessel_example
+2026-06-15 07:39:12,408 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-15 07:39:12,416 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/wessel_example', name_train='wessel_example', model='sena2', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/wessel_example', name_eval='wessel_example', dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-15 07:39:12,420 - INFO - Saving configuration dict...
+2026-06-15 07:39:13,575 - INFO - Started training on device: cpu
+2026-06-15 07:39:13,630 - INFO - Built gene-pathway mask with shape: torch.Size([2743, 339])
+2026-06-15 07:39:13,633 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=2743, n_pathways=339, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-06-15 07:39:15,096 - INFO - Training for 10 epochs...
+2026-06-15 07:44:33,306 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 07:44:35,610 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-15 07:44:36,389 - WARNING - Evaluation was automatically set for all runs of model wessel_example
+2026-06-15 07:44:36,390 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-15 07:44:36,398 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/wessel_example', name_train='wessel_example', model='sena2', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/wessel_example', name_eval='wessel_example', dataset_name_eval='wessel_hefk293', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-15 07:44:36,414 - INFO - Saving configuration dict...
+2026-06-15 07:44:38,005 - INFO - Started training on device: cpu
+2026-06-15 07:44:38,058 - INFO - Built gene-pathway mask with shape: torch.Size([2743, 339])
+2026-06-15 07:44:38,060 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=2743, n_pathways=339, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-06-15 07:44:33,837 - INFO - Training for 10 epochs...
+2026-06-15 07:45:38,269 - INFO - Epoch 1: Loss=0.084950, MMD=4.609691, MSE=0.077720, KL=0.023420, L1=0.072298
+2026-06-15 07:45:38,381 - INFO - Best model saved at epoch 1
+2026-06-15 07:46:37,580 - INFO - Epoch 2: Loss=0.069099, MMD=5.161384, MSE=0.063447, KL=0.048930, L1=0.056520
+2026-06-15 07:47:39,773 - INFO - Epoch 3: Loss=0.067551, MMD=5.262627, MSE=0.063288, KL=0.058922, L1=0.042631
+2026-06-15 07:48:49,560 - INFO - Epoch 4: Loss=0.066249, MMD=5.291816, MSE=0.063079, KL=0.064856, L1=0.031709
+2026-06-15 07:49:50,375 - INFO - Epoch 5: Loss=0.065366, MMD=5.305728, MSE=0.063043, KL=0.069669, L1=0.023237
+2026-06-15 07:51:07,172 - INFO - Epoch 6: Loss=1.667100, MMD=1.525040, MSE=0.139204, KL=0.032052, L1=0.028554
+2026-06-15 07:51:07,294 - INFO - Best model saved at epoch 6
+2026-06-15 07:52:10,777 - INFO - Epoch 7: Loss=0.661113, MMD=0.533716, MSE=0.124293, KL=0.033037, L1=0.031045
+2026-06-15 07:52:10,897 - INFO - Best model saved at epoch 7
+2026-06-15 07:53:09,575 - INFO - Epoch 8: Loss=0.640054, MMD=0.514151, MSE=0.122788, KL=0.034734, L1=0.031148
+2026-06-15 07:53:09,699 - INFO - Best model saved at epoch 8
+2026-06-15 07:54:15,277 - INFO - Epoch 9: Loss=0.619104, MMD=0.495062, MSE=0.120937, KL=0.035574, L1=0.031050
+2026-06-15 07:54:15,457 - INFO - Best model saved at epoch 9
+2026-06-15 07:55:25,434 - INFO - Epoch 10: Loss=0.619609, MMD=0.495185, MSE=0.121339, KL=0.036534, L1=0.030852
+2026-06-15 07:55:25,448 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-15 07:55:25,468 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/wessel_example', name_train='wessel_example', model='sena2', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/wessel_example', name_eval='wessel_example', dataset_name_eval='wessel_hefk293', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-15 07:55:25,480 - INFO - Saving configuration dict...
+2026-06-15 07:55:26,743 - INFO - Started training on device: cpu
+2026-06-15 07:55:26,794 - INFO - Built gene-pathway mask with shape: torch.Size([2743, 339])
+2026-06-15 07:55:26,811 - INFO - Initializing GenePathwayTransformerEncoder: n_genes=2743, n_pathways=339, d_embed=1, n_heads=1, n_layers=1, mask_type=static
+2026-06-15 07:55:26,879 - INFO - Training for 10 epochs...
+2026-06-15 07:56:27,403 - INFO - Epoch 1: Loss=0.084631, MMD=4.687692, MSE=0.077382, KL=0.026738, L1=0.072499
+2026-06-15 07:56:27,530 - INFO - Best model saved at epoch 1
+2026-06-15 07:57:40,086 - INFO - Epoch 2: Loss=0.069023, MMD=5.195044, MSE=0.063268, KL=0.053654, L1=0.057541
+2026-06-15 07:58:43,809 - INFO - Epoch 3: Loss=0.067578, MMD=5.280887, MSE=0.063221, KL=0.063701, L1=0.043576
+2026-06-15 07:59:48,786 - INFO - Epoch 4: Loss=0.066264, MMD=5.305687, MSE=0.063017, KL=0.070044, L1=0.032463
+2026-06-15 08:00:59,471 - INFO - Epoch 5: Loss=0.065398, MMD=5.317062, MSE=0.063005, KL=0.074236, L1=0.023930
+2026-06-15 08:02:15,683 - INFO - Epoch 6: Loss=1.613203, MMD=1.474186, MSE=0.136136, KL=0.034059, L1=0.028820
+2026-06-15 08:02:10,399 - INFO - Best model saved at epoch 6
+2026-06-15 08:03:20,799 - INFO - Epoch 7: Loss=0.648178, MMD=0.521972, MSE=0.123070, KL=0.034999, L1=0.031355
+2026-06-15 08:03:20,932 - INFO - Best model saved at epoch 7
+2026-06-15 08:04:30,760 - INFO - Epoch 8: Loss=0.626237, MMD=0.501333, MSE=0.121766, KL=0.036800, L1=0.031388
+2026-06-15 08:04:30,894 - INFO - Best model saved at epoch 8
+2026-06-15 08:05:40,162 - INFO - Epoch 9: Loss=0.619575, MMD=0.495414, MSE=0.121035, KL=0.038018, L1=0.031252
+2026-06-15 08:05:40,290 - INFO - Best model saved at epoch 9
+2026-06-15 08:06:49,856 - INFO - Epoch 10: Loss=0.613286, MMD=0.489904, MSE=0.120269, KL=0.038869, L1=0.031133
+2026-06-15 08:06:49,975 - INFO - Best model saved at epoch 10
+2026-06-15 08:06:49,976 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-15 08:06:49,977 - INFO - Loading model from ./results/trained_models/wessel_example/Run1
+2026-06-15 08:06:50,279 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-15 08:07:03,348 - INFO - Run 1: Analyzing 4 double perturbations...
+2026-06-15 08:07:21,694 - INFO - Run 1: Calculating Precision@10...
+2026-06-15 08:07:21,699 - INFO - Interaction Thresholds (by quantile):
+2026-06-15 08:07:21,700 - INFO -   - Synergy (Top 25%): > 0.7300
+2026-06-15 08:07:21,700 - INFO -   - Suppression (Bottom 25%): < 0.6960
+2026-06-15 08:07:21,701 - INFO -   - Neomorphism (Top 25%): > 0.2717
+2026-06-15 08:07:21,702 - INFO -   - Redundancy (Top 25%): > 0.6333
+2026-06-15 08:07:21,702 - INFO -   - Epistasis (Top 25%): > 0.1227
+2026-06-15 08:07:21,718 - INFO - 
+========== Starting Analysis for Run 2/2 ==========
+2026-06-15 08:07:21,719 - INFO - Loading model from ./results/trained_models/wessel_example/Run2
+2026-06-15 08:07:21,913 - INFO - Run 2: Generating predictions for single perturbations...
+2026-06-15 08:07:34,822 - INFO - Run 2: Analyzing 4 double perturbations...
+2026-06-15 08:07:42,668 - INFO - Run 2: Calculating Precision@10...
+2026-06-15 08:07:42,674 - INFO - Interaction Thresholds (by quantile):
+2026-06-15 08:07:42,675 - INFO -   - Synergy (Top 25%): > 0.7300
+2026-06-15 08:07:42,675 - INFO -   - Suppression (Bottom 25%): < 0.6960
+2026-06-15 08:07:42,676 - INFO -   - Neomorphism (Top 25%): > 0.2717
+2026-06-15 08:07:42,677 - INFO -   - Redundancy (Top 25%): > 0.6333
+2026-06-15 08:07:42,678 - INFO -   - Epistasis (Top 25%): > 0.1227
+2026-06-15 08:07:42,700 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/wessel_example/interaction_scores_all_runs.csv
+2026-06-15 08:07:42,707 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-15 08:07:42,708 - INFO -       synergy  suppression  neomorphism  redundancy  epistasis
+mean      0.1          0.1          0.1         0.1        0.1
+std       0.0          0.0          0.0         0.0        0.0
+2026-06-15 08:07:42,734 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/wessel_example/precision_at_10_summary.csv
+2026-06-15 11:07:55,398 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 11:09:03,934 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 11:09:33,374 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 11:09:35,055 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-15 11:09:35,646 - WARNING - Evaluation was automatically set for all runs of model wessel_example
+2026-06-15 11:09:35,646 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-15 11:09:35,659 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/wessel_example', name_train='wessel_example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=100, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/wessel_example', name_eval='wessel_example', dataset_name_eval='wessel_hefk293', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-15 11:09:35,674 - INFO - Saving configuration dict...
+2026-06-15 11:09:37,160 - INFO - Started training on device: cpu
+2026-06-15 11:09:38,540 - INFO - Training for 100 epochs...
+2026-06-15 11:09:53,935 - INFO - Loading wessel_hefk293 dataset for training
+2026-06-15 11:09:55,746 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/HEK293FT_carpool_processed.h5ad
+2026-06-15 11:09:56,380 - WARNING - Evaluation was automatically set for all runs of model wessel_example
+2026-06-15 11:09:56,380 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-15 11:09:56,390 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/wessel_example', name_train='wessel_example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/wessel_example', name_eval='wessel_example', dataset_name_eval='wessel_hefk293', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-15 11:09:56,404 - INFO - Saving configuration dict...
+2026-06-15 11:09:55,404 - INFO - Started training on device: cpu
+2026-06-15 11:09:56,411 - INFO - Training for 10 epochs...
+2026-06-15 11:10:09,757 - INFO - Epoch 1: Loss=0.101270, MMD=3.665052, MSE=0.094091, KL=0.005381, L1=0.071782
+2026-06-15 11:10:09,880 - INFO - Best model saved at epoch 1
+2026-06-15 11:10:24,119 - INFO - Epoch 2: Loss=0.070041, MMD=3.998640, MSE=0.063963, KL=0.017767, L1=0.060780
+2026-06-15 11:10:37,119 - INFO - Epoch 3: Loss=0.068186, MMD=4.501071, MSE=0.063212, KL=0.029096, L1=0.049740
+2026-06-15 11:10:52,793 - INFO - Epoch 4: Loss=0.066724, MMD=4.697377, MSE=0.062755, KL=0.038517, L1=0.039687
+2026-06-15 11:11:06,351 - INFO - Epoch 5: Loss=0.065699, MMD=4.795235, MSE=0.062592, KL=0.045471, L1=0.031061
+2026-06-15 11:11:21,096 - INFO - Epoch 6: Loss=1.297637, MMD=1.152310, MSE=0.141613, KL=0.011640, L1=0.037139
+2026-06-15 11:11:21,240 - INFO - Best model saved at epoch 6
+2026-06-15 11:11:33,159 - INFO - Epoch 7: Loss=0.726984, MMD=0.595979, MSE=0.127055, KL=0.004649, L1=0.039503
+2026-06-15 11:11:33,292 - INFO - Best model saved at epoch 7
+2026-06-15 11:11:47,873 - INFO - Epoch 8: Loss=0.662716, MMD=0.536424, MSE=0.122301, KL=0.004174, L1=0.039908
+2026-06-15 11:11:48,009 - INFO - Best model saved at epoch 8
+2026-06-15 11:12:00,795 - INFO - Epoch 9: Loss=0.659427, MMD=0.534838, MSE=0.120577, KL=0.003782, L1=0.040114
+2026-06-15 11:12:00,949 - INFO - Best model saved at epoch 9
+2026-06-15 11:12:17,683 - INFO - Epoch 10: Loss=0.638938, MMD=0.514940, MSE=0.119976, KL=0.003373, L1=0.040214
+2026-06-15 11:12:17,850 - INFO - Best model saved at epoch 10
+2026-06-15 11:12:17,854 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-15 11:12:17,866 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/wessel_example', name_train='wessel_example', model='sena', dataset_name_train='wessel_hefk293', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=2743, cdim=3, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/wessel_example', name_eval='wessel_example', dataset_name_eval='wessel_hefk293', batch_size_eval=32, seed_eval=13, runs_eval=[1, 2])
+2026-06-15 11:12:17,877 - INFO - Saving configuration dict...
+2026-06-15 11:12:19,489 - INFO - Started training on device: cpu
+2026-06-15 11:12:19,524 - INFO - Training for 10 epochs...
+2026-06-15 11:12:35,425 - INFO - Epoch 1: Loss=0.101045, MMD=3.648183, MSE=0.093464, KL=0.005225, L1=0.075810
+2026-06-15 11:12:35,606 - INFO - Best model saved at epoch 1
+2026-06-15 11:12:51,119 - INFO - Epoch 2: Loss=0.070630, MMD=3.988228, MSE=0.064057, KL=0.017433, L1=0.065724
+2026-06-15 11:13:03,072 - INFO - Epoch 3: Loss=0.068717, MMD=4.477459, MSE=0.063195, KL=0.028552, L1=0.055229
+2026-06-15 11:13:18,237 - INFO - Epoch 4: Loss=0.067388, MMD=4.694824, MSE=0.062870, KL=0.037474, L1=0.045175
+2026-06-17 13:44:27,810 - INFO - Loading wessel_thp1 dataset for training
+2026-06-17 13:44:32,469 - INFO - 
+=== Starting Run 1/2 ===
+2026-06-17 13:44:32,475 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example_wessel', name_train='example_wessel', model='sena', dataset_name_train='wessel_thp1', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=42, num_runs_train=2, dim=5000, cdim=28, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example_wessel', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-17 13:44:32,479 - INFO - Saving configuration dict...
+2026-06-17 13:44:34,758 - INFO - Started training on device: cpu
+2026-06-17 13:44:36,004 - INFO - Training for 10 epochs...
+2026-06-17 13:44:50,075 - INFO - Epoch 1: Loss=0.128557, MMD=4.443326, MSE=0.121109, KL=0.004470, L1=0.074477
+2026-06-17 13:44:50,374 - INFO - Best model saved at epoch 1
+2026-06-17 13:45:05,693 - INFO - Epoch 2: Loss=0.076585, MMD=4.123044, MSE=0.069872, KL=0.018368, L1=0.067128
+2026-06-17 13:45:05,996 - INFO - Best model saved at epoch 2
+2026-06-17 13:45:23,327 - INFO - Epoch 3: Loss=0.073999, MMD=4.655092, MSE=0.068066, KL=0.030216, L1=0.059326
+2026-06-17 13:45:40,559 - INFO - Epoch 4: Loss=0.072400, MMD=4.623719, MSE=0.067193, KL=0.041305, L1=0.052074
+2026-06-17 13:45:57,674 - INFO - Epoch 5: Loss=0.068651, MMD=3.369657, MSE=0.064073, KL=0.056409, L1=0.045774
+2026-06-17 13:45:58,030 - INFO - Best model saved at epoch 5
+2026-06-17 13:46:14,571 - INFO - Epoch 6: Loss=1.586844, MMD=1.421066, MSE=0.161078, KL=0.032533, L1=0.047002
+2026-06-17 13:46:14,908 - INFO - Best model saved at epoch 6
+2026-06-17 13:46:31,331 - INFO - Epoch 7: Loss=0.957343, MMD=0.813516, MSE=0.138994, KL=0.015581, L1=0.048333
+2026-06-17 13:46:31,635 - INFO - Best model saved at epoch 7
+2026-06-17 13:46:48,020 - INFO - Epoch 8: Loss=0.822705, MMD=0.689525, MSE=0.128317, KL=0.012981, L1=0.048632
+2026-06-17 13:46:48,388 - INFO - Best model saved at epoch 8
+2026-06-17 13:47:05,515 - INFO - Epoch 9: Loss=0.794422, MMD=0.665457, MSE=0.124084, KL=0.011763, L1=0.048809
+2026-06-17 13:47:05,899 - INFO - Best model saved at epoch 9
+2026-06-17 13:47:23,890 - INFO - Epoch 10: Loss=0.783738, MMD=0.655004, MSE=0.123838, KL=0.010881, L1=0.048950
+2026-06-17 13:47:24,222 - INFO - Best model saved at epoch 10
+2026-06-17 13:47:24,228 - INFO - 
+=== Starting Run 2/2 ===
+2026-06-17 13:47:24,244 - INFO - Configuration: Options(savedir_base_train='./results/trained_models', savedir_train='./results/trained_models/example_wessel', name_train='example_wessel', model='sena', dataset_name_train='wessel_thp1', batch_size_train=32, sena_lambda=0, edim=1, heads=1, layers=1, lr=0.001, epochs=10, grad_clip=False, mxAlpha=1, alpha_schedule=0, mxBeta=1, beta_schedule=0, mxTemp=100.0, lmbda=0.1, MMD_sigma=200.0, kernel_num=10, matched_IO=False, latdim=105, seed_train=43, num_runs_train=2, dim=5000, cdim=28, log=False, savedir_base_eval='./results/evaluation', savedir_eval='./results/evaluation/example_wessel', name_eval=None, dataset_name_eval='Norman2019_reduced', batch_size_eval=32, seed_eval=13, runs_eval=[])
+2026-06-17 13:47:24,249 - INFO - Saving configuration dict...
+2026-06-17 13:47:26,767 - INFO - Started training on device: cpu
+2026-06-17 13:47:26,832 - INFO - Training for 10 epochs...
+2026-06-17 13:47:41,801 - INFO - Epoch 1: Loss=0.128924, MMD=4.403322, MSE=0.121510, KL=0.003528, L1=0.074142
+2026-06-17 13:47:42,136 - INFO - Best model saved at epoch 1
+2026-06-17 13:47:58,369 - INFO - Epoch 2: Loss=0.076961, MMD=4.035903, MSE=0.070140, KL=0.013980, L1=0.068211
+2026-06-17 13:47:58,904 - INFO - Best model saved at epoch 2
+2026-06-17 13:48:14,759 - INFO - Epoch 3: Loss=0.074980, MMD=4.671581, MSE=0.068801, KL=0.024132, L1=0.061794
+2026-06-17 13:48:30,740 - INFO - Epoch 4: Loss=0.073868, MMD=4.875735, MSE=0.068328, KL=0.033436, L1=0.055396
+2026-06-17 13:48:46,354 - INFO - Epoch 5: Loss=0.071558, MMD=4.577141, MSE=0.066619, KL=0.043837, L1=0.049386
+2026-06-17 13:49:02,036 - INFO - Epoch 6: Loss=1.610339, MMD=1.454976, MSE=0.150421, KL=0.025031, L1=0.049424
+2026-06-17 13:49:02,380 - INFO - Best model saved at epoch 6
+2026-06-17 13:49:17,799 - INFO - Epoch 7: Loss=0.907915, MMD=0.764576, MSE=0.138289, KL=0.010376, L1=0.050505
+2026-06-17 13:49:18,172 - INFO - Best model saved at epoch 7
+2026-06-17 13:49:34,499 - INFO - Epoch 8: Loss=0.810146, MMD=0.672965, MSE=0.132113, KL=0.008986, L1=0.050678
+2026-06-17 13:49:34,800 - INFO - Best model saved at epoch 8
+2026-06-17 13:49:49,786 - INFO - Epoch 9: Loss=0.791464, MMD=0.655680, MSE=0.130707, KL=0.008152, L1=0.050761
+2026-06-17 13:49:50,155 - INFO - Best model saved at epoch 9
+2026-06-17 13:50:06,529 - INFO - Epoch 10: Loss=0.785226, MMD=0.649870, MSE=0.130279, KL=0.007503, L1=0.050776
+2026-06-17 13:50:06,889 - INFO - Best model saved at epoch 10
+2026-06-17 13:51:09,448 - INFO - Loading and preparing evaluation AnnData from data/wessel_dataset/THP1_carpool_processed.h5ad
+2026-06-17 13:51:11,159 - INFO - 
+========== Starting Analysis for Run 1/2 ==========
+2026-06-17 13:51:11,160 - INFO - Loading model from ./results/trained_models/example_wessel/Run1
+2026-06-17 13:51:11,918 - INFO - Run 1: Generating predictions for single perturbations...
+2026-06-17 13:51:22,071 - INFO - Run 1: Analyzing 158 double perturbations...
+2026-06-17 13:52:23,728 - INFO - Run 1: Calculating Precision@10...
+2026-06-17 13:52:23,740 - INFO - Interaction Thresholds (by quantile):
+2026-06-17 13:52:23,740 - INFO -   - Synergy (Top 25%): > 0.8454
+2026-06-17 13:52:23,741 - INFO -   - Suppression (Bottom 25%): < 0.6560
+2026-06-17 13:52:23,741 - INFO -   - Neomorphism (Top 25%): > 0.2912
+2026-06-17 13:52:23,742 - INFO -   - Redundancy (Top 25%): > 0.5849
+2026-06-17 13:52:23,742 - INFO -   - Epistasis (Top 25%): > 0.4348
+2026-06-17 13:52:23,752 - INFO - 
+========== Starting Analysis for Run 2/2 ==========
+2026-06-17 13:52:23,753 - INFO - Loading model from ./results/trained_models/example_wessel/Run2
+2026-06-17 13:52:24,428 - INFO - Run 2: Generating predictions for single perturbations...
+2026-06-17 13:52:36,475 - INFO - Run 2: Analyzing 158 double perturbations...
+2026-06-17 13:53:39,536 - INFO - Run 2: Calculating Precision@10...
+2026-06-17 13:53:39,539 - INFO - Interaction Thresholds (by quantile):
+2026-06-17 13:53:39,540 - INFO -   - Synergy (Top 25%): > 0.8454
+2026-06-17 13:53:39,541 - INFO -   - Suppression (Bottom 25%): < 0.6560
+2026-06-17 13:53:39,541 - INFO -   - Neomorphism (Top 25%): > 0.2912
+2026-06-17 13:53:39,542 - INFO -   - Redundancy (Top 25%): > 0.5849
+2026-06-17 13:53:39,542 - INFO -   - Epistasis (Top 25%): > 0.4348
+2026-06-17 13:53:39,576 - INFO - Saved detailed interaction scores for all runs to ./results/evaluation/example_wessel/interaction_scores_all_runs.csv
+2026-06-17 13:53:39,581 - INFO - 
+--- Aggregated Precision@10 Summary ---
+2026-06-17 13:53:39,582 - INFO -        synergy  suppression  neomorphism  redundancy  epistasis
+mean  0.350000     0.100000     0.250000    0.050000   0.250000
+std   0.070711     0.141421     0.070711    0.070711   0.353553
+2026-06-17 13:53:39,607 - INFO - Saved aggregated Precision@10 summary to ./results/evaluation/example_wessel/precision_at_10_summary.csv

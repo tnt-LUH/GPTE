@@ -195,7 +195,7 @@ def analyze_run(
 
     mean_profiles_dict = {}
     for condition, group_labels in adata.obs.groupby(
-        "condition_normalized"
+        "condition_normalized", observed=True
     ).groups.items():
         positions = adata.obs.index.get_indexer(group_labels)
         mean_profiles_dict[condition] = adata.X[positions].mean(axis=0)
@@ -221,7 +221,10 @@ def analyze_run(
 
     logging.info(f"Run {run_id}: Analyzing {len(double_perts)} double perturbations...")
     for pert_ab in double_perts:
-        pert_a, pert_b = pert_ab.split("+")
+        parts = pert_ab.split("+")
+        if len(parts) != 2:
+            continue
+        pert_a, pert_b = parts
         if pert_a not in single_predictions or pert_b not in single_predictions:
             continue
 

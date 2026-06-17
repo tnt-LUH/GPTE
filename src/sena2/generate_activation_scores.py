@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import torch
 from tqdm import tqdm
-from utils import Norman2019DataLoader
+from utils import Norman2019DataLoader, Wessel2023HEK293DataLoader
 
 # Setup logging
 logging.basicConfig(

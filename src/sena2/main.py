@@ -14,7 +14,7 @@ from scipy.sparse import csr_matrix
 
 from .evaluation import evaluation, normalize_perturbation
 from .train import train
-from .utils import Norman2019DataLoader
+from .utils import Norman2019DataLoader, Wessel2023THP1DataLoader
 
 # Set up logging
 logging.basicConfig(
@@ -34,7 +34,7 @@ class Options:
     savedir_train: str = ""  # Internal
     name_train: str = "example_train"
     model: str = "sena2"
-    dataset_name_train: str = "Norman2019_reduced"
+    dataset_name_train: str = "Norman2019_reduced"  # or "wessel_thp1"
     batch_size_train: int = 32
     sena_lambda: float = 0
     edim: int = 1
@@ -63,7 +63,7 @@ class Options:
     savedir_base_eval: str = "./results/evaluation"
     savedir_eval: str = ""
     name_eval: str = "example"
-    dataset_name_eval: str = "Norman2019_reduced"
+    dataset_name_eval: str = "Norman2019_reduced"  # or "wessel_hefk293"
     batch_size_eval: int = 32
     seed_eval: int = 13
     runs_eval: list[int] = field(default_factory=list)
@@ -163,13 +163,13 @@ def parse_args() -> argparse.Namespace:
     # Meta arguments
     parser.add_argument(  # Not in opts
         "--train_only",
-        type=bool,
+        action="store_true",
         default=False,
         help="If true only train model(s).",
     )
     parser.add_argument(  # Not in opts
         "--eval_only",
-        type=bool,
+        action="store_true",
         default=False,
         help="If true only evaluate model(s).",
     )
@@ -205,21 +205,23 @@ def set_up_train_data(opts: Options) -> tuple:
     logging.info(f"Loading {opts.dataset_name_train} dataset for training")
     if "Norman2019" in opts.dataset_name_train:
         data_handler = Norman2019DataLoader(batch_size=opts.batch_size_train)
+    elif opts.dataset_name_train == "wessel_thp1":
+        data_handler = Wessel2023THP1DataLoader(batch_size=opts.batch_size_train)
 
-        # Get data from single-gene perturbation
-        (
-            dataloader,
-            dataloader2,
-            dim,
-            cdim,
-            ptb_targets,
-        ) = data_handler.get_data(mode="train")
+    # Get data from single-gene perturbation
+    (
+        dataloader,
+        dataloader2,
+        dim,
+        cdim,
+        ptb_targets,
+    ) = data_handler.get_data(mode="train")
 
-        # Get data from double perturbation
-        dataloader_double, _, _, _ = data_handler.get_data(mode="test")
+    # Get data from double perturbation
+    dataloader_double, _, _, _ = data_handler.get_data(mode="test")
 
-        opts.dim = dim
-        opts.cdim = cdim
+    opts.dim = dim
+    opts.cdim = cdim
 
     # Update latent dimension if not specified
     if opts.latdim is None:
@@ -230,17 +232,34 @@ def set_up_train_data(opts: Options) -> tuple:
 
 def set_up_eval_data(opts: Options) -> sc.AnnData:
     """Load data for evaluation"""
-    data_path = os.path.join("data", opts.dataset_name_eval + ".h5ad")
+
+    if "Norman2019" in opts.dataset_name_eval:
+        data_path = os.path.join("data", opts.dataset_name_eval + ".h5ad")
+    elif opts.dataset_name_eval == "wessel_thp1":
+        data_path = os.path.join(
+            "data", "wessel_dataset", "THP1_carpool_processed" + ".h5ad"
+        )
+
     logging.info(f"Loading and preparing evaluation AnnData from {data_path}")
     adata = sc.read_h5ad(data_path)
+
     if isinstance(adata.X, csr_matrix):
         adata.X = adata.X.toarray()
-    adata.obs["condition"] = adata.obs["guide_ids"].str.replace(",", "+").fillna("ctrl")
+
+    if "Norman2019" in opts.dataset_name_eval:
+        adata.obs["condition"] = (
+            adata.obs["guide_ids"].str.replace(",", "+").fillna("ctrl")
+        )
+
+    elif "wessel" in opts.dataset_name_eval:
+        adata.obs["condition"] = adata.obs["GenePair"].apply(
+            lambda x: "+".join(p for p in x.split("_") if p != "NT") or "ctrl"
+        )
+
     adata.obs.loc[adata.obs["condition"] == "", "condition"] = "ctrl"
     adata.obs["condition_normalized"] = adata.obs["condition"].apply(
         normalize_perturbation
     )
-
     return adata
 
 
@@ -277,7 +296,7 @@ def resolve_runs_eval(args: argparse.Namespace, opts: Options) -> None:
     # If training is inactive and no models have been specified for evaluation
     # 1. Report an error
     elif args.eval_only and not opts.runs_eval:
-        logging.error(
+        raise ValueError(
             "No runs were chosen for evaluation, please specify the argument runs_eval"
         )
 
@@ -286,7 +305,7 @@ def main(args: argparse.Namespace) -> None:
 
     # Make sure either training or evluation is active
     if args.train_only and args.eval_only:
-        logging.error(
+        raise ValueError(
             "Train only and eval only are both acitivated, please only set one of the agruments to True."
         )
     # Create Options instance with arguments overriding defaults
@@ -315,6 +334,10 @@ def main(args: argparse.Namespace) -> None:
         seed_eval=args.seed_eval,
         runs_eval=args.runs_eval,
     )
+
+    # When training and eval are run together set eval dataset to train dataset
+    if not args.train_only and not args.eval_only:
+        opts.dataset_name_eval = opts.dataset_name_train
 
     # Build the base save directory path for training
     set_up_save_dirs(args, opts)
