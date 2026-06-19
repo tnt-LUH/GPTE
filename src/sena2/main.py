@@ -404,12 +404,15 @@ def main(args: argparse.Namespace) -> None:
     # Only evaluate model if train_only is not activated
     if not args.train_only:
         # Evaluate the model
-        evaluation(
+        eval_results = evaluation(
             adata=adata,
             opts=opts,
             device_eval=args.device_eval,
             logger=logging,
         )
+        return eval_results
+
+    return None
 
 
 if __name__ == "__main__":

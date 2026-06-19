@@ -356,7 +356,7 @@ def evaluation(
 
     if not all_run_results:
         logging.error("Analysis could not be completed for any run.")
-        return
+        return None
 
     final_detailed_df = pd.concat(all_run_results, ignore_index=True)
     final_summary_df = pd.concat(all_run_summaries, ignore_index=True)
@@ -376,3 +376,5 @@ def evaluation(
     summary_output_file = os.path.join(opts.savedir_eval, "precision_at_10_summary.csv")
     summary_stats.to_csv(summary_output_file)
     logging.info(f"Saved aggregated Precision@10 summary to {summary_output_file}")
+
+    return summary_stats

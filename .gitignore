@@ -4,11 +4,14 @@ __pycache__/
 /artifacts/
 *.log
 data/*
+*.egg-info/
+.vscode/
 results/trained_models/*
 results/evaluation/*
 results/visualizations/*
-*.egg-info/
-.vscode/
+!results/trained_models/
+!results/evaluation/
+!results/visualizations/
 !results/trained_models/.gitkeep
-!results/visualizations/.gitkeep
 !results/evaluation/.gitkeep
+!results/visualizations/.gitkeep

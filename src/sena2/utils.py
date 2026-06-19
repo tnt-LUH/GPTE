@@ -198,7 +198,7 @@ class Norman2019DataLoader:
                     "MAP2K6",
                     "COL1A1",
                 ],
-            )  # Leave out some cells from the top 12 single target-gene interventions
+            )
 
             ptb_genes = dataset.ptb_targets
 
@@ -448,8 +448,7 @@ class Wessel2023THP1DataLoader:
             )
             train_idx, test_idx = self.split_scdata(
                 dataset, split_ptbs=["KDM1A", "GFI1", "EP300", "DOT1L", "HDAC3", "MYB"]
-            )  # Leave out some cells from the top 12 single target-gene interventions
-
+            )
             ptb_genes = dataset.ptb_targets
             dataset1 = Subset(dataset, train_idx)
             ptb_name = dataset.ptb_names[train_idx]
@@ -479,7 +478,7 @@ class Wessel2023THP1DataLoader:
                 ptb_targets=self.ptb_targets,
                 perturb_type="double",
                 gene_var="GenePair",
-                is_wessel=True,  # fehlt noch
+                is_wessel=True,
             )
             ptb_genes = dataset.ptb_targets
 
@@ -515,7 +514,7 @@ class SCDataset(Dataset):
         gene_var="guide_ids",
         separator=",",
         ctrl_label="",
-        is_wessel=False,  # NEU
+        is_wessel=False,
     ):
         super().__init__()
         self.genes = adata.var.index.tolist()
