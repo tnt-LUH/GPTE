@@ -15,3 +15,4 @@ results/visualizations/*
 !results/trained_models/.gitkeep
 !results/evaluation/.gitkeep
 !results/visualizations/.gitkeep
+!results/visualizations/*.py
