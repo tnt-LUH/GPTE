@@ -22,6 +22,10 @@ From: mcr.microsoft.com/devcontainers/python:1-3.12-bullseye
 
     # Disable apt sandbox user (_apt) to avoid setgroups in userns/fakeroot
     echo 'APT::Sandbox::User "root";' > /etc/apt/apt.conf.d/99sandbox-root
+    
+    # Yarn-Repo entfernen (kommt vom Basis-Image, wird nicht gebraucht)
+    rm -f /etc/apt/sources.list.d/yarn.list
+
     # System deps
     apt-get update
     apt-get install -y --no-install-recommends \
