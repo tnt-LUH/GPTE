@@ -127,7 +127,7 @@ class Norman2019DataLoader:
     def compute_affecting_perturbations(self, adata, GO_to_ensembl_id_assignment):
         # Filter interventions not in any GO
         ensembl_genename_mapping = pd.read_csv(
-            os.path.join("data", "id_gene_ensembl_genename_mapping.tsv"), sep="\t"
+            os.path.join("data", "id_gene_ensemble_mapping.tsv"), sep="\t"
         )
         ensembl_genename_mapping_dict = dict(
             zip(
