@@ -5,6 +5,8 @@ __pycache__/
 *.log
 *.egg-info/
 *.h5ad
+data/wessel_dataset/*.gz
+data/wessel_dataset/*.tsv
 data/check.py
 .vscode/
 results/trained_models/*

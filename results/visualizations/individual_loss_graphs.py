@@ -72,6 +72,6 @@ if __name__ == "__main__":
     final_path = os.path.join(base_path, args.file_path, file_name)
     df = parse_csv(final_path)
 
-    output_path = os.path.join(args.output, f"{args.title.replace(' ', '_')}.pdf")
+    output_path = os.path.join(args.output, f"{args.plot_title.replace(' ', '_')}.pdf")
     os.makedirs(args.output, exist_ok=True)
-    plot_subplots(df, title=args.title, output=output_path)
+    plot_subplots(df, title=args.plot_title, output=output_path)

@@ -95,15 +95,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# Cell counts per Guide.Class:
-# Guide.Class
-# Dual      28095
-# Single     2188
-# NT          424
-# 5000 highly variable Gene
-
-
-# wget "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE213957&format=file&file=GSE213957%5FTHP1%2DCaRPool%2Dseq_and%5FGSE213957%5FHEX293FTstabRNA%2Etar%2Egz" -O THP1_CaRPool-seq.tar.gz
-
-# wget "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE213957&format=file&file=GSE213957%5FTHP1%2DCaRPool%2Dseq%2Emetadata%2Etsv%2Egz" -O THP1_metadata.tsv.gz

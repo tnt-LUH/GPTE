@@ -323,6 +323,7 @@ def main(args: argparse.Namespace) -> None:
         edim=args.edim,
         heads=args.heads,
         layers=args.layers,
+        mask_type=args.mask_type,
         epochs=args.epochs,
         mxAlpha=args.mxAlpha,
         mxBeta=args.mxBeta,
