@@ -40,6 +40,7 @@ class Options:
     edim: int = 1
     heads: int = 1
     layers: int = 1
+    mask_type: str | None = None
     lr: float = 1e-3
     epochs: int = 100
     grad_clip: bool = False
@@ -105,6 +106,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--heads", type=int, default=1, help="Transformer heads")
     parser.add_argument("--layers", type=int, default=1, help="Transformer layers")
+    parser.add_argument(
+        "--mask_type", type=str, default=None, help="Transformer attention mask"
+    )
     parser.add_argument(
         "--epochs", type=int, default=100, help="Number of training epochs."
     )

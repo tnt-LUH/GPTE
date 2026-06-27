@@ -25,6 +25,7 @@ class CMVAE(nn.Module):
         edim=None,
         heads=None,
         layers=None,
+        mask_type=None,
         batch_size=None,
     ):
         super(CMVAE, self).__init__()
@@ -84,7 +85,7 @@ class CMVAE(nn.Module):
             d_embed = edim
             n_heads = heads
             n_layers = layers
-            mask_type = "static"
+            mask_type = mask_type
             W_init = gpmask  # noqa: N806
 
             log.info(

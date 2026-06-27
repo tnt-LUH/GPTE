@@ -37,6 +37,7 @@ def train(
             edim=opts.edim,
             heads=opts.heads,
             layers=opts.layers,
+            mask_type=opts.mask_type,
             batch_size=opts.batch_size_train,
         )
         .double()
