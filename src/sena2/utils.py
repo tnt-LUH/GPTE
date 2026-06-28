@@ -543,6 +543,10 @@ class SCDataset(Dataset):
                 ptb_adata = double_adata[
                     double_adata.obs["Guide.Class"] == "Dual"
                 ].copy()
+                ptb_names = np.array([
+                    ",".join([p for p in x.split("_")])
+                    for x in ptb_adata.obs[gene_var].values
+                ])
             else:
                 ptb_adata = double_adata[
                     (double_adata.obs[gene_var].str.contains(","))

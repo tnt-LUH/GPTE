@@ -85,7 +85,6 @@ class CMVAE(nn.Module):
             d_embed = edim
             n_heads = heads
             n_layers = layers
-            mask_type = mask_type
             W_init = gpmask  # noqa: N806
 
             log.info(
@@ -93,14 +92,6 @@ class CMVAE(nn.Module):
                 f"n_genes={n_genes}, n_pathways={n_pathways}, d_embed={d_embed}, "
                 f"n_heads={n_heads}, n_layers={n_layers}, mask_type={mask_type}"
             )
-
-            n_genes = gpmask.shape[0]
-            n_pathways = gpmask.shape[1]
-            d_embed = edim
-            n_heads = heads
-            n_layers = layers
-            mask_type = mask_type
-            W_init = gpmask  # noqa: N806
 
             self.fc1 = GenePathwayTransformerEncoder(
                 n_genes,
