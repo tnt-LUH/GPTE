@@ -7,8 +7,6 @@
 #SBATCH --time=0:40:00
 #SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/dVAE_norman_%j.out
 
-# NOTE: Replace <USER> paths with your cluster workspace directory.
-
 # Go to project directory
 PROJECT_DIR=/bigwork/nhmlchar/GPTE
 CACHE_DIR=/bigwork/nhmlchar/GPTE/apptainer_singularity
@@ -37,7 +35,7 @@ apptainer exec --nv --containall \
   --bind $CACHE_DIR/tmp:/tmp \
   --bind $CACHE_DIR/apptainer_cache:/var/tmp \
   $CONTAINER\
-  python3 -m src.sena2.main \
+  python3 -m src.gpte.main \
   --model original \
   --name_train dVAE_norman \
   --seed_train 42 \

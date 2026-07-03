@@ -16,14 +16,14 @@ The same environment is used for both training and evaluation.
 
 Training jobs are submitted via Slurm:
 
-sbtach sena2_train_gpu.sh
+sbtach gpte_gpu.sh
 
 The batch script executes the same training command used in the ML container.
 Arguments should be adjusted depending on the model configuration.
 
 Example training command:
-python3 -m src.sena2.main \
-  --model sena2 \
+python3 -m src.gpte.main \
+  --model gpte \
   --name GPTE_dynamic_alpha_0.1_s13 \
   --seed 13 \
   --batch_size 16 \
@@ -90,7 +90,7 @@ Arguments may need to be adjusted depending on the model configuration.
 In this work, only the folder name containing the model to be evaluated needs to be changed.
 batch_size, seed, and the number of runs are correctly set by default.
 
-python3 -m src.sena2.non-additive-interaction\
+python3 -m src.gpte.non-additive-interaction\
 --MODEL_FOLDER GPTE_dynamic_alpha_0.1_s13
 
 
