@@ -1,11 +1,11 @@
 #!/bin/bash
-#SBATCH --job-name=dVAE_norman
+#SBATCH --job-name=GPTE_dynamic
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
-#SBATCH --time=0:40:00
-#SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/dVAE_norman_%j.out
+#SBATCH --time=00:40:00
+#SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/GPTE_dynamic_%j.out
 
 # Go to project directory
 PROJECT_DIR=/bigwork/nhmlchar/GPTE
@@ -41,5 +41,7 @@ apptainer exec --nv --containall \
   --seed_train 42 \
   --num_runs_train 3\
   --batch_size_train 16 \
-  --device_train cuda \
+  --mask_type dynamic \
+  --seed_train 42 \
+  --device_train cuda\
   --device_eval cuda
