@@ -54,6 +54,13 @@ def run_single_trial(params: dict, trial_idx: int) -> float | None:
 def main_cli():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
+    parser.add_argument("--epochs", type=int, default=100,
+                         help="Override für Testläufe, z.B. --epochs 2")
+    parser.add_argument("--savedir_base_train", type=str, default="./results/optuna_trials",
+                         help="Override für Testläufe, z.B. Pfad in einem Wegwerf-Verzeichnis")
+    parser.add_argument("--savedir_base_eval", type=str, default="./results/optuna_trials_eval")
+    parser.add_argument("--no_save_results", action="store_true",
+                         help="Falls gesetzt, wird kein summary-JSON geschrieben (nur Konsolen-Output)")
     cli_args = parser.parse_args()
 
     combinations = get_all_combinations()
