@@ -8,7 +8,7 @@ import argparse
 
 import torch
 
-from sena2.utils import Norman2019DataLoader  # type: ignore
+from gpte.utils import Norman2019DataLoader  # type: ignore
 
 
 def generate_activation_scores(model_file_path: str, batch_size: int = 32) -> None:

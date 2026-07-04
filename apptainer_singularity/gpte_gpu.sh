@@ -7,8 +7,6 @@
 #SBATCH --time=00:40:00
 #SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/GPTE_dynamic_%j.out
 
-# NOTE: Replace <USER> paths with your cluster workspace directory.
-
 # Go to project directory
 PROJECT_DIR=/bigwork/nhmlchar/GPTE
 CACHE_DIR=/bigwork/nhmlchar/GPTE/apptainer_singularity
@@ -37,10 +35,11 @@ apptainer exec --nv --containall \
   --bind $CACHE_DIR/tmp:/tmp \
   --bind $CACHE_DIR/apptainer_cache:/var/tmp \
   $CONTAINER\
-  python3 -m src.sena2.main \
-  --model sena2 \
-  --name_train GPTE_dynamic\
-  --dataset_name_train wessel_thp1\
+  python3 -m src.gpte.main \
+  --model original \
+  --name_train dVAE_norman \
+  --seed_train 42 \
+  --num_runs_train 3\
   --batch_size_train 16 \
   --mask_type dynamic \
   --seed_train 42 \

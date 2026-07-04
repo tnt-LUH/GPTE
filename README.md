@@ -2,18 +2,16 @@
 
 Implementation of **GPTE** and related variational autoencoder models for analyzing perturbation effects in single-cell RNA-seq data, as used in the paper **[Title]**.
 
-> **Note on naming:** The GPTE model was originally developed under the name `sena2`, which is still used throughout all scripts and internals. In the paper and results, it is referred to as "GPTE"
-
 ## Containers
 
 We are using different Docker containers:
 
-- `sena2_devcontainer`
+- `gpte_devcontainer`
 
     A [Dev Container](https://code.visualstudio.com/docs/devcontainers/containers) for developing with [Visual Studio Code](https://code.visualstudio.com).
     It is configured by the files in the folder [`.devcontainer`](.devcontainer).
 
-- `sena2_mlcontainer`:
+- `gpte_mlcontainer`:
 
     A container providing a PyTorch environment with CUDA support for training, validating, and testing models.
     It is configured by the files in the folder [`docker`](docker).
@@ -21,19 +19,19 @@ We are using different Docker containers:
     Build the Docker image:
 
     ```shell
-    docker build --tag sena2_pytorch docker
+    docker build --tag gpte_pytorch docker
     ```
 
     Run the Docker container:
 
     ```shell
-    docker run --detach --tty --volume .:/workspace --gpus all --name sena2_mlcontainer sena2_pytorch
+    docker run --detach --tty --volume .:/workspace --gpus all --name gpte_mlcontainer gpte_pytorch
     ```
 
     Access the Docker container:
 
     ```shell
-    docker exec --interactive --tty sena2_mlcontainer bash
+    docker exec --interactive --tty gpte_mlcontainer bash
     ```
 
     You can also try to install the container's pip environment in your native operating system:
@@ -78,20 +76,20 @@ rm THP1_CaRPool-seq.tar.gz
 SENA 2/GPTE:
 
 ```shell
-python3 -m src.sena2.main --model sena2 [--edim] [--heads]  [--layers]  
+python3 -m src.gpte.main --model gpte [--edim] [--heads]  [--layers]  
 ```
 
 SENA:
 
 ```shell
-python3 -m src.sena2.main --model sena [--sena_lambda]
+python3 -m src.gpte.main --model sena [--sena_lambda]
 
 ```
 
 dVAE:
 
 ```shell
-python3 -m src.sena2.main --model original
+python3 -m src.gpte.main --model original
 ```
 | **Argument** | **Default** | **Description** |
 |---|---|---|
