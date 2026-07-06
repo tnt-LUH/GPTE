@@ -44,7 +44,11 @@ def build_args(
         "--savedir_base_eval", savedir_base_eval,
         "--device_train", device,
         "--device_eval", device,
+        "--model", "gpte",        
+        "--alpha_schedule", "1",       
+        "--mxAlpha", "0.1",         
     ]
+
     return parse_args()
 
 
