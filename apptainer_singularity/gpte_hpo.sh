@@ -1,11 +1,11 @@
 #!/bin/bash
-#SBATCH --job-name=test_gpte_hpo
+#SBATCH --job-name=gpte_hpo
 #SBATCH --partition=gpu
-#SBATCH --gres=gpu:v100:1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=16G
-#SBATCH --time=00:10:00
-#SBATCH --array=0-0
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=01:30:00
+#SBATCH --array=0-44%4
 #SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/hpo_%A_%a.out
 #SBATCH --error=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/hpo_%A_%a.err
 
@@ -26,10 +26,6 @@ apptainer exec --nv --containall \
   --bind $CACHE_DIR/apptainer_cache:/var/tmp \
   $CONTAINER \
   python -m src.gpte.optimization \
-  --trial_index $SLURM_ARRAY_TASK_ID \
-  --epochs 2 \
-  --savedir_base_train /tmp/test_train \
-  --savedir_base_eval /tmp/test_eval
+  --trial_index $SLURM_ARRAY_TASK_ID
 
-echo "Testlauf beendet, räume auf..."
-rm -rf "$CACHE_DIR/tmp/test_train" "$CACHE_DIR/tmp/test_eval"
+echo "Trial $SLURM_ARRAY_TASK_ID beendet."
