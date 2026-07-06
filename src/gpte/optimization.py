@@ -30,7 +30,7 @@ def get_all_combinations() -> list[dict]:
 
 def run_single_trial(params: dict, trial_idx: int) -> float | None:
     args = argparse.Namespace(
-        savedir_base_train=str(trials_dir),
+        savedir_base_train=str("tmp/test_train"), #trials_dir
         device_train="cuda" if torch.cuda.is_available() else "cpu",
         name_train=f"trial_{trial_idx}",
         model="gpte",
@@ -38,9 +38,9 @@ def run_single_trial(params: dict, trial_idx: int) -> float | None:
         edim=params["edim"],
         heads=params["heads"],
         layers=params["layers"],
-        epochs=100,
+        epochs=2, #100
         num_runs_train=1,
-        savedir_base_eval=str(eval_dir),
+        savedir_base_eval=str("/tmp/test_eval"), #eval_dir
     )
 
     summary_stats = main(args)
@@ -54,13 +54,7 @@ def run_single_trial(params: dict, trial_idx: int) -> float | None:
 def main_cli():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
-    parser.add_argument("--epochs", type=int, default=100,
-                         help="Override für Testläufe, z.B. --epochs 2")
-    parser.add_argument("--savedir_base_train", type=str, default="./results/optuna_trials",
-                         help="Override für Testläufe, z.B. Pfad in einem Wegwerf-Verzeichnis")
-    parser.add_argument("--savedir_base_eval", type=str, default="./results/optuna_trials_eval")
-    parser.add_argument("--no_save_results", action="store_true",
-                         help="Falls gesetzt, wird kein summary-JSON geschrieben (nur Konsolen-Output)")
+
     cli_args = parser.parse_args()
 
     combinations = get_all_combinations()

@@ -1,0 +1,10 @@
+{
+  "trial_index": 0,
+  "edim": 4,
+  "heads": 1,
+  "layers": 1,
+  "score": null,
+  "status": "failed",
+  "error": "'Namespace' object has no attribute 'train_only'",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/src/gpte/optimization.py\", line 82, in main_cli\n    score = run_single_trial(params, cli_args.trial_index)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/src/gpte/optimization.py\", line 46, in run_single_trial\n    summary_stats = main(args)\n                    ^^^^^^^^^^\n  File \"/workspace/src/gpte/main.py\", line 311, in main\n    if args.train_only and args.eval_only:\n       ^^^^^^^^^^^^^^^\nAttributeError: 'Namespace' object has no attribute 'train_only'\n"
+}
