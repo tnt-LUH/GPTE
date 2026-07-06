@@ -1,12 +1,12 @@
-import argparse
 import itertools
 import json
+import sys
 import traceback
 from pathlib import Path
 
 import torch
 
-from src.gpte.main import main
+from src.gpte.main import main, parse_args
 
 # ---------------------------------------------------------------------------
 # Suchraum
@@ -16,10 +16,6 @@ search_space = {
     "heads": [1, 2, 4],
     "layers": [1, 2, 3],
 }
-results_dir = Path("./results")
-trials_dir = results_dir / "optuna_trials"
-eval_dir = results_dir / "optuna_trials_eval"
-summary_dir = results_dir / "summaries"
 
 
 def get_all_combinations() -> list[dict]:
@@ -28,20 +24,38 @@ def get_all_combinations() -> list[dict]:
     return [dict(zip(keys, combo)) for combo in itertools.product(*values)]
 
 
-def run_single_trial(params: dict, trial_idx: int) -> float | None:
-    args = argparse.Namespace(
-        savedir_base_train=str("tmp/test_train"), #trials_dir
-        device_train="cuda" if torch.cuda.is_available() else "cpu",
-        name_train=f"trial_{trial_idx}",
-        model="gpte",
-        dataset_name_train="Norman2019_reduced",
-        edim=params["edim"],
-        heads=params["heads"],
-        layers=params["layers"],
-        epochs=2, #100
-        num_runs_train=1,
-        savedir_base_eval=str("/tmp/test_eval"), #eval_dir
-    )
+def build_args(
+    params: dict,
+    trial_idx: int,
+    epochs: int,
+    savedir_base_train: str,
+    savedir_base_eval: str,
+):
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+
+    sys.argv = [
+        "main.py",
+        "--edim", str(params["edim"]),
+        "--heads", str(params["heads"]),
+        "--layers", str(params["layers"]),
+        "--epochs", str(epochs),
+        "--name_train", f"trial_{trial_idx}",
+        "--savedir_base_train", savedir_base_train,
+        "--savedir_base_eval", savedir_base_eval,
+        "--device_train", device,
+        "--device_eval", device,
+    ]
+    return parse_args()
+
+
+def run_single_trial(
+    params: dict,
+    trial_idx: int,
+    epochs: int,
+    savedir_base_train: str,
+    savedir_base_eval: str,
+) -> float | None:
+    args = build_args(params, trial_idx, epochs, savedir_base_train, savedir_base_eval)
 
     summary_stats = main(args)
 
@@ -52,9 +66,14 @@ def run_single_trial(params: dict, trial_idx: int) -> float | None:
 
 
 def main_cli():
+    import argparse
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
-
+    parser.add_argument("--epochs", type=int, default=100,
+                         help="Override für Testläufe, z.B. --epochs 2")
+    parser.add_argument("--savedir_base_train", type=str, default="./results/optuna_trials")
+    parser.add_argument("--savedir_base_eval", type=str, default="./results/optuna_trials_eval")
     cli_args = parser.parse_args()
 
     combinations = get_all_combinations()
@@ -67,8 +86,10 @@ def main_cli():
 
     params = combinations[cli_args.trial_index]
 
-    for d in (trials_dir, eval_dir, summary_dir):
-        d.mkdir(parents=True, exist_ok=True)
+    trials_dir = Path(cli_args.savedir_base_train)
+    eval_dir = Path(cli_args.savedir_base_eval)
+    summary_dir = trials_dir.parent / "summaries"
+    summary_dir.mkdir(parents=True, exist_ok=True)
 
     result = {
         "trial_index": cli_args.trial_index,
@@ -79,7 +100,13 @@ def main_cli():
     }
 
     try:
-        score = run_single_trial(params, cli_args.trial_index)
+        score = run_single_trial(
+            params,
+            cli_args.trial_index,
+            epochs=cli_args.epochs,
+            savedir_base_train=str(trials_dir),
+            savedir_base_eval=str(eval_dir),
+        )
         result["score"] = score
         result["status"] = "ok" if score is not None else "pruned"
     except Exception as e:
@@ -87,7 +114,7 @@ def main_cli():
         result["traceback"] = traceback.format_exc()
         print(f"Trial {cli_args.trial_index} ({params}) failed: {e}")
 
-    out_path = summary_dir/ f"trial_{cli_args.trial_index}.json"
+    out_path = summary_dir / f"trial_{cli_args.trial_index}.json"
     with open(out_path, "w") as f:
         json.dump(result, f, indent=2)
 
