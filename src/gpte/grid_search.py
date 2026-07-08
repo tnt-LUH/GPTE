@@ -44,9 +44,10 @@ def build_args(
         "--savedir_base_eval", savedir_base_eval,
         "--device_train", device,
         "--device_eval", device,
-        "--model", "gpte",        
-        "--alpha_schedule", "1",       
-        "--mxAlpha", "0.1",         
+        "--model", "gpte",
+        "--alpha_schedule", "1",
+        "--mxAlpha", "0.1",
+        "--mask_type","dynamic",
     ]
 
     return parse_args()
@@ -74,10 +75,10 @@ def main_cli():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
-    parser.add_argument("--epochs", type=int, default=100,
-                         help="Override für Testläufe, z.B. --epochs 2")
-    parser.add_argument("--savedir_base_train", type=str, default="./results/grid_search/models")
-    parser.add_argument("--savedir_base_eval", type=str, default="./results/grid_search/eval")
+    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--savedir_base_train", type=str, default="./results/optuna_trials")
+    parser.add_argument("--savedir_base_eval", type=str, default="./results/optuna_trials_eval")
+
     cli_args = parser.parse_args()
 
     combinations = get_all_combinations()

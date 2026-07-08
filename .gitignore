@@ -19,6 +19,7 @@ results/visualizations/*
 !results/visualizations/
 !results/visualizations/.gitkeep
 !results/visualizations/*.py
+<<<<<<< Updated upstream
 results/grid_search/eval*
 !results/grid_search/eval/
 !results/grid_search/eval/.gitkeep
