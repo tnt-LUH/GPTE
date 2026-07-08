@@ -76,8 +76,8 @@ def main_cli():
     parser.add_argument("--trial_index", type=int, required=True)
     parser.add_argument("--epochs", type=int, default=100,
                          help="Override für Testläufe, z.B. --epochs 2")
-    parser.add_argument("--savedir_base_train", type=str, default="./results/optuna_trials")
-    parser.add_argument("--savedir_base_eval", type=str, default="./results/optuna_trials_eval")
+    parser.add_argument("--savedir_base_train", type=str, default="./results/grid_search/models")
+    parser.add_argument("--savedir_base_eval", type=str, default="./results/grid_search/eval")
     cli_args = parser.parse_args()
 
     combinations = get_all_combinations()
@@ -92,7 +92,7 @@ def main_cli():
 
     trials_dir = Path(cli_args.savedir_base_train)
     eval_dir = Path(cli_args.savedir_base_eval)
-    summary_dir = trials_dir.parent / "summaries"
+    summary_dir = Path(".results" / "grid_search" / "summaries")
     summary_dir.mkdir(parents=True, exist_ok=True)
 
     result = {

@@ -25,7 +25,7 @@ apptainer exec --nv --containall \
   --bind $CACHE_DIR/tmp:/tmp \
   --bind $CACHE_DIR/apptainer_cache:/var/tmp \
   $CONTAINER \
-  python -m src.gpte.optimization \
+  python -m src.gpte.grid_search \
   --trial_index $SLURM_ARRAY_TASK_ID
 
 echo "Trial $SLURM_ARRAY_TASK_ID beendet."
