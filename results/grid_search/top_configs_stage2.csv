@@ -1,0 +1,10 @@
+trial_index,edim,heads,layers,score,status,error,mask_type,traceback
+14,8,2,3,0.56,ok,,dynamic,
+7,4,4,2,0.54,ok,,static,
+12,8,2,1,0.54,ok,,none,
+19,16,1,2,0.5399999999999999,ok,,static,
+16,8,4,2,0.52,ok,,dynamic,
+36,64,1,1,0.52,ok,,static,
+11,8,1,3,0.5199999999999999,ok,,dynamic,
+23,16,2,3,0.5,ok,,none,
+27,32,1,1,0.5,ok,,none,

@@ -4,8 +4,8 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=01:30:00
-#SBATCH --array=0-44%4
+#SBATCH --time=03:00:00
+#SBATCH --array=0-8%4
 #SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/hpo_%A_%a.out
 #SBATCH --error=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/hpo_%A_%a.err
 
@@ -25,7 +25,7 @@ apptainer exec --nv --containall \
   --bind $CACHE_DIR/tmp:/tmp \
   --bind $CACHE_DIR/apptainer_cache:/var/tmp \
   $CONTAINER \
-  python -m src.gpte.grid_search \
+  python -m src.gpte.top_configs_rerun \
   --trial_index $SLURM_ARRAY_TASK_ID
 
 echo "Trial $SLURM_ARRAY_TASK_ID beendet."

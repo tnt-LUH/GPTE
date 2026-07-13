@@ -19,7 +19,6 @@ results/visualizations/*
 !results/visualizations/
 !results/visualizations/.gitkeep
 !results/visualizations/*.py
-<<<<<<< Updated upstream
 results/grid_search/eval*
 !results/grid_search/eval/
 !results/grid_search/eval/.gitkeep
@@ -38,6 +37,14 @@ results/grid_search/optuna_trials_eval_dynamic/*
 results/grid_search/summaries_none/*
 results/grid_search/summaries_static/*
 results/grid_search/summaries_dynamic/*
+!results/grid_search/*.py
+!results/grid_search/*.csv
+results/top_configs_rerun/models/*
+!results/top_configs_rerun/models/
+!results/top_configs_rerun/models/.gitkeep
+results/top_configs_rerun/eval/*
+!results/top_configs_rerun/eval/
+!results/top_configs_rerun/eval/.gitkeep
 *.sif
 apptainer_singularity/apptainer_cache/
 apptainer_singularity/tmp/

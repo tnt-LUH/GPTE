@@ -6,11 +6,9 @@ from pathlib import Path
 
 import torch
 
-from src.gpte.main import main, parse_args
+from src.gpte.main import main, parse_args#
 
-# ---------------------------------------------------------------------------
-# Suchraum
-# ---------------------------------------------------------------------------
+# Search Space
 search_space = {
     "edim": [4, 8, 16, 32, 64],
     "heads": [1, 2, 4],
