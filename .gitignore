@@ -45,6 +45,9 @@ results/top_configs_rerun/models/*
 results/top_configs_rerun/eval/*
 !results/top_configs_rerun/eval/
 !results/top_configs_rerun/eval/.gitkeep
+results/top_configs_rerun/summaries/*
+!results/top_configs_rerun/summaries/
+!results/top_configs_rerun/summaries/.gitkeep
 *.sif
 apptainer_singularity/apptainer_cache/
 apptainer_singularity/tmp/
