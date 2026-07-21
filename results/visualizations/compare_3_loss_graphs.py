@@ -36,6 +36,12 @@ def parse_args():
         default="results/visualizations",
         help="Directory to save the figure",
     )
+    parser.add_argument(
+        "--smooth_window",
+        type=int,
+        default=5,
+        help="Rolling window size for smoothing loss curves (1 = no smoothing)",
+    )
     return parser.parse_args()
 
 
@@ -44,13 +50,17 @@ def parse_csv(path):
     return df[["epoch", "mse", "kl", "l1"]]
 
 
-def plot_three_logs(dfs, titles, output=None):
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+def smooth(series, window):
+    return series.rolling(window, min_periods=1, center=True).mean()
+
+
+def plot_three_logs(dfs, titles, output=None, smooth_window=5):
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=False)
 
     for ax, df, title in zip(axes, dfs, titles):
-        ax.plot(df["epoch"], df["kl"], label="KL", color="green")
-        ax.plot(df["epoch"], df["mse"], label="MSE", color="blue")
-        ax.plot(df["epoch"], df["l1"], label="L1", color="orange")
+        ax.plot(df["epoch"], smooth(df["kl"], smooth_window), label="KL", color="green")
+        ax.plot(df["epoch"], smooth(df["mse"], smooth_window), label="MSE", color="blue")
+        ax.plot(df["epoch"], smooth(df["l1"], smooth_window), label="L1", color="orange")
         ax.set_title(title, fontsize=12)
         ax.set_xlabel("Epoch", fontsize=12)
         ax.grid(True, linestyle=":")
@@ -85,4 +95,4 @@ if __name__ == "__main__":
         args.output, f"{args.output_title.replace(' ', '_')}.pdf"
     )
 
-    plot_three_logs(dfs, titles=args.titles, output=output_path)
+    plot_three_logs(dfs, titles=args.titles, output=output_path, smooth_window=args.smooth_window)
