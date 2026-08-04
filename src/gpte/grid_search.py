@@ -75,8 +75,8 @@ def main_cli():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
     parser.add_argument("--epochs", type=int, default=100)
-    parser.add_argument("--savedir_base_train", type=str, default="./results/optuna_trials")
-    parser.add_argument("--savedir_base_eval", type=str, default="./results/optuna_trials_eval")
+    parser.add_argument("--savedir_base_train", type=str, default="./results/grid_search/models")
+    parser.add_argument("--savedir_base_eval", type=str, default="./results/geid_search/eval")
 
     cli_args = parser.parse_args()
 
