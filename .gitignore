@@ -28,15 +28,8 @@ results/grid_search/models/*
 results/grid_search/summaries/*
 !results/grid_search/summaries/
 !results/grid_search/summaries/.gitkeep
-results/grid_search/optuna_trials_none/*
-results/grid_search/optuna_trials_static/*
-results/grid_search/optuna_trials_dynamic/*
-results/grid_search/optuna_trials_eval_none/*
-results/grid_search/optuna_trials_eval_static/*
-results/grid_search/optuna_trials_eval_dynamic/*
-results/grid_search/summaries_none/*
-results/grid_search/summaries_static/*
-results/grid_search/summaries_dynamic/*
+results/grid_search/norman/*
+results/grid_search/wessel/*
 !results/grid_search/*.py
 !results/grid_search/*.csv
 results/top_configs_rerun/models/*

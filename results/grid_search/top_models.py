@@ -11,9 +11,9 @@ def load_results(pattern: str, mask_name: str) -> pd.DataFrame:
         rows.append(r)
     return pd.DataFrame(rows)
 
-df_static = load_results("./results/grid_search/summaries_static/trial_*.json", "static")
-df_dynamic = load_results("./results/grid_search/summaries_dynamic/trial_*.json", "dynamic")
-df_none = load_results("./results/grid_search/summaries_none/trial_*.json", "none")
+df_static = load_results("./results/grid_search/wessel/summaries_static/trial_*.json", "static")
+df_dynamic = load_results("./results/grid_search/wessel/summaries_dynamic/trial_*.json", "dynamic")
+df_none = load_results("./results/grid_search/wessel/summaries_none/trial_*.json", "none")
  
 df_all = pd.concat([df_static, df_dynamic, df_none], ignore_index=True)
 df_all = df_all[df_all["status"] == "ok"]  # gescheiterte Trials raus
@@ -26,4 +26,4 @@ top_per_mask = (
 )
 
 print(top_per_mask[["mask_type", "edim", "heads", "layers", "score"]])
-top_per_mask.to_csv("./results/grid_search/top_configs_stage2.csv", index=False)
+top_per_mask.to_csv("./results/grid_search/top_configs_wessel_stage2.csv", index=False)
