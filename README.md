@@ -76,20 +76,20 @@ rm THP1_CaRPool-seq.tar.gz
 GPTE:
 
 ```shell
-python3 -m src.gpte.main --model gpte [--edim] [--heads] [--layers]  
+python -m src.gpte.main --model gpte [--edim] [--heads] [--layers]  
 ```
 
 SENA:
 
 ```shell
-python3 -m src.gpte.main --model sena [--sena_lambda]
+python -m src.gpte.main --model sena [--sena_lambda]
 
 ```
 
 dVAE:
 
 ```shell
-python3 -m src.gpte.main --model original
+python -m src.gpte.main --model original
 ```
 | **Argument** | **Default** | **Description** |
 |---|---|---|
