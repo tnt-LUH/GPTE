@@ -73,7 +73,7 @@ rm THP1_CaRPool-seq.tar.gz
 
 ### Training
 
-SENA 2/GPTE:
+GPTE:
 
 ```shell
 python3 -m src.gpte.main --model gpte [--edim] [--heads] [--layers]  
