@@ -76,7 +76,7 @@ rm THP1_CaRPool-seq.tar.gz
 SENA 2/GPTE:
 
 ```shell
-python3 -m src.gpte.main --model gpte [--edim] [--heads]  [--layers]  
+python3 -m src.gpte.main --model gpte [--edim] [--heads] [--layers]  
 ```
 
 SENA:
