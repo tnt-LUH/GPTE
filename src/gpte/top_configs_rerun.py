@@ -30,9 +30,10 @@ def build_args(params: dict, trial_idx: int, savedir_base_train: str, savedir_ba
         "--savedir_base_eval", savedir_base_eval,
         "--device_train", device,
         "--device_eval", device,
-        "--model", "gpte",      
-        "--alpha_schedule", "1",    
-        "--mxAlpha", "0.1",             
+        "--model", "gpte",
+        "--alpha_schedule", "1",
+        "--mxAlpha", "0.1",
+        "--dataset_name_train", "wessel_thp1",
         ]
     return parse_args()
 
@@ -48,11 +49,7 @@ def run_single_trial(params: dict, trial_idx: int, savedir_base_train: str, save
 def main_cli():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
-<<<<<<< Updated upstream
-    parser.add_argument("--csv_path", type=str, default=".results/grid_search/top_configs_wessel_stage2.csv")
-=======
-    parser.add_argument("--csv_path", type=str, default="./results/grid_search/top_configs_stage2.csv")
->>>>>>> Stashed changes
+    parser.add_argument("--csv_path", type=str, default="./results/grid_search/top_configs_wessel_stage2.csv")
     parser.add_argument("--savedir_base_train", type=str, default="./results/top_configs_rerun/models")
     parser.add_argument("--savedir_base_eval", type=str, default="./results/top_configs_rerun/eval")
     cli_args = parser.parse_args()
