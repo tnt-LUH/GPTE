@@ -106,7 +106,7 @@ python3 -m src.gpte.main --model original
 ### Evaluation 
 | **Argument** | **Default** | **Description** |
 |---|---|---|
-|--eval_only|False|This argument allows to individually run the evaluation. If activated 2 more arguments need to be spescified by the User: --name_eval and runs_eval
+|--eval_only|False|This argument allows to individually run the evaluation. If activated 2 more arguments need to be spescified by the User: --name_eval and --runs_eval
 |--name_eval|example|Name of folder contining trained model runs.| 
 |--runs_eval|[]|A list of Run IDs to be evaluated, can but do not have to be all model runs contained in folder| 
 |--savedir_base_eval|./results/evaluation|Output directory for evaluation results.| 
