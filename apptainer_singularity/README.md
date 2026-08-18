@@ -28,9 +28,7 @@ python3 -m src.gpte.main \
   --seed 13 \
   --batch_size 16 \
   --mxAlpha 0.1\
-  --mxBeta 1\
   --alpha_schedule 0\
-  --beta_schedule 1\
   --edim 1\
   --heads 1\
   --layers 1\
