@@ -96,7 +96,7 @@ python3 -m src.gpte.main --model original
 |--train_only|False|By default training is followed by an aggrevated evaluation of all model runs done in that training. This can be deactivated using this arguments. Additionally the automatic evaluation can be altered by all arguments metioned under "Evaluation"
 |--savedir_base_train|"./results/trained_models"|-|
 |--name_train|"example"|-|
-|--dataset_name_train|"Norman2019_reduced"|To use the wessel dataset: "wessel_thp1"|
+|&nbsp;--dataset_name_train|"Norman2019_reduced"|To use the wessel dataset: "wessel_thp1"|
 |--mxAlpha|1.0|-|
 |--alpha_schedule|0|0 - warm up 5 epoch; 1 - no warm up|
 |--seed_train|42|-|
@@ -111,7 +111,7 @@ python3 -m src.gpte.main --model original
 |--runs_eval|[]|A list of Run IDs to be evaluated, can but do not have to be all model runs contained in folder| 
 |--savedir_base_eval|./results/evaluation|Output directory for evaluation results.| 
 |--batch_size_eval|32|-| 
-|--dataset_name_eval|Norman2019_reduced|Has to be the dataset the models were trained on, alternatively "wessel_thp1"| 
+|&nbsp;--dataset_name_eval|Norman2019_reduced|Has to be the dataset the models were trained on, alternatively "wessel_thp1"| 
 |--seed_eval|13|-| 
 
 By default models for evaulation are serached for in "./results/trained_models". In the case of training and evalutaion done in a single execution it is searched for in the folder spesified under --savedir_base_train for that execution.
