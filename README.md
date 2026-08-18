@@ -127,5 +127,4 @@ Singularity image for cluster execution.
 
 ## Additional Documentation
 
-- Results and Thesis Structure → results/README.md
 - HPC Training and Reproducibility → apptainer_singularity/README.md
