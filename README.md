@@ -52,7 +52,7 @@ wget https://raw.githubusercontent.com/ML4BM-Lab/SENA/refs/heads/master/data/Nor
 unzip Norman2019_reduced.zip
 rm Norman2019_reduced.zip
 ```
-2. A reduced version of the Wessel et al. 2023 dataset (Standard preprocessing after Wolf et al. 2018)
+2. A reduced version of the Wessel et al. 2023 dataset (standard preprocessing after Wolf et al. 2018)
 ```shell
 
 cd data/wessel_dataset
