@@ -30,9 +30,10 @@ def build_args(params: dict, trial_idx: int, savedir_base_train: str, savedir_ba
         "--savedir_base_eval", savedir_base_eval,
         "--device_train", device,
         "--device_eval", device,
-        "--model", "gpte",      
-        "--alpha_schedule", "1",    
-        "--mxAlpha", "0.1",             
+        "--model", "gpte",
+        "--alpha_schedule", "1",
+        "--mxAlpha", "0.1",
+        "--dataset_name_train", "wessel_thp1",
         ]
     return parse_args()
 

@@ -45,7 +45,7 @@ def build_args(
         "--model", "gpte",
         "--alpha_schedule", "1",
         "--mxAlpha", "0.1",
-        #"--mask_type","dynamic",
+        "--mask_type","dynamic",
         "--dataset_name_train", "wessel_thp1",
     ]
 
@@ -76,7 +76,7 @@ def main_cli():
     parser.add_argument("--trial_index", type=int, required=True)
     parser.add_argument("--epochs", type=int, default=100)
     parser.add_argument("--savedir_base_train", type=str, default="./results/grid_search/models")
-    parser.add_argument("--savedir_base_eval", type=str, default="./results/grid_search/eval")
+    parser.add_argument("--savedir_base_eval", type=str, default="./results/geid_search/eval")
 
     cli_args = parser.parse_args()
 
@@ -92,7 +92,7 @@ def main_cli():
 
     trials_dir = Path(cli_args.savedir_base_train)
     eval_dir = Path(cli_args.savedir_base_eval)
-    summary_dir = trials_dir.parent / "summaries"
+    summary_dir = Path(".results" / "grid_search" / "summaries")
     summary_dir.mkdir(parents=True, exist_ok=True)
 
     result = {
