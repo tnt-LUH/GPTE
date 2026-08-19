@@ -14,7 +14,7 @@ The same environment is used for both training and evaluation.
 
 ## Training on HPC
 
-# Training jobs 
+### Training jobs 
 Training jobs are submitted via Slurm:
 
 sbtach gpte_gpu.sh
@@ -22,7 +22,7 @@ sbtach gpte_gpu.sh
 The batch script executes the same training command used in the ML container.
 Arguments should be adjusted depending on the model configuration.
 
-# Gird Search
+### Gird Search
 
 sbtach gpte_grid_search.sh
 #SBATCH --array=0-8%4
