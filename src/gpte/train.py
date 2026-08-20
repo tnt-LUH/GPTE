@@ -50,16 +50,11 @@ def train(
     logger.info(f"Training for {opts.epochs} epochs...")
 
     # Loss parameter schedules
-    if opts.beta_schedule == 0:
-        beta_schedule = torch.cat(
-            [torch.zeros(10), torch.linspace(0, opts.mxBeta, opts.epochs - 10)]
-        )
-    elif opts.beta_schedule == 1:
-        beta_schedule = torch.cat(
-            [torch.empty(0), torch.linspace(0, opts.mxBeta, opts.epochs)]
-        )
-    else:
-        raise ValueError("alpha_schedule must be 0 or 1")
+
+    beta_schedule = torch.cat(
+        [torch.zeros(10), torch.linspace(0, opts.mxBeta, opts.epochs - 10)]
+    )
+
 
     if opts.alpha_schedule == 0:
         alpha_schedule = torch.cat(
@@ -77,7 +72,7 @@ def train(
             ]
         )
     else:
-        raise ValueError("beta_schedule must be 0 or 1")
+        raise ValueError("alpha_schedule must be 0 or 1")
 
     temp_schedule = torch.cat(
         [torch.ones(5), torch.linspace(1, opts.mxTemp, opts.epochs - 5)]
