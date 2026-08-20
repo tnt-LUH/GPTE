@@ -28,10 +28,12 @@ Grid search jobs are submitted via Slurm:
 
 sbtach gpte_grid_search.sh
 
-|**Argument**| **grid_search** | **top_configs_reun** | 
-|---|---|---|
-|#SBATCH --array=|0-8%4|0-44%4|
-|python -m|src.gpte.grid_search|src.gpte.top_configs_rerun|
+Depending which stage of the grid search is executed the following files and arguments need to be adjusted:
 
+|**Argument**| **Fist Stage** | **Second Stage**|**File**|
+|---|---|---|
+|#SBATCH --array=|0-8%4|0-44%4|gpte_grid_search.sh|
+|python -m|src.gpte.grid_search|src.gpte.top_configs_rerun|gpte_grid_search.sh|
+|"--mask_type"|"static", "dynamic" or commented out|-|grid_search.py|
 
 All experiments described in the paper can be reproduced using the commands above.
