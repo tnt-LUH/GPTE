@@ -19,7 +19,7 @@ Training jobs are submitted via Slurm:
 
 sbtach gpte_gpu.sh
 
-The batch script executes the same training command[https://github.com/tnt-LUH/GPTE/blob/main/README.md#training] used in the ML container.
+The batch script executes the same [training command](https://github.com/tnt-LUH/GPTE/blob/main/README.md#training) used in the ML container.
 Arguments should be adjusted depending on the model configuration.
 
 ### Gird Search
