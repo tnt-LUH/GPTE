@@ -44,10 +44,9 @@ class Options:
     lr: float = 1e-3
     epochs: int = 100
     grad_clip: bool = False
-    mxAlpha: float = 1.0  # noqa: N815
-    alpha_schedule: int = 0
-    mxBeta: float = 1  # noqa: N815  0.1 versucht
-    beta_schedule: int = 0
+    mxAlpha: float = 0.1  # noqa: N815
+    alpha_schedule: int = 1
+    mxBeta: float = 1  # noqa: N815
     mxTemp: float = 100.0  # noqa: N815
     lmbda: float = 0.1
     MMD_sigma: float = 200.0
@@ -112,10 +111,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--epochs", type=int, default=100, help="Number of training epochs."
     )
-    parser.add_argument("--mxAlpha", type=float, default=1, help="Alpha maximum")
-    parser.add_argument("--alpha_schedule", type=int, default=0, help="Alpha scheudle")
+    parser.add_argument("--mxAlpha", type=float, default=0.1, help="Alpha maximum")
+    parser.add_argument("--alpha_schedule", type=int, default=1, help="Alpha scheudle")
     parser.add_argument("--mxBeta", type=float, default=1, help="Beta maxmimum")
-    parser.add_argument("--beta_schedule", type=int, default=0, help="Alpha scheulde")
     parser.add_argument(
         "--seed_train", type=int, default=42, help="Random seed fpr training."
     )
@@ -328,7 +326,6 @@ def main(args: argparse.Namespace) -> None:
         mxAlpha=args.mxAlpha,
         mxBeta=args.mxBeta,
         alpha_schedule=args.alpha_schedule,
-        beta_schedule=args.beta_schedule,
         seed_train=args.seed_train,
         num_runs_train=args.num_runs_train,
         log=args.log,
