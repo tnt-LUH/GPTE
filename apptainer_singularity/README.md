@@ -32,8 +32,8 @@ Depending which stage of the grid search is executed the following files and arg
 
 |**Line**|**Argument**| **First Stage** | **Second Stage**|**File**|
 |---|---|---|---|---|
-|8|#SBATCH --array=|0-8%4|0-44%4|gpte_grid_search.sh|
-|28|python -m|src.gpte.grid_search|src.gpte.top_configs_rerun|gpte_grid_search.sh|
-|48|,"--mask_type",|"static", "dynamic", or commented out|-|grid_search.py|
+|8|#SBATCH --array=|0-8%4|0-44%4|[gpte_grid_search.sh](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh)|
+|28|python -m|src.gpte.grid_search|src.gpte.top_configs_rerun|[gpte_grid_search.sh](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh)|
+|48|,"--mask_type",|"static", "dynamic", or commented out|[grid_search.py](https://github.com/tnt-LUH/GPTE/blob/main/src/gpte/grid_search.py)|
 
 All experiments described in the paper can be reproduced using the commands above.
