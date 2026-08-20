@@ -71,7 +71,7 @@ rm THP1_CaRPool-seq.tar.gz
 
 ```
 
-### Training
+## Training
 
 GPTE:
 
@@ -103,7 +103,7 @@ python -m src.gpte.main --model original
 |--num_runs_train|1|A single integer signifying the number of training runs. Model runs > 1 are done on varying seeds by default. The first models seed is the one set by --seed_train, every following models seed will be set to seed_train + model run ID.| 
 
 
-### Evaluation 
+## Evaluation 
 | **Argument** | **Default** | **Description** |
 |---|---|---|
 |--eval_only|False|This argument allows to individually run the evaluation. If activated 2 more arguments need to be spescified by the User: --name_eval and --runs_eval
