@@ -24,7 +24,10 @@ Arguments should be adjusted depending on the model configuration.
 
 ### Gird Search
 
+Grid search jobs are submitted via Slurm:
+
 sbtach gpte_grid_search.sh
+
 #SBATCH --array=0-8%4
 python -m src.gpte.top_configs_rerun \
 All experiments described in the paper can be reproduced using the commands above.
