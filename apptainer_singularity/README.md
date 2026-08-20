@@ -34,6 +34,6 @@ Depending which stage of the grid search is executed the following files and arg
 |---|---|---|---|---|
 |8|#SBATCH --array=|0-8%4|0-44%4|gpte_grid_search.sh|
 |28|python -m|src.gpte.grid_search|src.gpte.top_configs_rerun|gpte_grid_search.sh|
-|48|,"--mask_type",|"static", "dynamic", or commented out (#)|-|grid_search.py|
+|48|,"--mask_type",|"static", "dynamic", or commented out|-|grid_search.py|
 
 All experiments described in the paper can be reproduced using the commands above.
