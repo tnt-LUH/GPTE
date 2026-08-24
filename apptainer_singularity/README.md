@@ -7,7 +7,9 @@ settings included in the paper on **[Paper Name]**.
 
 The Singularity environment is based on the ML container described earlier and can be built using:
 
+```shell
 apptainer build --fakeroot --ignore-fakeroot-command gpte_ml_env.sif Singularity
+```
 
 It uses the same requirement files, requirements_other.txt and requirements_torch.txt, as the ML container.
 The same environment is used for both training and evaluation.
@@ -21,6 +23,7 @@ Training jobs are submitted via Slurm:
 cd apptainer_singularity
 sbatch gpte_gpu.sh
 ```
+
 
 
 The batch script executes the same training command used in the ML container.
