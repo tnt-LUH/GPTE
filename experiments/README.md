@@ -24,8 +24,6 @@ Stage 2 (and for Slurm submission), see the table in
 
 ```shell
 python -m experiments.grid_search \
-  --savedir_base_train ./experiments/grid_search/models \
-  --savedir_base_eval ./experiments/grid_search/eval
 ```
 
 Set `--mask_type static`, `--mask_type dynamic`, or omit the argument entirely
