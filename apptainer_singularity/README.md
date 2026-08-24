@@ -42,4 +42,4 @@ Depending which stage of the grid search is executed the following files and arg
 |8|#SBATCH --array=|0-44%4|0-8%4|[gpte_grid_search.sh](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh)|
 |28|python -m|experiments.grid_search|experiments.top_configs_rerun|[gpte_grid_search.sh](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh)|
 
-The first stage trains all combinations of the pre-selected hyperparameters and saves the best 3 models for each masking strategy in a .csv file which is then read in for the second stage to retrain the top models for 5 runs each. More information under [experiments/README.md](https://github.com/tnt-LUH/GPTE/blob/main/experiments/README.md).   
+More information with regards to the expermients structure under [experiments/README.md](https://github.com/tnt-LUH/GPTE/blob/main/experiments/README.md).   
