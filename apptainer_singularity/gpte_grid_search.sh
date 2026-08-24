@@ -1,18 +1,18 @@
 #!/bin/bash
-#SBATCH --job-name=gpte_wessel_rerun
+#SBATCH --job-name=example_rerun
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:h200:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=03:00:00
 #SBATCH --array=0-8%4
-#SBATCH --output=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/wessel_rerun_%A_%a.out
-#SBATCH --error=/bigwork/nhmlchar/GPTE/apptainer_singularity/debug_logs/wessel_rerun_%A_%a.err
+#SBATCH --output=debug_logs/example_rerun_%A_%a.out
+#SBATCH --error=debug_logs/example_rerun_%A_%a.err
 
-PROJECT_DIR=/bigwork/nhmlchar/GPTE
-CACHE_DIR=/bigwork/nhmlchar/GPTE/apptainer_singularity
-CONTAINER=/bigwork/nhmlchar/GPTE/apptainer_singularity/gpte_ml_env.sif
-cd $PROJECT_DIR
+PROJECT_DIR="${GPTE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+CACHE_DIR="$PROJECT_DIR/apptainer_singularity"
+CONTAINER="$CACHE_DIR/gpte_ml_env.sif"
+cd "$PROJECT_DIR"
 
 mkdir -p results "$CACHE_DIR/tmp" "$CACHE_DIR/apptainer_cache" "$CACHE_DIR/debug_logs"
 
@@ -25,7 +25,7 @@ apptainer exec --nv --containall \
   --bind $CACHE_DIR/tmp:/tmp \
   --bind $CACHE_DIR/apptainer_cache:/var/tmp \
   $CONTAINER \
-  python -m src.gpte.top_configs_rerun \
+  python -m experiments.top_configs_rerun \
   --trial_index $SLURM_ARRAY_TASK_ID
 
 echo "Trial $SLURM_ARRAY_TASK_ID beendet."

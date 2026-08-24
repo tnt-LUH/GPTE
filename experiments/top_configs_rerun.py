@@ -14,18 +14,23 @@ def get_stage2_combinations(csv_path: str) -> list[dict]:
     df = pd.read_csv(csv_path)
     return df.to_dict("records")
 
+def is_none(value) -> bool:
+    return isinstance(value, str) and value.strip().lower() == "none"
 
 def build_args(params: dict, trial_idx: int, savedir_base_train: str, savedir_base_eval: str):
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    sys.argv = [
+
+    mask_type = params.get("mask_type")
+    mask_label = "none" if is_none(mask_type) else str(mask_type)
+
+    argv = [
         "main.py",
         "--edim", str(int(params["edim"])),
         "--heads", str(int(params["heads"])),
         "--layers", str(int(params["layers"])),
-        "--mask_type", str(params["mask_type"]),
         "--num_runs_train", "5",
         "--seed_train", "42",
-        "--name_train", f"stage2_{params['mask_type']}_{trial_idx}",
+        "--name_train", f"stage2_{mask_label}_{trial_idx}",
         "--savedir_base_train", savedir_base_train,
         "--savedir_base_eval", savedir_base_eval,
         "--device_train", device,
@@ -34,7 +39,12 @@ def build_args(params: dict, trial_idx: int, savedir_base_train: str, savedir_ba
         "--alpha_schedule", "1",
         "--mxAlpha", "0.1",
         "--dataset_name_train", "wessel_thp1",
-        ]
+    ]
+
+    if not _is_missing(mask_type):
+        argv += ["--mask_type", str(mask_type)]
+
+    sys.argv = argv
     return parse_args()
 
 
@@ -49,9 +59,9 @@ def run_single_trial(params: dict, trial_idx: int, savedir_base_train: str, save
 def main_cli():
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
-    parser.add_argument("--csv_path", type=str, default=".results/grid_search/top_configs_wessel_stage2.csv")
-    parser.add_argument("--savedir_base_train", type=str, default="./results/top_configs_rerun/models")
-    parser.add_argument("--savedir_base_eval", type=str, default="./results/top_configs_rerun/eval")
+    parser.add_argument("--csv_path", type=str, default="./experiments/grid_search/top_configs_wessel_stage2.csv")
+    parser.add_argument("--savedir_base_train", type=str, default="./experiments/top_configs_rerun/models")
+    parser.add_argument("--savedir_base_eval", type=str, default="./experiments/top_configs_rerun/eval")
     cli_args = parser.parse_args()
 
     combinations = get_stage2_combinations(cli_args.csv_path)
