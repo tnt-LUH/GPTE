@@ -1,7 +1,7 @@
 # Experiments — Grid Search & Reproducibility
 
 This folder contains the two-stage grid search used to select and validate
-GPTE hyperparameters, as described in **[Paper Name]**, Section [X].
+GPTE hyperparameters, as described in **[Paper Name]**.
 
 For HPC/Slurm execution, see
 [`apptainer_singularity/README.md`](../apptainer_singularity/README.md).
