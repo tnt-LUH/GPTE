@@ -1,9 +1,9 @@
-### Training and Evaluation environment 
+## Training and Evaluation environment 
 This folder contains all relevant environmental 
 settings included in the paper on **[Paper Name]**.
 
 
-## Singularity / Apptainer Environment (.sif) 
+### Singularity / Apptainer Environment (.sif) 
 
 The Singularity environment is based on the ML container described earlier and can be built using:
 
