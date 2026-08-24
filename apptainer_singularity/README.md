@@ -21,7 +21,7 @@ cd apptainer_singularity
 sbatch gpte_gpu.sh
 
 The batch script executes the same training command used in the ML container.
-Arguments should be adjusted depending on the [model configuration](https://github.com/tnt-LUH/GPTE/blob/main/README.md#training).
+Arguments should be adjusted depending on the model configuration, more information under [README.md](https://github.com/tnt-LUH/GPTE/blob/main/README.md#training).
 
 ### Gird Search
 
