@@ -23,12 +23,8 @@ Stage 2 (and for Slurm submission), see the table in
 ### Stage 1: Grid search
 
 ```shell
-python -m experiments.grid_search \
+python -m experiments.grid_search
 ```
-
-Set `--mask_type static`, `--mask_type dynamic`, or omit the argument entirely
-for the unmasked (`none`) variant. Results are written to
-`experiments/grid_search/summaries/`.
 
 ### Selecting top configs
 
@@ -36,32 +32,8 @@ for the unmasked (`none`) variant. Results are written to
 python experiments/grid_search/top_models.py
 ```
 
-Produces `top_configs_<dataset>_stage2.csv` with columns
-`edim, heads, layers, mask_type, score, status`, where `mask_type` is
-`dynamic`, `static`, or `none`.
-
 ### Stage 2: Rerun top configs
 
 ```shell
-python -m experiments.top_configs_rerun \
-  --trial_index <0-8> \
-  --csv_path ./experiments/grid_search/top_configs_wessel_stage2.csv \
-  --savedir_base_train ./experiments/top_configs_rerun/models \
-  --savedir_base_eval ./experiments/top_configs_rerun/eval
-```
-
-Each `trial_index` corresponds to one row (configuration) in the CSV and is
-trained for `--num_runs_train 5`. Results are written to
-`experiments/top_configs_rerun/summaries/trial_<i>.json`.
-
-## Output structure
-
-```
-experiments/
-├── grid_search/
-│   ├── models/, eval/, summaries/     # Stage 1 outputs (not tracked in git)
-│   └── top_configs_<dataset>_stage2.csv
-└── top_configs_rerun/
-    ├── models/, eval/                 # Stage 2 outputs (not tracked in git)
-    └── summaries/trial_<i>.json       # Per-trial result summary
+python -m experiments.top_configs_rerun
 ```
