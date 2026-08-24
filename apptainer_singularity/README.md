@@ -17,9 +17,11 @@ The same environment is used for both training and evaluation.
 ### Training jobs 
 Training jobs are submitted via Slurm:
 
+```shell
 cd apptainer_singularity
-
 sbatch gpte_gpu.sh
+```
+
 
 The batch script executes the same training command used in the ML container.
 Arguments should be adjusted depending on the model configuration, more information under [README.md](https://github.com/tnt-LUH/GPTE/blob/main/README.md#training).
@@ -28,9 +30,10 @@ Arguments should be adjusted depending on the model configuration, more informat
 
 Grid search jobs are submitted via Slurm:
 
+```shell
 cd apptainer_singularity
-
 sbatch gpte_grid_search.sh
+```
 
 Depending which stage of the grid search is executed the following files and arguments need to be adjusted:
 
