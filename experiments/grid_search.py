@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from src.gpte.main import main, parse_args#
+from src.gpte.main import main, parse_args
 
 # Search Space
 search_space = {
