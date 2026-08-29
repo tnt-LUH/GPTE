@@ -41,7 +41,7 @@ def build_args(params: dict, trial_idx: int, savedir_base_train: str, savedir_ba
         "--dataset_name_train", "wessel_thp1",
     ]
 
-    if not _is_missing(mask_type):
+    if not is_none(mask_type):
         argv += ["--mask_type", str(mask_type)]
 
     sys.argv = argv
