@@ -9,7 +9,7 @@
 #SBATCH --output=debug_logs/example_rerun_%A_%a.out
 #SBATCH --error=debug_logs/example_rerun_%A_%a.err
 
-PROJECT_DIR="${GPTE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+PROJECT_DIR="${GPTE_PROJECT_DIR:-$(dirname "$SLURM_SUBMIT_DIR")}"
 CACHE_DIR="$PROJECT_DIR/apptainer_singularity"
 CONTAINER="$CACHE_DIR/gpte_ml_env.sif"
 cd "$PROJECT_DIR"
