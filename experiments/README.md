@@ -33,7 +33,7 @@ Produces `top_configs_<dataset>_stage2.csv` with columns
 `edim, heads, layers, mask_type, score, status`, where `mask_type` is
 `dynamic`, `static`, or `none`.
 
-Directories for the summary results of the first stage **need to be adjusted** in *lines 14–16*, and the **naming** of the resulting **`.csv` file** in **line 26**, of [`top_models.py`](grid_search/top_models.py).
+**Directories** for the summary results of the first stage **need to be adjusted** in *lines 14–16*, and the **naming** of the resulting **`.csv` file** in **line 26**, of [`top_models.py`](grid_search/top_models.py).
 
 ### Stage 2: Rerun top configs
 
