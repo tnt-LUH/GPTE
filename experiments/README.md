@@ -42,4 +42,4 @@ python -m experiments.top_configs_rerun
 ```
     parser.add_argument("--csv_path", type=str, default="./experiments/grid_search/top_configs_wessel_stage2.csv")
 
-Each `trial_index` corresponds to one row (configuration) in the CSV and is trained for `--num_runs_train 5`. Results are written to `experiments/top_configs_rerun/summaries/.
+Each `trial_index` corresponds to one row (configuration) in the CSV and is trained for `--num_runs_train 5`. Results are written to `experiments/top_configs_rerun/summaries/`.
