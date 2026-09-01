@@ -1,4 +1,5 @@
 #FROM ubuntu:22.04
+
 #Base-Image mit Python 3.12
 FROM mcr.microsoft.com/devcontainers/python:1-3.12-bullseye
 
