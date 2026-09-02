@@ -111,7 +111,7 @@ python -m src.gpte.main --model original
 |--runs_eval|[]|A list of Run IDs to be evaluated, can but do not have to be all model runs contained in folder| 
 |--savedir_base_eval|./results/evaluation|Output directory for evaluation results.| 
 |--batch_size_eval|32|-| 
-|‑‑dataset_name_eval|Norman2019_reduced|Has to be the dataset the models were trained on, alternatively "wessel_thp1". If training and evaluation are run in one execution the argument is set automatically.| 
+|‑‑dataset_name_eval|"Norman2019_reduced"|Has to be the dataset the models were trained on, alternatively "wessel_thp1". If training and evaluation are run in one execution the argument is set automatically.| 
 |--seed_eval|13|-| 
 
 By default models for evaulation are serached for in "./results/trained_models". In the case of training and evalutaion done in a single execution it is searched for in the folder spesified under --savedir_base_train for that execution.
