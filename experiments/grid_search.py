@@ -47,7 +47,6 @@ def build_args(
         "--model", "gpte",
         "--alpha_schedule", "1",
         "--mxAlpha", "0.1",
-        "--mask_type","dynamic",
         "--dataset_name_train", "wessel_thp1",
     ]
 
