@@ -29,6 +29,12 @@ Results are written to `experiments/grid_search/summaries/`.
 python experiments/grid_search/top_models.py
 ```
 
+| **Argument** | **Default** | **Description** |
+|---|---|---|
+|--trial_index|-||
+|--savedir_base_train|"./experiments/grid_search/models"||
+|--savedir_base_eval|"./experiments/grid_search/eval"||
+
 Produces `top_configs_<dataset>_stage2.csv` with columns
 `edim, heads, layers, mask_type, score, status`, where `mask_type` is
 `dynamic`, `static`, or `none`.
@@ -38,7 +44,13 @@ Produces `top_configs_<dataset>_stage2.csv` with columns
 ### Stage 2: Rerun top configs
 
 ```shell
-python -m experiments.top_configs_rerun --csv_path[./experiments/grid_search/top_configs_wessel_stage2.csv]
+python -m experiments.top_configs_rerun
 ```
+| **Argument** | **Default** | **Description** |
+|---|---|---|
+|--trial_index|||
+|--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"||
+|--savedir_base_train|"./experiments/top_configs_rerun/models"||
+|--savedir_base_eval|"./experiments/top_configs_rerun/eval"||
 
 Each `trial_index` corresponds to one row (configuration) in the CSV and is trained for `--num_runs_train 5`. Results are written to `experiments/top_configs_rerun/summaries/`.
