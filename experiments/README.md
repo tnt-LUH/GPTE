@@ -24,8 +24,8 @@ python -m experiments.grid_search
 | **Argument** | **Default** | **Description** |
 |---|---|---|
 |--trial_index|-||
-|--savedir_base_train|"./experiments/grid_search/models"||
-|--savedir_base_eval|"./experiments/grid_search/eval"||
+|--savedir_base_train|"./experiments/grid_search/models"|Output directory for trained models.|
+|--savedir_base_eval|"./experiments/grid_search/eval"|Output directory for evaluation results.|
 
 Results are written to `experiments/grid_search/summaries/`.
 
@@ -50,7 +50,7 @@ python -m experiments.top_configs_rerun
 |---|---|---|
 |--trial_index|-||
 |--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"||
-|--savedir_base_train|"./experiments/top_configs_rerun/models"||
-|--savedir_base_eval|"./experiments/top_configs_rerun/eval"||
+|--savedir_base_train|"./experiments/top_configs_rerun/models"|Output directory for trained models.|
+|--savedir_base_eval|"./experiments/top_configs_rerun/eval"|Output directory for evaluation results.|
 
 Results are written to `experiments/top_configs_rerun/summaries/`.
