@@ -97,7 +97,7 @@ python -m src.gpte.main --model original
 |--savedir_base_train|"./results/trained_models"|Output directory for trained models.|
 |--name_train|"example"|-|
 |‑‑dataset_name_train|"Norman2019_reduced"|To use the wessel dataset: "wessel_thp1"|
-|--mxAlpha|0.1|-|
+|--mxAlpha|0.1|Maximum value the MMD loss terms contribution to the total loss term is scaled by.|
 |--alpha_schedule|1|0 - warm up 5 epoch; 1 - no warm up|
 |--seed_train|42|-|
 |--num_runs_train|1|A single integer signifying the number of training runs. Model runs > 1 are done on varying seeds by default. The first models seed is the one set by --seed_train, every following models seed will be set to seed_train + model run ID.| 
