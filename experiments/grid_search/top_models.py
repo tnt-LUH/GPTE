@@ -16,48 +16,23 @@ def load_results(pattern: str, mask_name: str) -> pd.DataFrame:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--summaries_base_dir",
-        type=str,
-        default="./experiments/grid_search/wessel",
-        help="Directory containing summaries_<mask_type> subfolders "
-             "(e.g. summaries_static/trial_*.json).",
-    )
-    parser.add_argument(
-        "--mask_types",
-        type=str,
-        nargs="+",
-        default=["static", "dynamic", "none"],
-        help="Mask types to include. Each expects a "
-             "summaries_<mask_type> subfolder under --summaries_base_dir.",
-    )
-    parser.add_argument(
-        "--top_n",
-        type=int,
-        default=3,
-        help="Number of top configs to keep per mask type.",
-    )
-    parser.add_argument(
-        "--dataset_name",
-        type=str,
-        default="wessel",
-        help="Used to name the output csv: "
-             "top_configs_<dataset_name>_stage2.csv (ignored if --output_csv is set).",
-    )
-    parser.add_argument(
-        "--output_csv",
-        type=str,
-        default=None,
-        help="Explicit output csv path. Overrides --dataset_name naming if set.",
-    )
+    parser.add_argument("--static_dir", type=str, default="./experiments/grid_search/wessel/summaries_static",
+                         help="Directory containing trial_*.json for mask_type=static.")
+    parser.add_argument("--dynamic_dir", type=str, default="./experiments/grid_search/wessel/summaries_dynamic",
+                         help="Directory containing trial_*.json for mask_type=dynamic.")
+    parser.add_argument("--none_dir", type=str, default="./experiments/grid_search/wessel/summaries_none",
+                         help="Directory containing trial_*.json for mask_type=none.")
+    parser.add_argument("--top_n", type=int, default=3,
+                         help="Number of top configs to keep per mask type.")
+    parser.add_argument("--output_csv", type=str, default="./experiments/grid_search/top_configs_wessel_stage2.csv",
+                         help="Path to write the resulting stage-2 csv to.")
     args = parser.parse_args()
 
-    dfs = []
-    for mask_name in args.mask_types:
-        pattern = f"{args.summaries_base_dir}/summaries_{mask_name}/trial_*.json"
-        dfs.append(load_results(pattern, mask_name))
+    df_static = load_results(f"{args.static_dir}/trial_*.json", "static")
+    df_dynamic = load_results(f"{args.dynamic_dir}/trial_*.json", "dynamic")
+    df_none = load_results(f"{args.none_dir}/trial_*.json", "none")
 
-    df_all = pd.concat(dfs, ignore_index=True)
+    df_all = pd.concat([df_static, df_dynamic, df_none], ignore_index=True)
     df_all = df_all[df_all["status"] == "ok"]
 
     top_per_mask = (
@@ -68,9 +43,8 @@ def main():
     )
     print(top_per_mask[["mask_type", "edim", "heads", "layers", "score"]])
 
-    output_csv = args.output_csv or f"./experiments/grid_search/top_configs_{args.dataset_name}_stage2.csv"
-    top_per_mask.to_csv(output_csv, index=False)
-    print(f"Wrote {len(top_per_mask)} rows to {output_csv}")
+    top_per_mask.to_csv(args.output_csv, index=False)
+    print(f"Wrote {len(top_per_mask)} rows to {args.output_csv}")
 
 
 if __name__ == "__main__":
