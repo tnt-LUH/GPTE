@@ -49,7 +49,7 @@ python -m experiments.top_configs_rerun
 | **Argument** | **Default** | **Description** |
 |---|---|---|
 |--trial_index|-||
-|--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"||
+|--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"|Path of csv file containing top models.|
 |--savedir_base_train|"./experiments/top_configs_rerun/models"|Output directory for trained models.|
 |--savedir_base_eval|"./experiments/top_configs_rerun/eval"|Output directory for evaluation results.|
 
