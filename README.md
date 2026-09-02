@@ -94,7 +94,7 @@ python -m src.gpte.main --model original
 | **Argument** | **Default** | **Description** |
 |---|---|---|
 |--train_only|False|By default training is followed by an aggrevated evaluation of all model runs done in that training. This can be deactivated using this arguments. Additionally the automatic evaluation can be altered by all arguments metioned under [Evaluation](https://github.com/tnt-LUH/GPTE#evaluation) |
-|--savedir_base_train|"./results/trained_models"|-|
+|--savedir_base_train|"./results/trained_models"|Output directory for trained models.|
 |--name_train|"example"|-|
 |‑‑dataset_name_train|"Norman2019_reduced"|To use the wessel dataset: "wessel_thp1"|
 |--mxAlpha|0.1|-|
