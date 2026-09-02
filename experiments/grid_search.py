@@ -21,6 +21,8 @@ def get_all_combinations() -> list[dict]:
     values = list(search_space.values())
     return [dict(zip(keys, combo)) for combo in itertools.product(*values)]
 
+def is_none(value) -> bool:
+    return isinstance(value, str) and value.strip().lower() == "none"
 
 def build_args(
     params: dict,
@@ -49,6 +51,10 @@ def build_args(
         "--dataset_name_train", "wessel_thp1",
     ]
 
+    if not is_none(mask_type):
+        argv += ["--mask_type", str(mask_type)]
+    sys.argv = argv
+
     return parse_args()
 
 
@@ -72,11 +78,18 @@ def run_single_trial(
 def main_cli():
     import argparse
 
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--trial_index", type=int, required=True)
     parser.add_argument("--savedir_base_train", type=str, default="./experiments/grid_search/models")
     parser.add_argument("--savedir_base_eval", type=str, default="./experiments/grid_search/eval")
-
+    parser.add_argument(
+        "--mask_type",
+        type=str,
+        default="dynamic",
+        choices=["dynamic", "static", "none"],
+        help="Masking strategy to use for this grid search run.",
+    )
     cli_args = parser.parse_args()
 
     combinations = get_all_combinations()
