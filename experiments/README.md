@@ -38,8 +38,7 @@ Produces `top_configs_<dataset>_stage2.csv` with columns
 ### Stage 2: Rerun top configs
 
 ```shell
-python -m experiments.top_configs_rerun
+python -m experiments.top_configs_rerun --csv_path[./experiments/grid_search/top_configs_wessel_stage2.csv]
 ```
-    parser.add_argument("--csv_path", type=str, default="./experiments/grid_search/top_configs_wessel_stage2.csv")
 
 Each `trial_index` corresponds to one row (configuration) in the CSV and is trained for `--num_runs_train 5`. Results are written to `experiments/top_configs_rerun/summaries/`.
