@@ -76,7 +76,7 @@ rm THP1_CaRPool-seq.tar.gz
 GPTE:
 
 ```shell
-python -m src.gpte.main --model gpte [--edim] [--heads] [--layers]  
+python -m src.gpte.main --model gpte [--edim] [--heads] [--layers] [--mask_type]
 ```
 
 SENA:
