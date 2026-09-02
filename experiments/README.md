@@ -23,9 +23,9 @@ python -m experiments.grid_search --trial_index $SLURM_ARRAY_TASK_ID
 
 | **Argument** | **Default** | **Description** |
 |---|---|---|
-|--trial_index|-(required)|Index (0-based) selecting which hyperparameter combination from the pre-defined grid to train. Not meant to be set by hand, it is provided by Slurm via `$SLURM_ARRAY_TASK_ID` in [`gpte_grid_search.sh`](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh) (`--array=0-44`), so that each array task trains exactly one combination. Valid range: `0`–`44` (45 combinations).|
-|--savedir_base_train|"./experiments/grid_search/models"|Output directory for trained models.|
-|--savedir_base_eval|"./experiments/grid_search/eval"|Output directory for evaluation results.|
+|‑‑trial_index|-(required)|Index (0-based) selecting which hyperparameter combination from the pre-defined grid to train. Not meant to be set by hand, it is provided by Slurm via `$SLURM_ARRAY_TASK_ID` in [`gpte_grid_search.sh`](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh) (`--array=0-44`), so that each array task trains exactly one combination. Valid range: `0`–`44` (45 combinations).|
+|‑‑savedir_base_train|"./experiments/grid_search/models"|Output directory for trained models.|
+|‑‑savedir_base_eval|"./experiments/grid_search/eval"|Output directory for evaluation results.|
 
 Results are written to `experiments/grid_search/summaries/`.
 
