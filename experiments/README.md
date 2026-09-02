@@ -49,7 +49,7 @@ python -m experiments.top_configs_rerun --trial_index $SLURM_ARRAY_TASK_ID
 | **Argument** | **Default** | **Description** |
 |---|---|---|
 |--trial_index|-(required)|Index (0-based) of the row in `--csv_path` to rerun. Not meant to be set by hand, it is provided by Slurm via `$SLURM_ARRAY_TASK_ID` in [`gpte_grid_search.sh`](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh) (`--array=0-8`), so that each array task reruns exactly one top configuration. Valid range: `0`–`8` (9 rows: top 3 configs × 3 masking strategies).|
-|--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"|Path of csv file containing top models.|
+|--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"|Path to csv file containing top models.|
 |--savedir_base_train|"./experiments/top_configs_rerun/models"|Output directory for trained models.|
 |--savedir_base_eval|"./experiments/top_configs_rerun/eval"|Output directory for evaluation results.|
 
