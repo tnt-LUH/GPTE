@@ -63,7 +63,7 @@ def run_single_trial(
     savedir_base_eval: str,
     mask_type: str, 
 ) -> float | None:
-    args = build_args(params, trial_idx, epochs, savedir_base_train, savedir_base_eval)
+    args = build_args(params, trial_idx, savedir_base_train, savedir_base_eval, mask_type)
 
     summary_stats = main(args)
 
