@@ -38,7 +38,6 @@ def build_args(
         "--edim", str(params["edim"]),
         "--heads", str(params["heads"]),
         "--layers", str(params["layers"]),
-        "--epochs", str(epochs),
         "--name_train", f"trial_{trial_idx}",
         "--savedir_base_train", savedir_base_train,
         "--savedir_base_eval", savedir_base_eval,
@@ -118,9 +117,9 @@ def main_cli():
         score = run_single_trial(
             params,
             cli_args.trial_index,
-            epochs=cli_args.epochs,
             savedir_base_train=str(trials_dir),
             savedir_base_eval=str(eval_dir),
+            mask_type=cli_args.mask_type
         )
         result["score"] = score
         result["status"] = "ok" if score is not None else "pruned"
