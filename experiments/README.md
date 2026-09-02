@@ -18,12 +18,12 @@ This document explains what the pipeline does and how to run it directly.
 ### Stage 1: Grid search
 
 ```shell
-python -m experiments.grid_search
+python -m experiments.grid_search --trial_index $SLURM_ARRAY_TASK_ID 
 ```
 
 | **Argument** | **Default** | **Description** |
 |---|---|---|
-|--trial_index|-|Index (0-based) selecting which hyperparameter combination (edim, heads, layers) from the pre-defined grid to train. Used to run trials in parallel (one per Slurm array task).|
+|--trial_index|-(required)|Index (0-based) selecting which hyperparameter combination from the pre-defined grid to train. Not meant to be set by hand, it is provided by Slurm via `$SLURM_ARRAY_TASK_ID` in [`gpte_grid_search.sh`](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh) (`--array=0-44`), so that each array task trains exactly one combination. Valid range: `0`–`44` (45 combinations).|
 |--savedir_base_train|"./experiments/grid_search/models"|Output directory for trained models.|
 |--savedir_base_eval|"./experiments/grid_search/eval"|Output directory for evaluation results.|
 
@@ -32,7 +32,7 @@ Results are written to `experiments/grid_search/summaries/`.
 ### Selecting top configs
 
 ```shell
-python experiments/grid_search/top_models.py
+python experiments/grid_search/top_models.py 
 ```
 
 Produces `top_configs_<dataset>_stage2.csv` with columns
@@ -44,11 +44,11 @@ Produces `top_configs_<dataset>_stage2.csv` with columns
 ### Stage 2: Rerun top configs
 
 ```shell
-python -m experiments.top_configs_rerun
+python -m experiments.top_configs_rerun --trial_index $SLURM_ARRAY_TASK_ID 
 ```
 | **Argument** | **Default** | **Description** |
 |---|---|---|
-|--trial_index|-|Index (0-based) of the row in --csv_path to rerun. Determines which top configuration and seed run this trial corresponds to. Used for parallel execution (one Slurm array task per index).|
+|--trial_index|-(required)|Index (0-based) of the row in `--csv_path` to rerun. Not meant to be set by hand, it is provided by Slurm via `$SLURM_ARRAY_TASK_ID` in [`gpte_grid_search.sh`](https://github.com/tnt-LUH/GPTE/blob/main/apptainer_singularity/gpte_grid_search.sh) (`--array=0-8`), so that each array task reruns exactly one top configuration. Valid range: `0`–`8` (9 rows: top 3 configs × 3 masking strategies).|
 |--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"|Path of csv file containing top models.|
 |--savedir_base_train|"./experiments/top_configs_rerun/models"|Output directory for trained models.|
 |--savedir_base_eval|"./experiments/top_configs_rerun/eval"|Output directory for evaluation results.|
