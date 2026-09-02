@@ -109,7 +109,7 @@ python -m src.gpte.main --model original
 |--eval_only|False|This argument allows to individually run the evaluation. If activated 3 more arguments need to be spescified by the User: --name_eval, --runs_eval and ‑‑dataset_name_eval | 
 |--name_eval|example|Name of folder contining trained model runs.| 
 |--runs_eval|[]|A list of Run IDs to be evaluated, can but do not have to be all model runs contained in folder| 
-|--savedir_base_eval|./results/evaluation|Output directory for evaluation results.| 
+|--savedir_base_eval|"./results/evaluation"|Output directory for evaluation results.| 
 |--batch_size_eval|32|-| 
 |‑‑dataset_name_eval|"Norman2019_reduced"|Has to be the dataset the models were trained on, alternatively "wessel_thp1". If training and evaluation are run in one execution the argument is set automatically.| 
 |--seed_eval|13|-| 
