@@ -84,8 +84,7 @@ def main_cli():
     parser.add_argument(
         "--mask_type",
         type=str,
-        default="dynamic",
-        choices=["dynamic", "static", "none"],
+        default="None",
         help="Masking strategy to use for this grid search run.",
     )
     cli_args = parser.parse_args()
