@@ -48,7 +48,7 @@ python -m experiments.top_configs_rerun
 ```
 | **Argument** | **Default** | **Description** |
 |---|---|---|
-|--trial_index|||
+|--trial_index|-||
 |--csv_path|"./experiments/grid_search/top_configs_wessel_stage2.csv"||
 |--savedir_base_train|"./experiments/top_configs_rerun/models"||
 |--savedir_base_eval|"./experiments/top_configs_rerun/eval"||
