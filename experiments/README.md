@@ -35,11 +35,17 @@ Results are written to `experiments/grid_search/summaries/`.
 python experiments/grid_search/top_models.py 
 ```
 
+| **Argument** | **Default** | **Description** |
+|---|---|---|
+|--static_dir|"./experiments/grid_search/wessel/summaries_static"|Directory containing trial_*.json for mask_type=static.|
+|--dynamic_dir|"./experiments/grid_search/wessel/summaries_dynamic"|Directory containing trial_*.json for mask_type=dynamic.|
+|--none_dir|"./experiments/grid_search/wessel/summaries_none"|Directory containing trial_*.json for mask_type=none.|
+|--top_n|3|Number of top configs to keep per mask type.|
+|--output_csv|"./experiments/grid_search/top_configs_wessel_stage2.csv"|Path to write the resulting stage-2 csv to.|
+
 Produces `top_configs_<dataset>_stage2.csv` with columns
 `edim, heads, layers, mask_type, score, status`, where `mask_type` is
 `dynamic`, `static`, or `none`.
-
-**Directories** for the summary results of the first stage **need to be adjusted** in *lines 14–16*, and the **naming** of the resulting **`.csv` file** in **line 29**, of [`top_models.py`](grid_search/top_models.py).
 
 ### Stage 2: Rerun top configs
 
