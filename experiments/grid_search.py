@@ -26,14 +26,14 @@ def is_none(value) -> bool:
 
 def build_args(
     params: dict,
-    trial_idx: int,
-    epochs: int,
+    trial_idx: int,  
     savedir_base_train: str,
     savedir_base_eval: str,
+    mask_type: str,  
 ):
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    sys.argv = [
+    argv = [
         "main.py",
         "--edim", str(params["edim"]),
         "--heads", str(params["heads"]),
@@ -60,9 +60,9 @@ def build_args(
 def run_single_trial(
     params: dict,
     trial_idx: int,
-    epochs: int,
     savedir_base_train: str,
     savedir_base_eval: str,
+    mask_type: str, 
 ) -> float | None:
     args = build_args(params, trial_idx, epochs, savedir_base_train, savedir_base_eval)
 
@@ -103,7 +103,7 @@ def main_cli():
 
     trials_dir = Path(cli_args.savedir_base_train)
     eval_dir = Path(cli_args.savedir_base_eval)
-    summary_dir = Path("./experiments" / "grid_search" / "summaries")
+    summary_dir = Path("./experiments" / "grid_search" / f"summaries_{cli_args.mask_type}")
     summary_dir.mkdir(parents=True, exist_ok=True)
 
     result = {
