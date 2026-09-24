@@ -48,6 +48,8 @@ We use two large-scale Perturb-seq datasets:
 
 1. A reduced version of the Norman et al. 2019 dataset (originally used in SENA)
 ```shell
+cd data
+
 wget https://raw.githubusercontent.com/ML4BM-Lab/SENA/refs/heads/master/data/Norman2019_reduced.zip
 unzip Norman2019_reduced.zip
 rm Norman2019_reduced.zip
@@ -56,14 +58,15 @@ rm Norman2019_reduced.zip
 ```shell
 
 cd data/wessel_dataset
-
 wget "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE213957&format=file&file=GSE213957%5FTHP1%2DCaRPool%2Dseq_and%5FGSE213957%5FHEX293FTstabRNA%2Etar%2Egz" -O THP1_CaRPool-seq.tar.gz
 wget "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE213957&format=file&file=GSE213957%5FTHP1%2DCaRPool%2Dseq%2Emetadata%2Etsv%2Egz" -O THP1_metadata.tsv.gz
 tar -xvf THP1_CaRPool-seq.tar.gz
 gunzip -vf THP1_metadata.tsv.gz 
 
-python data/wessel_dataset/wessel_preprocessing.py
+cd ../..
+python wessel_preprocessing.py
 
+cd data/wessel_dataset
 rm THP1-CaRPool-seq_and_HEK293FTstabRNA.*.gz
 rm THP1-CaRPool-seq_and_HEK293FTstabRNA.*.tsv
 rm THP1_metadata.tsv

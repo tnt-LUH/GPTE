@@ -7,6 +7,7 @@ WORKDIR /workspace/
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+RUN rm -f /etc/apt/sources.list.d/yarn.list
 RUN apt-get update && \
     apt-get install --yes --no-install-recommends \
         curl \
